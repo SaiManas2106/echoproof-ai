@@ -2,7 +2,7 @@
 
 import json
 from html.parser import HTMLParser
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 import pytest
@@ -57,6 +57,7 @@ class PageLinks(HTMLParser):
     [
         "",
         "lab.html",
+        "check/index.html",
         "measure.html",
         "brief.html",
         "index.html",
@@ -76,7 +77,7 @@ async def test_frontend_and_linked_resources_served(page):
         links.feed(response.text)
         assert links.paths
         for path in sorted(links.paths):
-            resource = await client.get(path)
+            resource = await client.get(urljoin("/" + page, path))
             assert resource.status_code == 200 and resource.content, (page, path)
 
 

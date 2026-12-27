@@ -2,7 +2,7 @@
 
 **Four reports. Two experiments. Who measured the 25% speedup?**
 
-[Explore the recorded comparison](https://saimanas2106.github.io/echoproof-trace-demo/) · [Watch the 90-second walkthrough](https://saimanas2106.github.io/echoproof-trace-demo/#film) · [Run locally](#run-locally) · [Read the traces](docs/tracing.md)
+[Check your own claim](https://saimanas2106.github.io/echoproof-trace-demo/check/index.html) · [Recorded comparison](https://saimanas2106.github.io/echoproof-trace-demo/) · [Watch the 90-second walkthrough](https://saimanas2106.github.io/echoproof-trace-demo/#film) · [Run locally](#run-locally) · [Read the traces](docs/tracing.md)
 
 [![EchoProof AI. The difference between faster and 25% faster.](web/dist/media/cover.png)](https://saimanas2106.github.io/echoproof-trace-demo/)
 
@@ -17,6 +17,12 @@ Would you reduce server capacity because Python got faster? EchoProof checks whe
 **I would benchmark the service before changing the capacity forecast.** The examples use short [editorial summaries and synthetic controls](cases/README.md). EchoProof reviews supplied evidence. It does not crawl websites or measure production performance.
 
 ## Try it in a minute
+
+Open [Check your own claim](https://saimanas2106.github.io/echoproof-trace-demo/check/index.html). Switch **By 50 ms** to **By 200 ms** and then **To 200 ms**. The report stays the same. A drop from 250 to 200 ms supports the first and last statements. Choose **Start blank** to check your own English benchmark and up to eight short reports. Use each report's evidence selector to mark citations.
+
+The [browser rules](web/public/check/check.js) compare stated speedups, throughput and latency. They flag missing measurements, check percentiles and distinguish changes from endpoints. They count matching text and skip declared citations and duplicate text. They cannot establish that two experiments are independent. Unfamiliar wording may need manual review.
+
+Browser checks run on the visitor's device. On supported browsers with an English model already installed, **Ask device AI** provides a separate reading with excerpts checked against the supplied text. Suggestions do not change the count. Neither browser path creates a hosted Sentry trace. For a fresh Llama review, [run locally](#run-locally) and choose **Run local Llama** in the checker. You can also download the JSON and import it in the Evidence Lab. Exported packets contain your text and placeholder source URLs.
 
 The [interactive demo](https://saimanas2106.github.io/echoproof-trace-demo/) uses recorded runs and needs no account. Select the baseline, the checked percentage and then any gain. The Phoronix result disappears and returns as the question changes.
 
@@ -46,6 +52,7 @@ Open [the application](http://127.0.0.1:8037/) in your browser. The interface is
 
 | Local view | What to try |
 | --- | --- |
+| [Check your own claim](http://127.0.0.1:8037/check/index.html) | Paste a new claim and compare the browser result with the local Llama agent when Ollama is running. |
 | [Decision](http://127.0.0.1:8037/) | Compare the three readings and inspect the Sentry screenshots. |
 | [Evidence lab](http://127.0.0.1:8037/lab.html) | Choose a packet or import one, run the agent and inspect its trace. |
 | [Measurement lab](http://127.0.0.1:8037/measure.html#latency) | Test the difference between falling **by** 50 ms and falling **to** 200 ms. |

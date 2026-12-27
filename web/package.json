@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run src",
+    "test": "node --test check-tests/*.test.cjs && vitest run src",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
