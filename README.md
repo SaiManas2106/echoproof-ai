@@ -1,12 +1,16 @@
 # EchoProof AI
 
-**Four reports. Two experiments. Who measured the 25% speedup?**
+**Four reports say Python got faster. How many measured a 25% average speedup?**
 
-[Check your own claim](https://saimanas2106.github.io/echoproof-trace-demo/check/index.html) · [Recorded comparison](https://saimanas2106.github.io/echoproof-trace-demo/) · [Watch the 90-second walkthrough](https://saimanas2106.github.io/echoproof-trace-demo/#film) · [Run locally](#run-locally) · [Read the traces](docs/tracing.md)
+EchoProof is a local AI agent that checks benchmark claims against the reports you give it. Llama groups reports by experiment. A verifier follows citations and checks the metric, statistic and workload. Sentry traces show why a report counted or dropped out.
 
-[![EchoProof AI. The difference between faster and 25% faster.](web/dist/media/cover.png)](https://saimanas2106.github.io/echoproof-trace-demo/)
+**[Try the browser checker](https://saimanas2106.github.io/echoproof-trace-demo/check/index.html)** · [Watch 90 seconds](https://saimanas2106.github.io/echoproof-trace-demo/#film) · [Read the investigation on DEV](https://dev.to/sai_manas/how-sentry-caught-my-agent-turning-faster-into-25-faster-4f1f) · [Run locally](#run-locally)
 
-Would you reduce server capacity because Python got faster? EchoProof checks whether the evidence behind an engineering claim supports that decision. It traces citations back to experiments, compares the metric and workload, and shows which reports it counted and why.
+[![EchoProof AI. AWS and Real Python cite CPython. Phoronix ran a different benchmark suite.](web/dist/media/cover.png)](https://saimanas2106.github.io/echoproof-trace-demo/#compare)
+
+## One set of reports, three decisions
+
+Would you budget for fewer servers after upgrading Python? Change the question and watch the [recorded comparison](https://saimanas2106.github.io/echoproof-trace-demo/#compare) change.
 
 | Ask about the same four reports | Experiments that qualify | Why |
 | --- | ---: | --- |
@@ -16,17 +20,23 @@ Would you reduce server capacity because Python got faster? EchoProof checks whe
 
 **I would benchmark the service before changing the capacity forecast.** The examples use short [editorial summaries and synthetic controls](cases/README.md). EchoProof reviews supplied evidence. It does not crawl websites or measure production performance.
 
-## Try it in a minute
+## Try a claim in your browser
 
-Open [Check your own claim](https://saimanas2106.github.io/echoproof-trace-demo/check/index.html). Switch **By 50 ms** to **By 200 ms** and then **To 200 ms**. The report stays the same. A drop from 250 to 200 ms supports the first and last statements. Choose **Start blank** to check your own English benchmark and up to eight short reports. Use each report's evidence selector to mark citations.
+Open [Check your own claim](https://saimanas2106.github.io/echoproof-trace-demo/check/index.html). Switch **By 50 ms** to **By 200 ms** and then **To 200 ms**. The two reports stay the same. A drop from 250 to 200 ms supports the first and last statements. Choose **Start blank** to check your own English benchmark and up to eight short reports. Use each report's evidence selector to mark citations.
 
 The [browser rules](web/public/check/check.js) compare stated speedups, throughput and latency. They flag missing measurements, check percentiles and distinguish changes from endpoints. They count matching text and skip declared citations and duplicate text. They cannot establish that two experiments are independent. Unfamiliar wording may need manual review.
 
 Browser checks run on the visitor's device. On supported browsers with an English model already installed, **Ask device AI** provides a separate reading with excerpts checked against the supplied text. Suggestions do not change the count. Neither browser path creates a hosted Sentry trace. For a fresh Llama review, [run locally](#run-locally) and choose **Run local Llama** in the checker. You can also download the JSON and import it in the Evidence Lab. Exported packets contain your text and placeholder source URLs.
 
-The [interactive demo](https://saimanas2106.github.io/echoproof-trace-demo/) uses recorded runs and needs no account. Select the baseline, the checked percentage and then any gain. The Phoronix result disappears and returns as the question changes.
+## What the traces revealed
 
-To check the saved measurements with **Python 3.12** alone, clone this repository and run the arithmetic check. It requires no packages, credentials or model.
+Sentry reported zero errors in all three Python runs. The baseline still counted two experiments for the exact percentage. In the [checked trace](docs/tracing.md#follow-the-decision), Llama proposed two groups and the verifier accepted only one for 25%. A second bug put all six evidence checks outside the span meant to time them.
+
+In a [separate indexing case](docs/tracing.md#inspect-the-indexing-example), two extra model calls spent 284 tokens after the verifier had already blocked a recommendation. Matching both values to the same operation and percentile let the agent choose the correct report in two calls instead of four.
+
+## Verify the recorded results
+
+Check the [recorded inputs and outcomes](examples/records.json) with Python 3.10 or later. This check needs no packages, credentials or model.
 
 ```sh
 git clone https://github.com/SaiManas2106/echoproof-ai.git
@@ -99,6 +109,10 @@ npm ci
 npm test
 npm run build
 ```
+
+### Have a benchmark that trips it up?
+
+[Open an issue](https://github.com/SaiManas2106/echoproof-ai/issues) with a short, public or synthetic claim, the reports, the expected result and what EchoProof returned. Mention whether you used the browser checker, replay or local model. Remove private data and credentials before sharing.
 
 ## Boundaries and privacy
 
