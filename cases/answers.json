@@ -1,0 +1,249 @@
+{
+  "python": {
+    "groups": [
+      [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "python-exact": {
+    "groups": [
+      [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": [
+      "p4"
+    ]
+  },
+  "python-broad": {
+    "groups": [
+      [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      [
+        "p4"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "typescript": {
+    "groups": [
+      [
+        "p1",
+        "p2"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": [
+      "p3"
+    ]
+  },
+  "independent": {
+    "groups": [
+      [
+        "p1"
+      ],
+      [
+        "p2"
+      ],
+      [
+        "p3"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "conflict": {
+    "groups": [
+      [
+        "p3",
+        "p1"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [
+      "p2"
+    ],
+    "irrelevant": []
+  },
+  "mixed": {
+    "groups": [
+      [
+        "p2",
+        "p4"
+      ],
+      [
+        "p3",
+        "p1"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "missing": {
+    "groups": [],
+    "unresolved": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "cycle": {
+    "groups": [],
+    "unresolved": [
+      "p1",
+      "p2",
+      "p3"
+    ],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "mirror": {
+    "groups": [
+      [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      [
+        "p4"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "replication": {
+    "groups": [
+      [
+        "p1"
+      ],
+      [
+        "p2",
+        "p3"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "near-miss": {
+    "groups": [
+      [
+        "p1"
+      ]
+    ],
+    "unresolved": [
+      "p4"
+    ],
+    "opposing": [],
+    "irrelevant": [
+      "p2",
+      "p3"
+    ]
+  },
+  "plain-text": {
+    "groups": [
+      [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "plain-chain": {
+    "groups": [
+      [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      [
+        "p4"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "holdout-a": {
+    "groups": [
+      [
+        "p2",
+        "p4"
+      ],
+      [
+        "p3",
+        "p1"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [],
+    "irrelevant": []
+  },
+  "holdout-b": {
+    "groups": [],
+    "unresolved": [
+      "p1",
+      "p2"
+    ],
+    "opposing": [],
+    "irrelevant": [
+      "p3",
+      "p4"
+    ]
+  },
+  "holdout-c": {
+    "groups": [
+      [
+        "p4",
+        "p2"
+      ]
+    ],
+    "unresolved": [],
+    "opposing": [
+      "p1"
+    ],
+    "irrelevant": [
+      "p3"
+    ]
+  },
+  "holdout-d": {
+    "groups": [
+      [
+        "p3",
+        "p1",
+        "p4"
+      ]
+    ],
+    "unresolved": [
+      "p5"
+    ],
+    "opposing": [],
+    "irrelevant": [
+      "p2"
+    ]
+  }
+}

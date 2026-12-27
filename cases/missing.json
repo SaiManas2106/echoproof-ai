@@ -1,0 +1,32 @@
+{
+  "id": "missing",
+  "title": "Who measured the improvement?",
+  "scope": "exact",
+  "claim": "Sable 2 reduced peak memory use by 30% versus Sable 1.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "Stack Notes",
+      "url": "https://stack-notes.example/results",
+      "text": "Peak memory use dropped 30% in Sable 2 versus Sable 1.",
+      "links": []
+    },
+    {
+      "id": "p2",
+      "publisher": "Build News",
+      "url": "https://build-news.example/results",
+      "text": "Build News cites Stack Notes for a 30% reduction in peak memory use with Sable 2 compared with Sable 1.",
+      "links": [
+        "p1"
+      ]
+    },
+    {
+      "id": "p3",
+      "publisher": "Kernel Daily",
+      "url": "https://kernel-daily.example/results",
+      "text": "Sable 2 uses 30% less peak memory than Sable 1, according to industry estimates.",
+      "links": []
+    }
+  ]
+}

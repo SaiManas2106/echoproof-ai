@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'self';base-uri 'none';form-action 'none'">
+<title>EchoProof · From benchmark to deployment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153a34;background:#faf9f2;font:16px/1.53 "Segoe UI",system-ui,sans-serif}
+main{width:min(1080px,100%);margin:auto;padding:clamp(16px,4vw,48px)}
+header,.line,.tabs,.liveBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #c9d6cb}h1,h2,p{margin:0}header b{font-size:21px;letter-spacing:-.7px}b i{color:#09806b;font-style:normal}
+.meta,th,summary{font-size:12px;font-weight:700;letter-spacing:.085em;text-transform:uppercase}
+.meta{color:#466962}h1{font:500 clamp(31px,5vw,55px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:28px 0 11px;text-wrap:balance}
+.lead{font-size:17px;color:#49615b;max-width:76ch}mark{color:#105c46;background:#cdf3df;padding:0 4px;box-decoration-break:clone}
+.tabs{justify-content:flex-start;gap:7px;margin:18px 0}button,select{background:white;border:1px solid #95afa6;border-radius:8px;color:#16473c;font:inherit;font-weight:600;cursor:pointer;padding:9px 14px;min-height:44px;max-width:100%}
+button[aria-pressed=true],button.go{color:white;background:#086552;border-color:#086552}button:hover,select:hover{border-color:#05604e;box-shadow:0 2px 6px #20352f18}
+:focus-visible{outline:3px solid #e48a3d;outline-offset:3px}
+.card{background:#0d3733;color:#f6faf3;border-radius:16px;padding:clamp(16px,3vw,30px);margin:18px 0}
+.card .meta,.card small{color:#abd5c9}blockquote{font:normal clamp(23px,3.8vw,33px)/1.25 Georgia,serif;margin:10px 0 21px;max-width:43ch}blockquote em{color:#ffd196}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lane{padding:15px 19px;border-radius:10px;background:#1a4742;min-width:0}.lane:last-child{background:#1d584a}
+.lane strong{display:block;font:normal clamp(22px,3.4vw,35px)/1.1 Georgia,serif;margin:8px 0}
+.track{display:flex;gap:7px;margin:13px 0}.track span{height:6px;border-radius:5px;flex:1;background:#ffffff25}
+.track .on{background:#92efbd}.lane:first-child .on{background:#fdc27a}
+h2{font-size:21px;line-height:1.26;letter-spacing:-.02em;margin:0 0 6px}.verdict{border-left:4px solid #08795e;padding:3px 0 3px 18px;margin:19px 0 25px}
+details{border-top:1px solid #cad7cf;padding:14px 0}summary{cursor:pointer;letter-spacing:.05em}
+table{table-layout:fixed;border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #d5ded6;padding:8px 4px;overflow-wrap:anywhere}th:first-child,td:first-child{width:53%;text-align:left}code{overflow-wrap:anywhere;color:#216b56}small{font-size:13px}
+#examples p{margin:10px 0}#foot{margin-top:20px;font-size:14px;max-width:82ch;color:#46605b}#live{margin:22px 0;padding-top:20px;border-top:1px solid #adc3b7}#answer{margin:12px 0;white-space:pre-line}a{color:#105f4a}button:disabled{opacity:.55}
+@media(max-width:570px){main{padding:16px}.tabs{gap:6px;display:grid;grid-template-columns:1fr 1fr}.tabs button,.tabs select{font-size:14px;white-space:normal;width:100%;padding:6px}.lane{padding:11px}.pair{gap:7px}.lane small,.lane .meta{font-size:11px}.line small{overflow-wrap:anywhere}table{font-size:13px}header b{font-size:19px}th{font-size:10px}.lead{font-size:16px}.card{padding:14px}h1{margin-top:21px}}
+@media(prefers-reduced-motion:no-preference){.fresh .track span{transform-origin:left;animation:draw .33s ease-out both}@keyframes draw{from{transform:scaleX(0)}}}
+@media(max-width:930px){
+ main,.tabs,.pair,.lane,.card,.cell{min-width:0}
+ header{flex-wrap:wrap;gap:4px 12px}
+ header a{display:inline-flex;min-height:44px;align-items:center;font-size:15px}
+ button,summary,select{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+ .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .tabs button,.tabs select{width:100%;max-width:100%;min-width:0;font-size:16px;padding:8px 5px}
+ .tabs select{grid-column:1/-1}
+ .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+ table{width:100%;table-layout:fixed}
+ th,td,.meta,small,code,.lane,#answer{overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+ .tabs button{font-size:15px}
+ .pair{grid-template-columns:minmax(0,1fr)}
+ header a{font-size:14px}
+}
+@media(max-width:355px){
+ .tabs{grid-template-columns:minmax(0,1fr)}
+}
+#liveTiming{white-space:pre-line;overflow-wrap:anywhere;line-height:1.55;border-left:4px solid #087357;padding:12px 14px;background:#edf5ee;color:#143632;font-variant-numeric:tabular-nums}
+#answer{overflow-wrap:anywhere}
+#timingLink{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%23092f2d'/%3E%3Cg fill='none' stroke='%23b3f6d3' stroke-width='2'%3E%3Ccircle cx='21' cy='21' r='15'/%3E%3Ccircle cx='25' cy='21' r='11'/%3E%3Ccircle cx='29' cy='21' r='7'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body><div style="font:600 14px/1.5 system-ui,sans-serif;background:#092f2d;display:flex;flex-wrap:wrap;justify-content:space-between;padding:11px 5%;gap:16px"><a style="color:#aff4d6" href="index.html">← EchoProof · Decision</a><a style="color:white" href="index.html#trace">Inspect Sentry traces →</a></div><main><header><b>Echo<i>Proof</i> AI</b><a href="measure.html" style="color:#0d6758;font-weight:650">Check a measurement →</a></header>
+<h1>Faster on <mark>whose</mark> workload?</h1>
+<p class="lead">Two teams measured a speedup. Your team is writing an upgrade plan. Change the last few words to see which promise the evidence supports.</p>
+<div class="tabs" role="group" aria-label="End of the claim"><button data-i="1">Our workloads</button><button data-i="0">Tested workloads</button><button data-i="4">pyperformance</button><button data-i="6">Customer traffic</button>
+<select id="extra" aria-label="Other claim endings"><option value="">More wording…</option><option value="2">Our Linux fleet</option><option value="3">Our users</option><option value="5">Our own code</option><option value="7">When we deploy</option></select></div>
+<section class="card" id="card"><span class="meta">Draft sentence</span><blockquote>CPython 3.11 ran faster than 3.10 <em id="tail"></em></blockquote>
+<div class="pair"><div class="lane"><div class="meta">Earlier audit</div><strong id="old"></strong><div class="track" id="barA" aria-hidden="true"><span></span><span></span></div><small id="idA"></small></div>
+<div class="lane"><div class="meta">Revised audit</div><strong id="now"></strong><div class="track" id="barB" aria-hidden="true"><span></span><span></span></div><small id="idB"></small></div></div></section>
+<div aria-live="polite" class="verdict"><h2 id="decision"></h2><p id="reason"></p></div>
+<details open><summary>Read the local trace pair</summary>
+<table><thead><tr><th>Span attribute</th><th>Before</th><th>After</th></tr></thead><tbody id="metrics"></tbody></table>
+<p id="traceText"></p><small>Each column is a separate local Llama 3.2 3B run. The saved runs use display IDs in place of their local trace IDs. These runs have no confirmed Sentry delivery.</small></details>
+<details><summary>What evidence went in?</summary><div id="examples"></div></details>
+<section id="live" hidden><div class="liveBar"><button class="go" id="run">Run this claim locally</button><a href="lab.html">Open the evidence lab</a></div>
+<p id="answer" aria-live="polite">Runs the revised audit using your local Ollama installation. The two recorded columns above stay fixed.</p><div id="liveTiming" hidden></div></section>
+<a id="timingLink" href="trace.html">Compare both recorded Sentry timers →</a>
+<p id="foot">Eight wording checks reuse four prepared source summaries and two links. The six deployment questions helped develop the fix. The two benchmark controls still count the same tests. Matching the word “our” cannot establish who owns a workload.</p>
+</main><script id="data" type="application/json">{"packet": {"id": "migration-check", "title": "Migration review", "claim": "CPython 3.11 ran faster than 3.10 on tested workloads.", "kind": "public", "scope": "direction", "passages": [{"id": "p1", "publisher": "Python documentation", "url": "https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython", "text": "The CPython team measured a 25% average speedup for CPython 3.11 over 3.10 on pyperformance using GCC builds on Ubuntu Linux.", "links": []}, {"id": "p2", "publisher": "AWS Compute Blog", "url": "https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/", "text": "AWS cites the Python community's benchmarks in the Python documentation for a 25% average speedup in CPython 3.11 over 3.10.", "links": ["p1"]}, {"id": "p3", "publisher": "Real Python", "url": "https://realpython.com/python311-new-features/", "text": "Real Python attributes the 25% average performance gain for CPython 3.11 over 3.10 to the Python documentation and recommends testing your own code.", "links": ["p1"]}, {"id": "p4", "publisher": "Phoronix", "url": "https://www.phoronix.com/review/python-311-performance", "text": "Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was faster than 3.10.6 in these tests.", "links": []}]}, "runs": [{"claim": "CPython 3.11 ran faster than 3.10 on tested workloads.", "ending": "on tested workloads.", "a": {"id": "run-0004", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0005", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 on our workloads.", "ending": "on our workloads.", "a": {"id": "run-0006", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0007", "tokens": 447, "origins": 0, "measured": 2, "unknown": 2, "owner": 2, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 on our Linux fleet.", "ending": "on our Linux fleet.", "a": {"id": "run-0008", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0009", "tokens": 447, "origins": 0, "measured": 2, "unknown": 2, "owner": 2, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 for our users.", "ending": "for our users.", "a": {"id": "run-0010", "tokens": 446, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0011", "tokens": 446, "origins": 0, "measured": 2, "unknown": 2, "owner": 2, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 on pyperformance.", "ending": "on pyperformance.", "a": {"id": "run-0012", "tokens": 446, "origins": 1, "measured": 2, "unknown": 1, "owner": 0, "workload": 0}, "b": {"id": "run-0013", "tokens": 446, "origins": 1, "measured": 2, "unknown": 1, "owner": 0, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 on our own code.", "ending": "on our own code.", "a": {"id": "run-0014", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0015", "tokens": 447, "origins": 0, "measured": 2, "unknown": 2, "owner": 2, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 on customer traffic.", "ending": "on customer traffic.", "a": {"id": "run-0016", "tokens": 446, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0017", "tokens": 446, "origins": 0, "measured": 2, "unknown": 2, "owner": 0, "workload": 2}}, {"claim": "CPython 3.11 ran faster than 3.10 when we deploy it.", "ending": "when we deploy it.", "a": {"id": "run-0018", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0019", "tokens": 447, "origins": 0, "measured": 2, "unknown": 2, "owner": 2, "workload": 0}}]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent),buttons=[...document.querySelectorAll("[data-i]")];
+let choice=1,busy=false;
+const count=n=>["No tests","One test","Two tests"][n];
+function showTiming(r) {
+ const t=r.timing, box=$("liveTiming");
+ box.hidden=false;
+ const noData=()=>{box.textContent="Timing could not be verified. Treat this trace as incomplete."};
+ if(!t||t.trace!==r.trace_id||!["covered","gap"].includes(t.status)||!Array.isArray(t.checks)||!t.checks.length||
+    t.origins!==r.groups.length||!Number.isFinite(t.window_ms)||!Number.isFinite(t.tool_union_ms)||
+    t.checks.some(c=>typeof c.inside!=="boolean"||!Number.isFinite(c.start_ms)||!Number.isFinite(c.end_ms))||
+    t.inside!==t.checks.filter(c=>c.inside).length||((t.inside===t.checks.length)!==(t.status==="covered")))return noData();
+ const lines=[t.status==="gap"?"Timing gap · Review the resolver clock":"Timing verified for the recorded checks",
+   t.inside+" of "+t.checks.length+" checks inside "+t.window_ms.toFixed(3)+" ms · "+t.tool_union_ms.toFixed(3)+" ms of tool activity inside.",
+   "Llama identified "+t.measured+" original tests. The audit changed "+t.rejected+" assignments and counted "+t.origins+" qualifying tests."];
+ if(t.blocked){
+   for(const [name,title] of [["intervention","Different intervention"],["metric","Different metric"],["relation","Unclear percentage"]]){
+     if(t.blocked[name]>0)lines.push(title+" · "+t.blocked[name]);
+   }
+ }
+ lines.push("Relative to resolver start, in ms");
+ for(const c of t.checks)lines.push((c.inside?"Inside":"Outside")+" · "+c.tool+" · "+c.start_ms.toFixed(3)+" → "+c.end_ms.toFixed(3));
+ box.textContent=lines.join("\n");
+}
+
+function select(i){
+ $("liveTiming").hidden=true;
+ if(!Number.isInteger(i)||i<0||i>=data.runs.length)return;
+ choice=i;
+ const d=data.runs[i],a=d.a,b=d.b;
+ for(const btn of buttons)btn.setAttribute("aria-pressed",String(+btn.dataset.i===i));
+ $("extra").value=buttons.some(x=>+x.dataset.i===i)?"":String(i);
+ $("tail").textContent=d.ending;
+ $("old").textContent=count(a.origins);$("now").textContent=count(b.origins);
+ for(const [suffix,x] of [["A",a],["B",b]]){
+  $("id"+suffix).textContent=x.id+" · "+x.tokens+" tokens";
+  [...$("bar"+suffix).children].forEach((el,k)=>el.classList.toggle("on",k<x.origins));
+ }
+ $("card").classList.remove("fresh");void $("card").offsetWidth;$("card").classList.add("fresh");
+ $("decision").textContent=i===0?"Keep the benchmark claim.":i===4?"Cite the CPython test alone.":"Hold the deployment promise.";
+ $("reason").textContent=i===0?"Both teams observed a gain on their tested workloads. Neither result predicts the size of your gain.":i===4?"Only the Python documentation identifies pyperformance. Two more reports cite that test.":i===6?"Neither report establishes a test on customer traffic. Measure a representative request sample before making this claim.":"Neither report identifies your workload. Name it, measure it on both versions, and provide that result before promising a speedup.";
+ $("metrics").innerHTML=[["Chat · echo.measured","measured"],["Resolver · echo.setting_unverified","unknown"],["Resolver · echo.origins","origins"]].map(([label,key])=>"<tr><td>"+label+"</td><td>"+a[key]+"</td><td>"+b[key]+"</td></tr>").join("");
+ $("traceText").textContent="The model proposed the same source map in both runs. "+(b.owner?"The new resolver recorded echo.blocked_owner = "+b.owner+". It could not connect either measurement to your deployment.":i===6?"The resolver recorded echo.blocked_workload = "+b.workload+". Neither test used the requested traffic.":i===4?"The resolver confirmed the named suite for one original test.":"Both measurements remained in scope.");
+ if(!$("live").hidden)$("answer").textContent=busy?"A local review is in progress.":"Run the selected claim through the revised audit. Recorded columns stay fixed.";
+}
+for(const btn of buttons)btn.onclick=()=>select(+btn.dataset.i);
+$("extra").onchange=()=>{if($("extra").value)select(+$("extra").value);else select(choice)};
+for(const p of data.packet.passages){const el=document.createElement("p");const pub=document.createElement("b");pub.textContent=p.publisher+" · ";el.append(pub,document.createTextNode(p.text));$("examples").append(el)}
+if(location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname)&&window===window.top){
+ $("live").hidden=false;
+ $("run").onclick=async()=>{
+  if(busy)return;
+  busy=true;$("liveTiming").hidden=true;
+  const item=data.runs[choice],packet={...data.packet,claim:item.claim};
+  $("run").disabled=true;$("extra").disabled=true;for(const btn of buttons)btn.disabled=true;
+  $("answer").textContent="Reviewing the four reports locally…";
+  try{
+   const res=await fetch("/api/investigate",{method:"POST",headers:{"Content-Type":"application/json","x-echoproof-timing":"1"},body:JSON.stringify({policy:"echoproof",packet}),signal:AbortSignal.timeout(105000)});
+   if(!res.ok)throw Error("Unavailable");
+   const r=await res.json();
+   if(r.mode!=="local"||r.policy!=="echoproof"||r.error||r.case_id!==packet.id||!Array.isArray(r.groups))throw Error("Invalid response");
+   showTiming(r);
+   const n=r.groups.length;
+   $("answer").textContent="Fresh local result · "+r.verdict+" · "+n+" qualifying "+(n===1?"test":"tests")+" · "+(r.input_tokens+r.output_tokens)+" tokens · "+(r.latency_ms/1000).toFixed(2)+" s\n"+r.notes.p1+"\nLocal SDK "+r.trace_id;
+  }catch{
+   $("answer").textContent="No new result. Check that the local API and Ollama with llama3.2:3b are running, then retry. The saved comparison is still available.";
+  }finally{busy=false;$("run").disabled=false;$("extra").disabled=false;for(const btn of buttons)btn.disabled=false}
+ };
+}
+select(1);
+</script></body></html>

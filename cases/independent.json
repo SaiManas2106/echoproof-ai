@@ -1,0 +1,30 @@
+{
+  "id": "independent",
+  "title": "Can three labs agree?",
+  "scope": "exact",
+  "claim": "Nova 2 sustained 25% higher throughput than Nova 1.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "Dune Lab",
+      "url": "https://dune-lab.example/results",
+      "text": "We measured 25% higher throughput in Nova 2 than Nova 1 on our ARM server with request log D.",
+      "links": []
+    },
+    {
+      "id": "p2",
+      "publisher": "Birch Systems",
+      "url": "https://birch-systems.example/results",
+      "text": "Our team ran Nova 1 and Nova 2 against log B on its own x86 cluster and measured a 25% throughput gain.",
+      "links": []
+    },
+    {
+      "id": "p3",
+      "publisher": "Lake Computing",
+      "url": "https://lake-computing.example/results",
+      "text": "In our lab, we replayed a fresh request log L on a separate server. Throughput rose by 25% from Nova 1 to Nova 2.",
+      "links": []
+    }
+  ]
+}

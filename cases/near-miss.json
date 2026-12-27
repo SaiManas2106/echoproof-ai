@@ -1,0 +1,37 @@
+{
+  "id": "near-miss",
+  "title": "One percentage, three metrics",
+  "scope": "exact",
+  "claim": "Cinder 2 cut median query latency by 15% relative to Cinder 1.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "Range Lab",
+      "url": "https://range-lab.example/results",
+      "text": "We ran workload Q on our server. Cinder 2 reduced median query latency by 15% relative to Cinder 1.",
+      "links": []
+    },
+    {
+      "id": "p2",
+      "publisher": "East Lab",
+      "url": "https://east-lab.example/results",
+      "text": "Our team measured a 15% drop in peak memory use for Cinder 2 compared with Cinder 1 on test E.",
+      "links": []
+    },
+    {
+      "id": "p3",
+      "publisher": "South Lab",
+      "url": "https://south-lab.example/results",
+      "text": "We ran our search suite S and measured a 15% drop in p99 query latency in Cinder 2 compared with Cinder 1.",
+      "links": []
+    },
+    {
+      "id": "p4",
+      "publisher": "Build Digest",
+      "url": "https://build-digest.example/results",
+      "text": "Median query latency fell by 15% in Cinder 2 compared with Cinder 1.",
+      "links": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "plain-text",
+  "title": "When copied text loses its hyperlinks",
+  "claim": "CPython 3.11 was 25% faster on average than 3.10 in benchmarks.",
+  "kind": "public",
+  "scope": "exact",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "Python documentation",
+      "url": "https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython",
+      "text": "The CPython team measured a 25% average speedup for CPython 3.11 over 3.10 on pyperformance using GCC builds on Ubuntu Linux.",
+      "links": []
+    },
+    {
+      "id": "p2",
+      "publisher": "AWS Compute Blog",
+      "url": "https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/",
+      "text": "AWS cites the Python community's benchmarks in the Python documentation for a 25% average speedup in CPython 3.11 over 3.10.",
+      "links": []
+    },
+    {
+      "id": "p3",
+      "publisher": "Real Python",
+      "url": "https://realpython.com/python311-new-features/",
+      "text": "Real Python attributes the 25% average performance gain for CPython 3.11 over 3.10 to the Python documentation and recommends testing your own code.",
+      "links": []
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace a source · EchoProof</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#103631;background:#f6f5ee;font:16px/1.53 "Segoe UI",system-ui,sans-serif}
+main{width:min(1112px,92%);margin:auto;padding-bottom:72px}a{color:#106a58;text-underline-offset:4px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid #c0cec3}header strong{font-size:20px;letter-spacing:-.7px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.05em;line-height:1.04;max-width:920px;margin:9px 0 14px}
+h2{font-size:clamp(21px,2.4vw,31px);letter-spacing:-.03em;line-height:1.24;max-width:810px}
+small,.eyebrow{font:650 12px/1.6 "Segoe UI",sans-serif;letter-spacing:.085em;text-transform:uppercase}
+.eyebrow{margin-top:32px;color:#08755f}.intro{color:#42625a;max-width:760px;font-size:18px}
+nav{justify-content:flex-start;gap:8px;margin:25px 0 14px}
+button{color:inherit;font:inherit;font-weight:600;cursor:pointer;background:transparent;border:1px solid #abc3b9;border-radius:24px;padding:10px 16px;min-height:44px}
+button[aria-pressed=true],button:hover{background:#d9ebde;border-color:#0a6853}button:disabled{opacity:.68;cursor:wait}
+:focus-visible{outline:3px solid #bd5c14;outline-offset:3px}.claim{background:#103631;color:#fff;border-radius:19px;padding:clamp(19px,3vw,32px)}
+.claim small{color:#a6f1c8}.claim h2{margin:6px 0 22px}#run{color:#103631;background:#a6f1c8;border:0;padding:13px 22px}
+#status{color:#d8eae1;flex:1;min-width:min(100%,240px);font-size:15px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{background:#fffef9;padding:20px;border-radius:15px;border:1px solid #cad6cd;display:flex;flex-direction:column;overflow-wrap:anywhere;gap:12px}
+h3{font-size:21px;line-height:1.25;letter-spacing:-.03em}article a{align-self:flex-start;display:inline-block;padding:8px 0}
+#summary{margin:22px 0 16px}article small{color:#41665d}.check{margin-top:auto;border-top:1px solid #ced8d1;padding-top:12px}
+.check b{font-size:18px;display:block;margin:4px 0}.check p{color:#42625a;font-size:15px}
+.hint{background:#ffefd6;color:#663a15;padding:12px;margin-top:8px;border-radius:10px;font-size:15px}
+.hit{background:#e2f5e9;border-color:#90c0a3}footer{margin-top:24px;color:#42625a;max-width:840px}
+details{margin-top:19px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600;padding:8px 0}li{margin:5px 0}
+@media(max-width:850px){.cards{grid-template-columns:1fr}#run{width:100%}nav button{flex:1 1 43%;padding:9px 6px;font-size:15px}header{font-size:15px}.line{gap:16px}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%23092f2d'/%3E%3Cg fill='none' stroke='%23b3f6d3' stroke-width='2'%3E%3Ccircle cx='21' cy='21' r='15'/%3E%3Ccircle cx='25' cy='21' r='11'/%3E%3Ccircle cx='29' cy='21' r='7'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body><main><header><strong>EchoProof AI</strong><a href="index.html">← Decision</a><a href="measure.html">Check a measurement</a></header>
+<p class="eyebrow">Source review · Local AI</p><h1>Three reports. How many sources?</h1>
+<p class="intro">Check who measured a result, who repeated it and who tested something else. Try switching JPEG to PNG while keeping the reports fixed.</p>
+<nav id="pick" aria-label="Public report examples"></nav>
+<section class="claim"><small id="tag"></small><h2 id="claim"></h2>
+<div class="line"><button id="run">Run local audit →</button><p id="status" role="status"></p></div></section>
+<h2 id="summary" aria-live="polite"></h2><section class="cards" id="cards" aria-label="Report evidence"></section>
+<details id="trace" hidden><summary id="traceTitle"></summary><p id="traceId"></p><ol id="steps"></ol></details>
+<footer>These short summaries are based on public reports. The local model proposes a source for each passage. EchoProof checks the supplied evidence and counts an origin once. A review lead is a citation to inspect and adds nothing to the count. <a href="lab.html">Try your own packet →</a></footer>
+</main><script type="application/json" id="examples">[{"id": "vips-jpeg", "title": "Image processing benchmarks", "kind": "public", "scope": "direction", "claim": "In JPEG processing tests, libvips was faster than GD.", "passages": [{"id": "p1", "publisher": "libvips", "url": "https://github.com/libvips/libvips/wiki/Speed-and-memory-use", "text": "We benchmarked a JPEG image processing workload five times. The fastest run took 0.82 seconds using libvips and 5.47 seconds using GD.", "links": []}, {"id": "p2", "publisher": "Ploi contributor", "url": "https://roadmap.ploi.cloud/projects/1-general/items/120-add-libvips-for-image-processing", "text": "I ran three iterations per test on an 11.57 MB JPEG. For crop, resize and mirror bleed at 400 by 500 mm, libvips took 216 ms and GD took 1855 ms.", "links": []}, {"id": "p3", "publisher": "XenForo", "url": "https://github.com/xenforo-ltd/php-libvips/blob/main/docs/performance.md", "text": "On a one-vCPU server, we measured a large PNG resize at 786 ms with the libvips extension and 9594 ms with GD.", "links": []}]}, {"id": "vips-png", "title": "Image processing benchmarks", "kind": "public", "scope": "direction", "claim": "For large PNG resizing, libvips was faster than GD.", "passages": [{"id": "p1", "publisher": "libvips", "url": "https://github.com/libvips/libvips/wiki/Speed-and-memory-use", "text": "We benchmarked a JPEG image processing workload five times. The fastest run took 0.82 seconds using libvips and 5.47 seconds using GD.", "links": []}, {"id": "p2", "publisher": "Ploi contributor", "url": "https://roadmap.ploi.cloud/projects/1-general/items/120-add-libvips-for-image-processing", "text": "I ran three iterations per test on an 11.57 MB JPEG. For crop, resize and mirror bleed at 400 by 500 mm, libvips took 216 ms and GD took 1855 ms.", "links": []}, {"id": "p3", "publisher": "XenForo", "url": "https://github.com/xenforo-ltd/php-libvips/blob/main/docs/performance.md", "text": "On a one-vCPU server, we measured a large PNG resize at 786 ms with the libvips extension and 9594 ms with GD.", "links": []}]}, {"id": "gl-count", "title": "Two database incidents", "kind": "public", "scope": "exact", "claim": "The January 2017 GitLab database outage affected about 700 new user accounts.", "passages": [{"id": "p1", "publisher": "GitLab", "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/", "text": "GitLab's January 2017 database incident disrupted the service for hours. We estimate that the loss of recent changes affected about 700 new user accounts and 5,000 projects.", "links": []}, {"id": "p2", "publisher": "Linux.com", "url": "https://www.linux.com/news/postmortem-gitlab-database-outage-january-31/", "text": "GitLab's postmortem puts the impact of its January 2017 database outage at roughly 700 new user accounts and 5,000 projects.", "links": ["p1"]}, {"id": "p3", "publisher": "GitHub", "url": "https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/", "text": "Our October 2018 database incident degraded GitHub service for 24 hours and 11 minutes. We reported no loss of user data.", "links": []}]}, {"id": "atl-final", "title": "Counting the impact of a cloud outage", "kind": "public", "scope": "exact", "claim": "Atlassian's final count for its April 2022 outage was 775 affected customers.", "passages": [{"id": "p1", "publisher": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/technology/atlassian-doubles-the-number-of-orgs-affected-by-two-week-outage/", "text": "According to Atlassian's retrospective on its April 2022 outage, the deletion of 883 sites affected 775 customers.", "links": ["p3"]}, {"id": "p2", "publisher": "Atlassian", "url": "https://www.atlassian.com/blog/how-we-build/april-2022-outage-update", "text": "Our initial update estimated that roughly 400 Atlassian cloud customers experienced an outage in April 2022.", "links": []}, {"id": "p3", "publisher": "Atlassian", "url": "https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage", "text": "In our final review of the April 2022 outage, we counted 775 affected customers across 883 deleted sites. Only a subset lost access for as long as 14 days.", "links": []}]}, {"id": "blind-01", "title": "Website access", "claim": "Some people were unable to access Canva on November 12, 2024.", "kind": "public", "scope": "direction", "passages": [{"id": "p1", "publisher": "Canva Engineering", "url": "https://www.canva.dev/blog/engineering/canva-incident-report-api-gateway-outage/", "text": "On November 12, 2024, canva.com went offline at 09:08 UTC. At 09:29 the response team temporarily stopped all incoming traffic at Cloudflare so new gateway tasks could start. The site was back by about 10:00.", "links": []}, {"id": "p2", "publisher": "InfoQ", "url": "https://www.infoq.com/news/2025/02/canva-incident-report/", "text": "Citing Canva's review of the November 12, 2024 disruption, InfoQ reports the site was inaccessible. The review describes a temporary rule at Cloudflare that cut off all incoming traffic while the gateway recovered.", "links": ["p1"]}, {"id": "p3", "publisher": "UNBOX Philippines", "url": "https://unbox.ph/news/canva-down-november-12/", "text": "On November 12, 2024, our staff could not get into Canva. We saw a 503 followed by a 504. We could sign back in when we updated the article later that day.", "links": []}]}]</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const packets=JSON.parse(by('examples').textContent);
+const names=['JPEG processing','PNG resizing','Outage estimate','Revised count','Website access'];
+const live=location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname);
+let current=0,pending=false;
+function node(type,txt,cls=''){const e=document.createElement(type);e.textContent=txt;e.className=cls;return e}
+function show(data){
+ const c=packets[current],docs=c.passages,who=k=>docs.find(p=>p.id===k)?.publisher||k;
+ by('cards').replaceChildren();by('trace').hidden=!data;
+ by('summary').textContent=data?(data.groups.length?data.groups.length+' distinct '+(data.groups.length===1?'origin':'origins')+' for this claim':'No origin verified')+(data.opposing.length?' · contrary evidence found':''):'Read the reports';
+ for(const [i,p] of docs.entries()){
+  const a=node('article','');a.append(node('small','Report '+(i+1)+' · '+p.id),node('h3',p.publisher),node('p',p.text));
+  const link=node('a','Original report ↗');link.href=p.url;link.rel='noopener noreferrer';link.target='_blank';a.append(link);
+  if(data){
+   const g=data.groups.find(z=>z.includes(p.id)),proposed=data.proposals[p.id];
+   const lead=data.leads?.[p.id],own=g&&g[0]===p.id;
+   const proposal=proposed===p.id?'Original source':({unclear:'Uncertain',irrelevant:'Outside scope',opposes:'Contrary'})[proposed]||('Via '+who(proposed));
+   const verdict=own?'Counts once':g?'Repeats '+who(g[0]):data.opposing.includes(p.id)?'Contrary evidence':data.irrelevant.includes(p.id)?'Outside scope':'Unresolved';
+   if(own)a.classList.add('hit');
+   const block=node('div','','check');
+   block.append(node('small','AI proposal · '+proposal),node('b',verdict),node('p',data.notes[p.id]));
+   if(lead)block.append(node('div','Review lead · '+who(lead.origin)+'. '+lead.reason,'hint'));
+   a.append(block);
+  }
+  by('cards').append(a);
+ }
+ if(data){
+   by('traceTitle').textContent='Review trace steps · '+(data.latency_ms/1000).toFixed(1)+' s';
+   by('traceId').textContent='Local Sentry trace ID · '+data.trace_id;
+   by('steps').replaceChildren();
+   for(const step of data.steps)by('steps').append(node('li',step.name.replaceAll('_',' ')+' · '+Math.round(step.duration_ms)+' ms'));
+ }
+}
+function select(i){
+ if(pending)return;
+ current=i;const c=packets[i];
+ [...by('pick').children].forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ by('tag').textContent='Claim '+(i+1)+' of '+packets.length+' · '+(c.scope==='exact'?'Exact claim':'Direction or occurrence');
+ by('claim').textContent=c.claim;by('trace').open=false;
+ by('run').hidden=!live;by('status').textContent=live?'Ready to check three reports using local Ollama.':'Open the installed app to run the audit.';
+ show(null);
+}
+for(const [i,label] of names.entries()){
+ const b=node('button',label);b.onclick=()=>select(i);by('pick').append(b);
+}
+by('run').onclick=async()=>{
+ if(!live||pending)return;
+ pending=true;show(null);by('trace').open=false;
+ document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ by('status').textContent='Checking the passages and their sources. The first run may take a minute.';
+ try{
+  const res=await fetch('/api/investigate',{method:'POST',headers:{'content-type':'application/json','x-echoproof-leads':'1'},credentials:'omit',redirect:'error',signal:AbortSignal.timeout(240000),body:JSON.stringify({policy:'echoproof',packet:packets[current]})});
+  if(!res.ok)throw Error(String(res.status));const d=await res.json();
+  if(d.mode!=='local'||d.case_id!==packets[current].id||!/^[a-f0-9]{32}$/.test(d.trace_id)||!d.leads||!Array.isArray(d.groups))throw Error();
+  show(d);by('status').textContent='Local audit complete. Compare each proposal with the checked result below.';
+  by('summary').scrollIntoView({block:'nearest'});
+ }catch(e){show(null);by('status').textContent=e.message==='409'?'Another local review is in progress. Try again shortly.':'Audit unavailable. Check your local Ollama connection and retry.'}
+ finally{pending=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+};
+select(0);
+</script></body></html>

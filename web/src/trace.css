@@ -1,0 +1,329 @@
+.trace-view .model {
+  --color: #005b50;
+}
+.trace-view .tool {
+  --color: #42638b;
+}
+.trace-view .decision {
+  --color: #ad581c;
+}
+.trace-view .waterfall {
+  container: timeline / inline-size;
+}
+.trace-overview,
+.trace-summary,
+.trace-scale,
+.trace-legend,
+.trace-legend span,
+.trace-name,
+.trace-selection,
+.trace-kind,
+.trace-clock,
+.trace-jump {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trace-overview,
+.trace-selection,
+.trace-clock {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.trace-summary {
+  gap: 12px;
+}
+.trace-summary > svg {
+  color: var(--teal);
+}
+.trace-summary strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+  font-weight: 600;
+}
+.trace-summary span,
+.trace-ruler,
+.trace-clock,
+.trace-selection,
+.trace-view .spanrow time {
+  font: 12px/1.4 var(--mono);
+  color: var(--muted);
+}
+.trace-scale {
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+}
+.trace-scale button {
+  min-height: 34px;
+  font-weight: 600;
+  font-size: 13px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.trace-scale button:hover {
+  background: var(--panel);
+}
+.trace-scale button[aria-pressed="true"] {
+  color: white;
+  background: var(--ocean);
+}
+.trace-phase {
+  margin-top: 20px;
+}
+.trace-ruler,
+.trace-view .spanrow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: clamp(172px, 30cqi, 210px) minmax(0, 1fr) 64px;
+  gap: 10px;
+  padding-inline: 10px;
+}
+.trace-ruler {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.trace-ruler strong {
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-size: 11px;
+}
+.trace-ruler div {
+  display: flex;
+  justify-content: space-between;
+}
+.trace-ruler > span,
+.trace-view .spanrow time {
+  text-align: right;
+}
+.trace-view .spanrow {
+  width: 100%;
+  min-height: 39px;
+  position: relative;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.trace-view .spanrow:hover {
+  background: var(--soft);
+}
+.trace-view .spanrow[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--color);
+  background: color-mix(in srgb, var(--color) 8%, var(--panel));
+  font-weight: 600;
+}
+.trace-view .spanrow[aria-pressed="true"] time {
+  color: var(--color);
+  font-weight: 600;
+}
+.trace-view .spanrow:focus-visible {
+  outline-offset: -2px;
+}
+.trace-name {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  padding-block: 4px;
+}
+.trace-name span::first-letter,
+.trace-detail h3::first-letter {
+  text-transform: uppercase;
+}
+.trace-name svg,
+.trace-legend svg,
+.trace-kind {
+  color: var(--color);
+}
+.trace-name small {
+  margin-left: auto;
+  font: 12px var(--mono);
+  color: var(--muted);
+  max-width: 32%;
+}
+.trace-track {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--line) 0 1px,
+    transparent 1px 25%
+  );
+  border-inline-end: 1px solid var(--line);
+}
+.trace-bar {
+  position: absolute;
+  top: calc(50% - 5px);
+  height: 10px;
+  border-radius: 3px;
+  background: var(--color);
+  min-width: 3px;
+  /* Keep a visible tick when a very short step hits the right edge. */
+  max-width: 100%;
+}
+.trace-track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px white;
+}
+.trace-legend {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 14px 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.trace-legend span {
+  gap: 5px;
+}
+.trace-legend span[class] {
+  text-transform: capitalize;
+}
+.trace-legend span:not([class]) {
+  margin-left: auto;
+}
+.trace-view .trace-detail {
+  scroll-margin-top: 12px;
+  background: #f9fbf7;
+}
+.trace-view .trace-detail:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+}
+.trace-kind {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.trace-view .trace-detail h3 {
+  margin: 10px 0 6px;
+  font-size: 21px;
+}
+.trace-clock {
+  gap: 4px 10px;
+  margin-bottom: 14px;
+}
+.trace-clock strong {
+  color: var(--ink);
+}
+.trace-view .trace-caveat {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.trace-view .audit-finding {
+  border-left: 3px solid var(--teal);
+  background: var(--soft);
+  padding: 10px 12px;
+  margin-top: 16px;
+  color: var(--ink);
+}
+.trace-view .audit-finding strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--teal);
+}
+.trace-view .token-count {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 16px 0 0;
+  background: var(--soft);
+  padding-block: 12px;
+  font: 12px var(--mono);
+  border-radius: 8px;
+}
+.trace-view .token-count div {
+  padding-inline: 12px;
+}
+.trace-view .token-count div + div {
+  border-left: 1px solid var(--line);
+}
+.trace-view .token-count dd {
+  margin-top: 5px;
+  font: 19px var(--mono);
+}
+.trace-view .audit-nav {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  color: var(--muted);
+}
+.trace-jump {
+  gap: 6px 14px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+.trace-view .trace-return {
+  display: none;
+}
+.trace-view .note {
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.trace-view .note > p,
+.trace-view .note > code,
+.trace-view .trace-detail > .note + p {
+  font-size: 12px;
+}
+.trace-view .note > code {
+  user-select: all;
+}
+.trace-view .trace-detail > .note + p {
+  margin-top: 10px;
+}
+@media (max-width: 880px) {
+  .trace-view .trace-return {
+    display: flex;
+  }
+}
+@container timeline (max-width: 460px) {
+  .trace-ruler,
+  .trace-view .spanrow {
+    grid-template-columns: 1fr auto;
+    gap: 0 8px;
+    padding-inline: 8px;
+  }
+  .trace-ruler div,
+  .trace-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .trace-ruler div {
+    padding-top: 6px;
+  }
+  .trace-view .spanrow {
+    padding-block: 4px;
+  }
+  .trace-track {
+    height: 14px;
+  }
+  .trace-bar {
+    top: calc(50% - 3px);
+    height: 6px;
+  }
+  .trace-overview {
+    gap: 14px;
+  }
+  .trace-scale {
+    width: 100%;
+  }
+  .trace-scale button {
+    flex: 1;
+    min-height: 36px;
+  }
+  .trace-legend {
+    gap: 8px 12px;
+    padding-inline: 0;
+  }
+  .trace-legend span:not([class]) {
+    margin: 0;
+  }
+}

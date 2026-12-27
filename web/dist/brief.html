@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<title>EchoProof AI · Which claims can you trust?</title>
+<style>
+:root{--ink:#0c3530;--dark:#092d29;--spruce:#23594d;--paper:#f8f7ef;--chalk:#fffef9;--mint:#b6f3cc;--rust:#974114;--peach:#ffcf98;--line:#cbd9ce;--soft:#4d675d;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body,h1,h2,h3,p,figure,dl,dd,blockquote{margin:0}body{background:var(--paper);color:var(--ink);font:17px/1.53 "Segoe UI",system-ui,sans-serif}
+main,header,footer{width:min(1180px,91%);margin:auto}header,.row,.brand,.links,.buttons,.tabs,.traceline,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{gap:7px;letter-spacing:-.7px;font-size:23px;font-weight:720;text-decoration:none}.brand svg{width:37px}.brand sup{font:700 13px Consolas,monospace;letter-spacing:.04em}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.3px}a:hover{text-decoration-thickness:2px}.links{gap:24px}.links a,.buttons a,button,.btn{font:650 15px/1.3 "Segoe UI",system-ui,sans-serif;cursor:pointer}
+.links a{text-decoration:none;padding:12px 0}.links a:hover{text-decoration:underline}button,.btn,.links a.btn{transition:background .16s, color .16s;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 17px;border:1px solid var(--line);background:var(--chalk);color:var(--ink);min-height:45px}
+.btn.main,.links a.btn,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:hover,.btn:hover,.links a.btn:hover,button[aria-pressed=true]:hover{background:var(--spruce);color:white}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,video:focus-visible{outline:3px solid #c46222;outline-offset:4px}
+h1,h2,h3,blockquote,.display{font-family:var(--serif);font-weight:400;line-height:1.055;letter-spacing:-.043em;text-wrap:balance}
+h1{font-size:clamp(47px,5.25vw,76px);margin:18px 0 21px}h1 i{color:var(--rust)}h2{font-size:clamp(36px,4vw,55px)}h3{font-size:clamp(30px,3vw,40px)}
+.label,small,.mono{font:600 14px/1.45 Consolas,monospace;letter-spacing:.05em}.label,small{text-transform:uppercase}.label{color:var(--rust);margin-bottom:13px}.tiny,figcaption{font-size:15px;line-height:1.5;color:var(--soft)}.hero{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;gap:5%;padding:clamp(30px,4.2vw,64px) 0}
+.lede{font-size:clamp(18px,1.58vw,22px);max-width:49ch;margin:17px 0 23px}.hero p.lede{max-width:42ch}
+.tabs{gap:6px;margin:17px 0 12px}.tabs button{flex:1 1 auto;padding:10px 12px}.tabs button[aria-pressed=true]{box-shadow:inset 0 -3px var(--mint)}#where{font-size:15px;color:var(--soft);min-height:3em}
+.panel{color:var(--chalk);background:var(--dark);padding:clamp(23px,3vw,42px);border-radius:24px;position:relative;overflow:hidden}.panel .row{justify-content:space-between;gap:6px}.panel small{color:var(--mint)}.panel[data-state=hold] small{color:var(--peach)}.panel .mono{color:#d0dfd7;letter-spacing:.01em}
+blockquote{font-size:clamp(31px,2.95vw,43px);line-height:1.13;letter-spacing:-.027em;margin:19px 0 25px;position:relative;z-index:1}mark{color:var(--mint);background:none;white-space:nowrap}mark.warn{color:var(--peach);text-decoration:line-through;text-decoration-thickness:2px}
+.metric{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:20px 0;border:1px solid #396059;border-width:1px 0}.display{font-size:clamp(32px,3.8vw,52px)}.metric small{font-size:13px;letter-spacing:.02em;display:block;margin-bottom:5px}.metric svg{width:100%;height:34px}.verdict{margin:19px 0 7px;font-weight:700;font-size:21px;color:var(--mint);line-height:1.25}[data-state=hold] .verdict{color:var(--peach)}#reason{color:#e0ede6;font-size:16px;min-height:3.1em}
+.panel .traceline{justify-content:space-between;gap:8px;margin-top:17px;font-size:15px}.panel a{color:white;font-weight:650}section{border-bottom:1px solid var(--line);padding:clamp(36px,5vw,71px) 0}.buttons{gap:10px}.split{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}.split>*{min-width:0}.split p:not(.label){margin:14px 0}
+section .callout{border-left:3px solid var(--rust);padding-left:17px;margin-top:22px;font-size:18px}
+details{margin-top:16px;border-top:1px solid var(--line);padding:12px 0 0}summary{font-weight:650;cursor:pointer;padding:7px 0;font-size:16px}summary:hover{text-decoration:underline}code{font: .92em Consolas,monospace;overflow-wrap:anywhere}
+.chart{padding:27px 28px;background:var(--chalk);border:1px solid var(--line);border-radius:18px}.chart .row{justify-content:space-between;gap:5px}.stat{font-size:clamp(34px,3.7vw,50px);margin-top:9px}.bar{display:flex;height:48px;gap:0;margin:8px 0 14px;background:#edf0e9;border-radius:6px;overflow:hidden}.bar span{display:grid;place-items:center;flex:0 0 var(--w);border-right:2px solid white;color:white;background:var(--spruce);font-weight:650;font-variant-numeric:tabular-nums}.bar .retry{background:var(--rust)}.bar span:last-child{border:0}.barHeader{font-size:16px;margin-top:16px}.chart figcaption{margin-top:12px}.calc{border:1px solid var(--line);background:#eef2e8;padding:26px 28px;border-radius:17px}label{font-size:15px;font-weight:650;display:block}input{width:100%;accent-color:var(--spruce);min-height:38px}input[type=number]{background:var(--chalk);border:1px solid #7d978c;border-radius:7px;color:var(--ink);font:inherit;padding:5px 8px;display:block;margin-top:5px}.costs{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:11px}output{font-weight:690;font-variant-numeric:tabular-nums}.calc .row{justify-content:space-between;gap:5px}#projected{font-size:clamp(22px,2.15vw,29px);line-height:1.22;letter-spacing:-.025em;margin:10px 0;display:block}#price{color:var(--rust);display:block;margin-top:14px}
+#watch{display:grid;grid-template-columns:.73fr 1.27fr;gap:4%}video{display:block;width:100%;aspect-ratio:16/9;background:#082a27;border-radius:14px}#chapters{margin-top:18px;display:grid;gap:4px}#chapters button,.lines button{justify-content:start;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;gap:15px;padding:10px 7px}#chapters button:hover,#chapters button[aria-current],.lines button:hover{background:#deecdf;color:var(--ink)}.lines{display:grid;max-height:300px;overflow:auto;padding:6px}.lines button{font-weight:450}.lines b,#chapters b{color:var(--rust);font:600 15px Consolas,monospace}#watch figcaption{margin-top:10px}#trace .lede{max-width:74ch}.proof{margin-top:24px;display:grid;grid-template-columns:.68fr 1.32fr;gap:3%;align-items:center}.proof img{display:block;width:100%;border-radius:9px}.proof button{padding:0;display:block;width:100%;border:0}.proof h3{margin:12px 0}.proof .tiny{margin:12px 0}dialog{border:none;background:var(--paper);width:min(98vw,1400px);padding:14px;border-radius:12px;color:var(--ink)}dialog::backdrop{background:#05251fee}dialog .row{justify-content:space-between;margin-bottom:12px}dialog div:last-child{overflow:auto;max-height:77vh}dialog img{min-width:100%;display:block}footer{font-size:15px;padding:26px 0 40px;border:0}
+[hidden]{display:none!important}.jump{position:absolute;left:2%;top:-200px;background:white;padding:12px}.jump:focus{top:0;z-index:4}
+@media(min-width:941px){.hero .panel{min-height:424px}.hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.hero .tabs{max-width:535px}}
+@media(max-width:940px){.hero,.split,#watch,.proof{grid-template-columns:1fr;gap:24px}.hero{padding-top:30px}.hero p.lede{max-width:62ch}.links{gap:16px}.brand{font-size:21px}h1{max-width:20ch}.tabs{max-width:570px}#where,#reason{min-height:auto}.panel blockquote{max-width:28ch}.proof img{max-height:480px;object-fit:contain;background:#232226}.links .extra{display:none}#chapters{grid-template-columns:1fr 1fr}#chapters button{font-size:14px;gap:8px}.hero .panel{padding:26px}}
+@media(max-width:620px){main,header,footer{width:91%}header{gap:7px 10px;padding:12px 0}.links{gap:12px}.links a:not(.btn){display:none}.links a.btn{min-height:42px;padding:9px 12px}.brand{font-size:19px}.brand svg{width:29px}h1{font-size:clamp(38px,10.7vw,52px);margin:12px 0}.hero .lede{font-size:17px;margin:10px 0 16px}.label{font-size:13px;margin-bottom:9px}.hero .panel,.chart,.calc{padding:20px 17px;border-radius:16px}.hero{gap:17px;padding:22px 0 28px}.tabs{gap:5px;max-width:none}.tabs button{font-size:14px;padding:8px 7px;min-height:44px}.metric{gap:9px}.display{font-size:31px}blockquote{font-size:28px;line-height:1.13;margin:13px 0 20px}.mono,small,.metric small{font-size:12px}.verdict{font-size:19px}#reason,body{font-size:16px}.panel .traceline{font-size:14px}.costs{gap:9px}#chapters button{padding:8px 2px}.buttons a{width:100%}.bar{height:40px;font-size:15px}.barHeader{font-size:15px}.chart .mono{font-size:13px}.links a.btn{font-size:14px}.tiny,figcaption{font-size:14px}.stat{font-size:33px}.chart .row,.calc .row{gap:4px}.panel .row{gap:3px}.panel .row small{letter-spacing:.02em}}
+@media(max-width:370px){.brand sup{display:none}.brand{gap:3px}.tabs button{font-size:13px;padding:6px 5px}.brand{font-size:18px}.links a.btn{font-size:13px;padding:8px}#chapters{grid-template-columns:1fr}.costs{grid-template-columns:1fr}#where{font-size:14px}.display{font-size:28px}h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+ .chain{background:var(--chalk);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:18px}
+.chain .row{justify-content:space-between;gap:6px}.chain strong{color:var(--dark)}
+.chain ol{padding:0;margin:13px 0;list-style:none;counter-reset:step}
+.chain li{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.45;align-items:start;padding:7px 0}
+.chain li:before{display:block;position:relative;z-index:1;content:counter(step);counter-increment:step;text-align:center;border-radius:50%;font:600 13px/24px Consolas,monospace;background:#d6eadd;color:var(--dark)}
+.chain li+li:after{content:'';position:absolute;left:11px;width:2px;background:#ccdcd2;height:24px;bottom:calc(100% - 9px)}
+.chain li:last-child{font-weight:650}.chain li:last-child:before{background:var(--dark);color:white}
+.chain[data-state="hold"] li:last-child:before{background:var(--rust)}
+.chain .tiny{font-size:14px;line-height:1.42;overflow-wrap:anywhere;margin-top:6px}
+.tracePicks{display:flex;flex-flow:row wrap;gap:5px;margin-top:13px}
+.tracePicks button{min-height:44px;background:var(--paper);border:1px solid var(--line);padding:7px 12px;color:var(--ink);font-size:14px}
+.tracePicks button[aria-pressed=true]{background:var(--dark);color:var(--mint)}
+@media(max-width:480px){.chain{padding:12px}.tracePicks button{flex:1;padding:5px}}
+
+#clock .tabs{max-width:390px}#clock .tabs button{flex:1}
+#clockCard{background:var(--chalk);border:1px solid var(--line);border-radius:16px;padding:clamp(15px,2.4vw,30px);min-width:0}
+#clockCard .row{justify-content:space-between}#clockScore{font:400 clamp(31px,3vw,42px)/1.08 var(--serif);color:var(--rust)}
+#clockCard[data-pass="true"] #clockScore{color:var(--spruce)}
+#clockPlot{margin:20px auto 16px}.tickLine{display:grid;grid-template-columns:6.5em minmax(36px,1fr) 5.2em;align-items:center;font-size:15px;gap:7px}
+.tickLine>span:last-child{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}.tickLine:first-child{font-weight:680}
+.tickLane{display:block;position:relative;height:34px;background:transparent}
+.tickLane:before{content:"";position:absolute;inset:0 auto 0 var(--zero);border-left:1.5px dashed var(--spruce)}
+.tickLane i{position:absolute;left:var(--left);width:max(var(--span),3px);top:12px;height:10px;border-radius:4px;background:var(--rust)}
+#clockCard[data-pass="true"] .tickLane i{background:var(--spruce)}
+.tickLine:first-child .tickLane i{background:#08777c;height:15px;top:10px}
+#clockRead{margin:0 0 8px;line-height:1.45}#clockRead code{font-size:14px}
+@media(max-width:480px){.tickLine{font-size:13px;gap:3px;grid-template-columns:6.2em minmax(24px,1fr) 4.45em}.tickLine>span:last-child{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.tickLane i{transition:left .26s,width .26s,background .26s}}
+.briefNav{display:none}@media(max-width:620px){.briefNav{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:14px;gap:4px 8px;padding:8px 0}.briefNav a{padding:10px 0;font-weight:650}}
+.prompt{font-size:15px;font-weight:650}#decision .tabs{margin:8px 0 10px}#decision .tabs button{min-height:44px}
+.funnel{display:grid;grid-template-columns:1fr 1.24fr 1fr;gap:12px;padding:18px 0;border-block:1px solid #527568;font-size:15px;color:#d4ede1}
+.funnel div{position:relative;text-align:center}.funnel div+div:before{content:"→";position:absolute;left:-.55em;top:.55em;color:#9ac4b2;font:24px/1.2 Georgia,serif}
+.funnel strong{display:block;color:white;font:400 44px/1 Georgia,serif;margin-bottom:6px}#qualified{color:var(--mint)}
+#scopePanel[data-state=hold] :is(#scopeWord,#qualified){color:var(--peach)}#scopeAdvice{margin-top:19px;min-height:3.1em}
+.quick75{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font-size:15px;font-weight:650;border-bottom:1px solid var(--line);padding:9px 0}
+.quick75 a{display:flex;align-items:center;min-height:44px}.quick75 a:hover{color:var(--rust)}
+#release h2 i{color:var(--rust)}
+@media(max-width:620px){.quick75{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:4px 10px}.funnel{font-size:13px;padding:12px 0;gap:8px}.funnel strong{font-size:32px}.funnel div+div:before{font-size:18px}.funnel div{min-width:0}#scopePanel blockquote{margin:13px 0 16px;font-size:clamp(24px,6.6vw,32px)}#scopeAdvice{font-size:16px;min-height:0;margin-top:12px}#scopePanel .traceline{margin-top:12px}#scopePanel .mono{font-size:13px}#decision .tiny{font-size:14px}}
+@media(max-width:355px){.funnel{font-size:12px}#decision .tabs button{flex:1 1 0;padding-inline:4px}#scopePanel .traceline{font-size:14px}}
+.sources75{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:17px 0 23px}.sources75>div{background:var(--chalk);border:1px solid var(--line);border-radius:14px;padding:19px 22px}.sources75 p{margin-top:5px;font-size:16px}.sources75 a{color:var(--spruce);font-weight:650}#decision .tiny a{white-space:nowrap}#verdict{text-wrap:balance}
+@media(max-width:680px){.sources75{grid-template-columns:1fr}.sources75>div{padding:14px 16px}.sources75 p{line-height:1.75}}
+.span75{background:#e8f1e9;color:var(--ink);border-radius:11px;padding:18px 20px;margin-bottom:24px}.span75 dl{margin:8px 0 11px}.span75 dl div{display:flex;justify-content:space-between;gap:4px 8px;padding:6px 0;border-top:1px solid #c0d0c4;flex-wrap:wrap;font:15px/1.35 Consolas,monospace}.span75 dd{font-weight:bold}.span75 p{font-size:16px;line-height:1.42}.span75 .tiny{font-size:15px;margin:6px 0 12px}.span75 small{color:#23594d;font-size:13px}
+@media(max-width:620px){.span75{padding:14px}.span75 dl div{font-size:14px}.span75 .row{align-items:baseline}.span75 p{font-size:15px}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%23092f2d'/%3E%3Cg fill='none' stroke='%23b3f6d3' stroke-width='2'%3E%3Ccircle cx='21' cy='21' r='15'/%3E%3Ccircle cx='25' cy='21' r='11'/%3E%3Ccircle cx='29' cy='21' r='7'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body id="top">
+<a class="jump" href="#decision">Skip to review</a>
+<header><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 42 42" stroke="currentColor" fill="none" stroke-width="2.4"><circle cx="21" cy="21" r="18"/><circle cx="25" cy="21" r="14"/><circle cx="29" cy="21" r="10"/></svg>EchoProof <sup>AI</sup></a>
+<nav class="links" aria-label="Project"><a href="#trace">Sentry traces</a><a href="#impact" class="extra">Business impact</a><a href="history.html">Decision history →</a><a href="#watch" class="btn" id="playDemo">▶ &nbsp; Watch 1:30</a></nav></header>
+<main><section class="hero" id="decision" aria-labelledby="headline"><div>
+<p class="label">Upgrade review / Python&nbsp;3.11</p>
+<h1 id="headline">Would you cut the <i>capacity budget?</i></h1>
+<p class="lede">Four reports say Python got faster. EchoProof follows their citations back to the experiments and checks what they actually measured.</p>
+<p class="prompt">Change one word in the claim</p>
+<div class="tabs" role="group" aria-label="Choose the workload in the claim"><button id="tested" aria-pressed="true" aria-controls="scopePanel">Tested workloads</button><button id="ours" aria-pressed="false" aria-controls="scopePanel">Our workloads</button></div>
+<p class="tiny">Two recorded runs with local display IDs. <a href="#python">Check all four reports</a></p>
+</div>
+<article class="panel" id="scopePanel" data-state="pass" aria-live="polite" aria-atomic="true">
+<div class="row"><small id="scopeLabel">Benchmark supported</small><span class="mono" id="scopeUsage">447 tokens</span></div>
+<blockquote>“CPython 3.11 ran faster than 3.10 on <mark id="scopeWord">tested</mark> workloads.”</blockquote>
+<div class="funnel"><div><strong>4</strong>Reports</div><div><strong id="measured">2</strong>Experiments</div><div><strong id="qualified">2</strong>Qualify</div></div>
+<p id="scopeAdvice">Pilot the upgrade. Both experiments showed a speedup, but only one backs the 25% average.</p>
+<div class="traceline"><span class="mono" id="scopeTrace">Local · run-0005</span><a href="#clock">See the timer fix ↓</a></div>
+</article></section>
+<nav class="quick75" aria-label="Explore the investigation"><a href="#release">Try the indexing case</a><a href="#trace">Compare hosted traces</a><a href="#impact">Estimate usage</a><a href="#clock">Inspect the timer</a></nav>
+<section class="hero" id="release"><div>
+<p class="label">Release review &nbsp; / &nbsp; Recorded example</p>
+<h2>Would you sign <i>this release note?</i></h2>
+<p class="lede">Two Uber benchmarks started at 250 ms. Only one measured indexing. Follow the agent from its first answer to the sentence you can publish.</p>
+<div class="tabs" role="group" aria-label="Replay an indexing review"><button data-pick="0" aria-pressed="false">Before</button><button data-pick="1" aria-pressed="true">After fix</button><button data-pick="2" aria-pressed="false">Try “by 200 ms”</button></div>
+<p id="where">Same reports. Switch to Before to see why the reviewer hesitated, or change just the amount.</p>
+</div>
+<article class="panel" id="card" data-state="pass" aria-live="polite" aria-atomic="true">
+<div class="row"><small id="status">After fix &nbsp; / &nbsp; Inspect B</small><span class="mono" id="usage">2 calls · 468 tokens</span></div>
+<blockquote>“Uber Eats cut p99 latency for indexing search suggestions <mark id="number">by 50 ms.</mark>”</blockquote>
+<div class="metric"><div><small>Before</small><span class="display">250 ms</span></div><svg aria-hidden="true" viewBox="0 0 140 32" preserveAspectRatio="none"><path d="M1 4 H38 C70 4 70 27 99 27 H135 M126 21 L136 27 L126 32" fill="none" stroke="#a9eec7" stroke-width="2.5"/></svg><div><small>After</small><span class="display">200 ms</span></div></div>
+<div class="verdict" id="verdict">Down to 200 ms. Down by 50 ms.</div>
+<p id="reason">Llama selected report B. EchoProof matched the indexing workload and percentile, then verified 250 − 200 = 50 ms.</p>
+<div class="traceline"><span class="mono" id="traceID">Hosted · run-0020</span><a id="openRun" href="measure.html#latency">Open full review →</a></div>
+</article></section>
+<noscript>This recorded review is readable offline. Enable JavaScript for the case switcher, calculator and video chapters.</noscript>
+<nav class="briefNav" aria-label="Continue the review"><a href="#trace">Sentry traces</a><a href="#clock">Timer fix</a><a href="history.html">Decision history →</a></nav>
+<section class="split" id="trace"><div>
+<p class="label">01 &nbsp; / &nbsp; Sentry Agent Tracing</p><h2>Where the answer changed</h2>
+<p>Both reports started at 250 ms. A measured vector queries. B measured how quickly Uber Eats indexed suggestions. The local model read each passage and pointed to B.</p>
+<p>The first checker missed how the sentence linked the numbers and put the claim on hold. Two follow-up calls compared A and B in opposite orders. Both chose the first passage they saw.</p>
+<p class="callout"><strong>The fix</strong> matches the operation, percentile and values to the AI’s lead. When they agree, EchoProof can skip both retries.</p>
+<div class="chain" id="traceSteps" aria-live="polite">
+<div class="row"><strong id="stepTitle">After fix</strong><small id="meter">8 spans</small></div>
+<ol id="stepList"><li>Read both passages</li><li>Link the metric to both values</li><li>Inspect B</li></ol>
+<p class="tiny" id="runKeys">Hosted run-0020 · Local replay run-0021</p>
+<p class="tiny">The calls and final action come from Sentry. The local replay shows how each comparison voted.</p>
+<div class="tracePicks" role="group" aria-label="Change the trace">
+<button data-track="0" aria-pressed="false">Before</button><button data-track="1" aria-pressed="true">After fix</button><button data-track="2" aria-pressed="false">Control</button>
+</div></div>
+<details id="spans"><summary>Follow the model and tool calls</summary>
+<p class="tiny">The run labels are display IDs. Hosted counts and span summaries are paired with separate local replays of the same questions. The replays preserve the individual votes. All three reviews completed without an SDK error.</p>
+<p><strong>Before · run-0022 · 11 spans</strong><br><code>compare_evidence</code> showed <code>echo.held_back = 0</code>. After <code>extract_relation</code> and two chat calls, <code>validate_claim</code> recorded <code>echo.held_back = 1</code>.</p>
+<p><strong>After · run-0020 · 8 spans</strong><br>From <code>compare_evidence</code> directly to <code>validate_claim</code>. The reader matched the checked evidence, so <code>echo.reader_bound = 1</code> and <code>echo.held_back = 0</code>.</p>
+<p><strong>Changed amount · run-0023 · 10 spans</strong><br>Four calls used 718 tokens in the local record. The readings conflicted. Both comparison and validation held the claim. The final value is 200 ms.</p>
+</details>
+<details><summary>Read the two source summaries</summary><p><strong>A · Vector queries</strong><br>Uber&#x27;s vector search benchmark started at 250 ms for p99 query latency. Tuning brought it below 120 ms.</p><p><strong>B · Suggestion indexing</strong><br>For Uber Eats, backend indexing of search suggestions took 250 ms at the 99th percentile before the change and 200 ms afterward.</p><p><a href="measure.html#latency">Inspect the review →</a></p><p class="tiny">p99 means the 99th percentile. The agent received supplied summaries of published measurements. It did not run these benchmarks.</p></details>
+</div><figure class="chart">
+<div id="spanView" class="span75" aria-live="polite">
+<div class="row"><small>Sentry replay ID</small><span class="mono" id="selectedTrace">run-0020</span></div>
+<p class="tiny" id="callMix">2 model calls and 3 tool calls</p>
+<p><code>validate_claim</code></p>
+<dl><div><dt>echo.review_route</dt><dd id="traceRoute">joint</dd></div><div><dt>echo.held_back</dt><dd id="traceHold">0</dd></div><div><dt>echo.action</dt><dd id="traceAction">inspect</dd></div></dl>
+<p id="traceMeaning">The first reading and the calculation agreed. Inspect passage B.</p>
+</div>
+<p class="label">Hosted traces &nbsp; / &nbsp; 50 ms claim</p>
+<h3>284 fewer tokens</h3>
+<div class="row barHeader"><strong>Before · 4 calls</strong><b>752 tokens</b></div>
+<div class="bar" aria-label="Before, 232 plus 236 plus 142 plus 142 tokens"><span class="initial" style="--w:30.851064%">232</span><span class="initial" style="--w:31.382979%">236</span><span class="retry" style="--w:18.882979%">142</span><span class="retry" style="--w:18.882979%">142</span></div>
+<div class="row barHeader"><strong>After · 2 calls</strong><b>468 tokens</b></div>
+<div class="bar" aria-label="After, 232 plus 236 tokens"><span class="initial" style="--w:30.851064%">232</span><span class="initial" style="--w:31.382979%">236</span></div>
+<figcaption>Each block is one chat call, including input and output tokens. The two orange blocks are the retries. Token use fell 37.8% on this input.</figcaption>
+<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+<p class="label">Local timing &nbsp; / &nbsp; Same claim</p>
+<div class="display stat">4.11 s → 1.80 s</div>
+<figcaption>Median agent time across four warm runs per version. I alternated version order and swapped passage order. Startup was excluded.</figcaption>
+</figure></section>
+<section class="split" id="impact"><div>
+<p class="label">02 &nbsp; / &nbsp; Business impact</p>
+<h2>What changed for a release team?</h2>
+<p>A reviewer can point to the source, correct the amount and avoid two model calls on this path. The team can still hold a claim when the evidence conflicts.</p>
+<p class="callout"><strong>Suggested release note</strong><br>Uber Eats reported that end-to-end backend p99 latency for indexing search suggestions fell from 250 ms to 200 ms, a 50 ms reduction.</p>
+<details><summary>Earlier evaluation · v65 and v66</summary>
+<p>Across 36 paired questions in this earlier study, the updated reviewer matched 27 answer keys, up from 14. It used 97 model calls instead of 105 and 19,189 tokens instead of 20,217. The saving across that mix was 5.1%.</p>
+<p class="tiny">The set included 24 questions based on public reports and 12 on locally measured workloads. The public subset improved from 8 to 15 exact decisions. This historical comparison covers one test set. It cannot establish general performance on new sources.</p></details>
+</div><div class="calc"><p class="label">Scenario &nbsp; / &nbsp; Same review path</p><div class="row"><label for="volume">Matching reviews per month</label><output id="count" for="volume">1,000</output></div>
+<input type="range" min="0" max="10000" value="1000" step="50" id="volume">
+<output id="projected" for="volume">2,000 fewer calls<br>284,000 fewer tokens</output>
+<p class="tiny">Illustration only. Count reviews that would skip the same two retries. The local Ollama runs had no per-token bill.</p>
+<details><summary>Estimate metered API savings</summary><p class="tiny">Enter your rates in USD per million tokens. This assumes the same token counts and pricing before and after.</p>
+<div class="costs"><label>Input · USD / 1M<input type="number" step="any" min="0" max="1000000" inputmode="decimal" id="pin" placeholder="Input rate"></label>
+<label>Output · USD / 1M<input type="number" step="any" min="0" max="1000000" inputmode="decimal" id="pout" placeholder="Output rate"></label></div>
+<output for="volume pin pout" id="price">Enter both rates for a monthly estimate.</output>
+<p class="tiny">Per matching review, multiply 282 input tokens and 2 output tokens by their respective rates, then divide by one million. Hardware and electricity are excluded.</p></details>
+</div></section>
+<section id="watch"><div><p class="label">03 &nbsp; / &nbsp; Narrated demo</p><h2>Watch the review</h2><p style="margin-top:16px">Start with a Python upgrade decision, then follow the 50 ms claim through the trace.</p>
+<div id="chapters"><button data-go="0"><b>0:00</b> The upgrade</button><button data-go="18"><b>0:18</b> The agent at work</button><button data-go="36"><b>0:36</b> Inside Sentry</button><button data-go="49.5"><b>0:49</b> The timer bug</button><button data-go="61.5"><b>1:01</b> The capacity decision</button><button data-go="66.6"><b>1:06</b> The 50 ms case</button><button data-go="81.1"><b>1:21</b> Token savings</button></div></div>
+<figure><video controls playsinline preload="none" aria-label="EchoProof demo with narration and open captions" id="film" poster="media/poster.jpg" src="https://saimanas2106.github.io/echoproof-trace-demo/media/EchoProof-demo-v75.mp4"></video>
+<figcaption id="help"><a href="https://saimanas2106.github.io/echoproof-trace-demo/media/EchoProof-demo-v75.mp4" target="_blank" rel="noopener noreferrer">Stream the MP4 from GitHub Pages</a> · English narration and open captions · Recorded workflow at 0:18 with the model wait sped up. <a href="history.html">Compare saved decisions</a>.</figcaption>
+<details><summary>Read or jump through the transcript</summary><div class="lines"><button data-go="0"><b>0:00</b> Would you plan for a 25% speedup by upgrading Python?</button><button data-go="5.55"><b>0:05</b> My first agent counted two independent tests.</button><button data-go="10"><b>0:10</b> Sentry showed zero errors across three runs.</button><button data-go="14"><b>0:14</b> But did both tests show 25%?</button><button data-go="18"><b>0:18</b> I gave EchoProof four summaries and two links.</button><button data-go="22.3"><b>0:22</b> Llama grouped the reports by who ran the tests.</button><button data-go="26.6"><b>0:26</b> Tools checked the methods and both citations.</button><button data-go="30.5"><b>0:30</b> Two articles cited the same experiment. That left two tests.</button><button data-go="36"><b>0:36</b> The model proposed two. I traced what happened next.</button><button data-go="40.5"><b>0:40</b> I checked for that exact average. One test dropped out.</button><button data-go="45.2"><b>0:45</b> Only CPython supported that average.</button><button data-go="49.5"><b>0:49</b> Then I spotted a suspiciously short span in Sentry.</button><button data-go="54"><b>0:54</b> All six checks ran outside the timer.</button><button data-go="57.4"><b>0:57</b> I moved the timer. Now it covers all six.</button><button data-go="61.5"><b>1:01</b> Two suites saw gains. I’d test our service before budgeting.</button><button data-go="66.6"><b>1:06</b> Now a release note. Did indexing fall by 50 milliseconds?</button><button data-go="72"><b>1:12</b> Llama picked B. Both comparisons favored the first option.</button><button data-go="76.8"><b>1:16</b> The reader found the match. Code verified the math.</button><button data-go="81.1"><b>1:21</b> Two fewer calls saved 284 tokens.</button><button data-go="85"><b>1:25</b> Down to 200. Down by 50.</button></div></details></figure></section>
+<section id="python"><p class="label">04 &nbsp; / &nbsp; Python migration</p><h2>Two tests. One supports 25%.</h2><p class="lede">Four reports pointed to two experiments. Only CPython’s suite supported the 25% average. Benchmark your service before committing to a capacity forecast.</p>
+<div class="sources75" aria-label="Original reports" role="group"><div><b>One experiment, three reports</b><p><a href="https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">CPython</a> ran the benchmarks. <a href="https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">AWS</a> and <a href="https://realpython.com/python311-new-features/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Real Python</a> cite that result.</p></div><div><b>A second experiment</b><p><a href="https://www.phoronix.com/review/python-311-performance/3" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Phoronix</a> reported a 32% gain on its own tests. That supports a speedup, while the 25% average comes from CPython.</p></div></div>
+<div class="tabs" role="group" aria-label="Inspect hosted Python evidence"><button data-proof="0" aria-pressed="true">Proposal</button><button data-proof="1" aria-pressed="false">Check</button><button data-proof="2" aria-pressed="false">25% average</button><button data-proof="3" aria-pressed="false">Any gain</button><button data-proof="4" aria-pressed="false">Trace list</button></div>
+<figure class="proof"><figcaption><span class="mono" id="sid"></span><h3 id="sh"></h3><div id="sc"></div><p style="margin-top:14px"><a href="#clock">See the six checks on the clock &darr;</a></p><p class="tiny">Sentry evidence · Select the image to enlarge it.</p><a href="index.html#decision">Try the full Python review →</a></figcaption><button id="enlarge" aria-label="Enlarge Sentry screenshot"><img id="shot" alt="Sentry trace details" src="media/proposal.jpg"></button></figure>
+</section>
+<section class="split" id="clock" aria-labelledby="clockHead"><div>
+<p class="label">05 &nbsp; / &nbsp; Debug the trace</p>
+<h2 id="clockHead">Did the timer catch the work?</h2>
+<p class="lede">The agent checked four methods and followed two citations. Its decision span lasted just 0.374 ms. Look where the six checks end relative to the dashed start line.</p>
+<div class="tabs" role="group" aria-label="Compare timing coverage"><button id="clockOld" aria-pressed="true">Original</button><button id="clockNew" aria-pressed="false">After fix</button></div>
+<p class="callout" id="clockMessage">All six checks finished before the timer started. The Sentry trace still showed zero errors.</p>
+<p style="margin-top:16px"><a href="#watch">Watch the walkthrough</a> &nbsp; &middot; &nbsp; <a href="#python">Inspect the evidence</a></p>
+</div><div id="clockCard" aria-live="polite" aria-atomic="true">
+<div class="row"><strong id="clockScore"></strong><code id="clockId"></code></div>
+<p class="tiny">Checks inside the decision span</p>
+<div id="clockPlot"></div>
+<p id="clockRead"></p>
+<p class="tiny">Reconstructed from Sentry timestamps. The retest uses a display ID. Values at right give end times in ms relative to the timer start. Each view has its own scale. Marks have a 3 px minimum width. Use these runs to compare timer coverage.</p>
+</div></section>
+</main><footer><span>EchoProof AI &nbsp; / &nbsp; Recorded evidence · December 2026</span><a href="#top">Back to review ↑</a></footer>
+<dialog id="zoom" aria-labelledby="imageTitle"><div class="row"><strong id="imageTitle"></strong><button id="close">Close ×</button></div><div><img id="big" alt=""></div></dialog>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),list=q=>[...document.querySelectorAll(q)],fmt=n=>n.toLocaleString('en-US');
+const reviews=[
+ ['Before / Hold','4 calls · 752 tokens','run-0022','The second reading contradicted the first.','Llama first pointed to B. Each comparison picked the first passage it saw. EchoProof held the claim.','Try After fix to see what happened when the checker recognized the same measurement.','before'],
+ ['After fix / Inspect B','2 calls · 468 tokens','run-0020','Down to 200 ms. Down by 50 ms.','Llama selected report B. EchoProof matched the indexing workload and percentile, then verified 250 − 200 = 50 ms.','Same reports. Switch to Before to see why the reviewer hesitated, or change just the amount.','latency'],
+ ['Changed amount / Hold','4 calls · 718 tokens','run-0023','200 ms is the endpoint.','The readings conflicted. EchoProof held this version for review. The drop is 50 ms, so the proposed wording overstates it fourfold.','Only the claimed amount changed. The original measurements are still 250 ms and 200 ms.','control']];
+const journeys=[
+ ['Before',11,'run-0024',['Read A and B. The first reading picked B.','The checker missed the link between 250 and 200 ms.','The next two calls each picked the first passage, first A and then B.','Hold the claim. The answer depended on order.']],
+ ['After fix',8,'run-0021',['Read A and B. The first reading picked B.','Check the indexing workload, the 99th percentile and the 50 ms difference.','Inspect B. The agent skipped both retries.']],
+ ['Changed amount',10,'run-0025',['Change only the claim from “by 50 ms” to “by 200 ms”.','The initial reading and follow-up checks conflicted.','Hold the claim. 200 ms is the final value.']]
+];
+const decisionSpans={"run-0022":{"chat":4,"tool":4,"fields":{"action":"abstain","review_route":"hold","held_back":1}},"run-0020":{"chat":2,"tool":3,"fields":{"action":"inspect","review_route":"joint","held_back":0}},"run-0023":{"chat":4,"tool":3,"fields":{"action":"abstain","review_route":"hold","held_back":1}}};
+const standalone=false;
+function choose(i){
+ const [status,usage,id,v,r,w,hash]=reviews[i];by('card').dataset.state=i===1?'pass':'hold';
+ for(const [k,s] of Object.entries({status,usage,traceID:'Hosted · '+id,verdict:v,reason:r,where:w,number:i===2?'by 200 ms.':'by 50 ms.'}))by(k).textContent=s;
+ by('number').classList.toggle('warn',i===2);by('openRun').href=standalone?'#trace':'measure.html#'+hash;
+ const [title,count,local,steps]=journeys[i];
+ by('traceSteps').dataset.state=i===1?'pass':'hold';
+ by('stepTitle').textContent=title; by('meter').textContent=count+' spans';
+ by('runKeys').textContent='Hosted '+id+' · Local replay '+local;
+ const detail=decisionSpans[id];
+ by('selectedTrace').textContent=id;
+ by('callMix').textContent=detail.chat+' model calls and '+detail.tool+' tool calls';
+ by('traceRoute').textContent=detail.fields.review_route;
+ by('traceHold').textContent=String(detail.fields.held_back);
+ by('traceAction').textContent=detail.fields.action;
+ by('traceMeaning').textContent=[
+ 'Two extra comparisons still left the claim on hold.',
+ 'The first reading and the calculation agreed. Inspect passage B.',
+ 'The checker held the altered claim. The final latency was 200 ms, a drop of 50 ms.'
+ ][i];
+ by('stepList').replaceChildren(...steps.map(msg=>{const node=document.createElement('li');node.textContent=msg;return node}));
+ list('[data-track]').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ list('[data-pick]').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&by('card').animate)by('card').animate([{opacity:.78,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:225})
+}
+list('[data-pick]').forEach((b,i)=>b.onclick=()=>choose(i));
+list('[data-track]').forEach((b,i)=>b.onclick=()=>choose(i));choose(1);
+if(standalone)by('openRun').onclick=()=>{by('spans').open=true};
+function compute(){
+ const n=Number(by('volume').value),a=by('pin'),b=by('pout');
+ by('count').textContent=fmt(n);by('projected').innerHTML=fmt(2*n)+' fewer calls<br>'+fmt(284*n)+' fewer tokens';
+ by('price').textContent=[a,b].every(x=>x.value!==''&&x.validity.valid)?((282*a.valueAsNumber+2*b.valueAsNumber)*n/1e6).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:4})+' per month, estimated':'Enter two non-negative rates up to $1,000,000.';
+}
+for(const k of ['volume','pin','pout'])by(k).oninput=compute;
+const f=by('film');
+function playAt(sec){
+ if(f.readyState||sec>0)f.currentTime=sec;
+ f.play().catch(()=>{by('help').textContent='Use the video controls or read the transcript below.'});
+}
+by('playDemo').addEventListener('click',()=>playAt(0));
+list('[data-go]').forEach(el=>el.onclick=()=>{playAt(+el.dataset.go);if(innerWidth<941)f.scrollIntoView({block:'center'})});
+f.addEventListener('timeupdate',()=>{let bs=list('#chapters button');let current=bs.filter(el=>+el.dataset.go<=f.currentTime).pop();bs.forEach(el=>el===current?el.setAttribute('aria-current','time'):el.removeAttribute('aria-current'))});
+const shots=[["Proposal", "47cab85d · Chat span", "Two tests proposed", "Llama proposed two experiments in one call. The Sentry span shows 411 input and 39 output tokens.", "media/proposal.jpg", "Sentry model span showing echo.measured = 2 and 450 tokens"], ["Check", "47cab85d · Resolver", "One test excluded", "Phoronix measured a separate suite. Its result did not establish the specific 25% average. The tool recorded one rejection.", "media/resolve-origins.jpg", "Resolver span with echo.rejected = 1"], ["25% average", "47cab85d · Result", "One experiment qualifies", "Read the middle column. AWS and Real Python cite CPython. Two citations still point to the same experiment.", "media/verdict.png", "Middle column of the Sentry comparison with one origin and two cited reports"], ["Any gain", "252f381d · Result", "Both tests qualify", "Read the right column. Broaden the question to any improvement. Both suites saw a speedup, so two independent measurements count.", "media/verdict.png", "Right column of the Sentry comparison with two origins"], ["Trace list", "21 Dec · Sentry", "Three successful runs", "All three completed without an error. The original reviewer counted two tests even for the precise percentage. The scoped check changed the decision.", "media/overview.jpg", "Sentry trace list showing three reviews without errors"]];
+function show(i){
+ const [tab,id,h,c,url,desc]=shots[i];by('sid').textContent=id;by('sh').textContent=h;by('sc').textContent=c;by('shot').src=url;by('shot').alt=desc;
+ list('[data-proof]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+list('[data-proof]').forEach((b,i)=>b.onclick=()=>show(i));show(0);
+by('enlarge').onclick=()=>{by('imageTitle').textContent=by('sh').textContent;by('big').src=by('shot').src;by('big').alt=by('shot').alt;by('zoom').showModal()};
+by('close').onclick=()=>by('zoom').close();
+
+const capturedTimers=[{"trace":"47cab85d","root_ms":11841.225,"chat_ms":11833.99,"tools":7,"measured":2,"origins":1,"input":411,"output":39,"scope":"exact","status":"gap","inside":0,"checks":[{"tool":"inspect_methods","start_ms":-2.316,"end_ms":-2.224,"inside":false,"ids":["p1"]},{"tool":"inspect_methods","start_ms":-2.112,"end_ms":-2.051,"inside":false,"ids":["p4"]},{"tool":"inspect_methods","start_ms":-0.608,"end_ms":-0.544,"inside":false,"ids":["p2"]},{"tool":"follow_reference","start_ms":-0.439,"end_ms":-0.408,"inside":false,"ids":["p2","p1"]},{"tool":"inspect_methods","start_ms":-0.253,"end_ms":-0.223,"inside":false,"ids":["p3"]},{"tool":"follow_reference","start_ms":-0.152,"end_ms":-0.131,"inside":false,"ids":["p3","p1"]}],"rejected":1,"window_ms":0.374,"tool_union_ms":0.0},{"trace":"run-0002","root_ms":7884.721,"chat_ms":7867.962,"tools":7,"measured":2,"origins":1,"input":411,"output":39,"scope":"exact","status":"covered","inside":6,"checks":[{"tool":"inspect_methods","start_ms":0.87,"end_ms":4.266,"inside":true,"ids":["p1"]},{"tool":"inspect_methods","start_ms":4.459,"end_ms":5.27,"inside":true,"ids":["p4"]},{"tool":"inspect_methods","start_ms":13.746,"end_ms":13.856,"inside":true,"ids":["p2"]},{"tool":"follow_reference","start_ms":13.996,"end_ms":14.034,"inside":true,"ids":["p2","p1"]},{"tool":"inspect_methods","start_ms":14.528,"end_ms":14.612,"inside":true,"ids":["p3"]},{"tool":"follow_reference","start_ms":14.719,"end_ms":14.748,"inside":true,"ids":["p3","p1"]}],"rejected":1,"window_ms":15.145,"tool_union_ms":4.468}];
+function renderClock(idx){
+ const c=capturedTimers[idx],checks=c.checks;
+ const count=checks.filter(q=>q.start_ms>=0&&q.end_ms<=c.window_ms).length;
+ const start=Math.min(0,...checks.map(q=>q.start_ms)),end=Math.max(c.window_ms,...checks.map(q=>q.end_ms));
+ const pct=t=>(3+94*(t-start)/(end-start))+'%';
+ by('clockOld').setAttribute('aria-pressed',String(idx===0));
+ by('clockNew').setAttribute('aria-pressed',String(idx===1));
+ by('clockCard').dataset.pass=String(count===checks.length);
+ by('clockScore').textContent=count+' / '+checks.length;
+ by('clockId').textContent=c.trace;
+ by('clockMessage').textContent=idx?'I started the span before resolving the evidence. All six checks now fall inside it. Both runs still count just one experiment for the 25% claim.':'All six checks finished before the timer started. The Sentry trace still showed zero errors.';
+ const rows=[{tool:'timer',start_ms:0,end_ms:c.window_ms},...checks];
+ by('clockPlot').replaceChildren(...rows.map(q=>{
+   const line=document.createElement('div'),label=document.createElement('span'),lane=document.createElement('span'),bar=document.createElement('i'),offset=document.createElement('span');
+   line.className='tickLine';lane.className='tickLane';
+   label.textContent=q.tool==='timer'?'Timer':(q.tool==='inspect_methods'?'Method ':'Cite ')+q.ids[0].toUpperCase();
+   lane.setAttribute('aria-hidden','true');
+   lane.setAttribute('style','--zero:'+pct(0)+';--left:'+pct(q.start_ms)+';--span:'+(94*(q.end_ms-q.start_ms)/(end-start))+'%');
+   lane.append(bar);offset.textContent=q.end_ms.toFixed(3);
+   line.title=q.tool+' '+q.start_ms.toFixed(3)+' to '+q.end_ms.toFixed(3)+' ms';
+   line.append(label,lane,offset);return line;
+ }));
+ by('clockRead').textContent=idx?'The last check finished '+(c.window_ms-checks.at(-1).end_ms).toFixed(3)+' ms before the timer stopped.':'The last check finished '+(-checks.at(-1).end_ms).toFixed(3)+' ms before the timer started.';
+}
+by('clockOld').onclick=()=>renderClock(0);by('clockNew').onclick=()=>renderClock(1);renderClock(0);
+const workloadRecords=[{"claim":"CPython 3.11 ran faster than 3.10 on tested workloads.","ending":"on tested workloads.","a":{"id":"run-0004","tokens":447,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0},"b":{"id":"run-0005","tokens":447,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0}},{"claim":"CPython 3.11 ran faster than 3.10 on our workloads.","ending":"on our workloads.","a":{"id":"run-0006","tokens":447,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0},"b":{"id":"run-0007","tokens":447,"origins":0,"measured":2,"unknown":2,"owner":2,"workload":0}}];
+function showScope(i){
+ const item=workloadRecords[i], result=item.b;
+ const qualified=result.origins, hold=qualified===0;
+ by('scopeWord').textContent=item.ending.split(' ')[1];
+ by('scopeUsage').textContent=result.tokens+' tokens';
+ by('scopeLabel').textContent=hold?'Forecast on hold':'Benchmark supported';
+ by('measured').textContent=String(result.measured);
+ by('qualified').textContent=String(qualified);
+ by('scopeAdvice').textContent=hold?'Keep the budget unchanged. These reports give no result for our service. Benchmark it first.':'Pilot the upgrade. Both experiments showed a speedup, but only one backs the 25% average.';
+ by('scopeTrace').textContent='Local · '+result.id;
+ by('scopePanel').dataset.state=hold?'hold':'pass';
+ by('tested').setAttribute('aria-pressed',String(i===0));
+ by('ours').setAttribute('aria-pressed',String(i===1));
+}
+by('tested').onclick=()=>showScope(0);by('ours').onclick=()=>showScope(1);
+showScope(typeof location!=='undefined' && location.search==='?workload=own'?1:0);
+</script></body></html>

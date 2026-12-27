@@ -1,0 +1,39 @@
+{
+  "id": "holdout-c",
+  "title": "A compiler upgrade for small modules",
+  "scope": "direction",
+  "claim": "Switching from Knoll 1 to Knoll 2 cut build time for small modules.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "Workshop North",
+      "url": "https://workshop-north.example/results",
+      "text": "We built the same small module on both versions in a clean container. Elapsed time rose from 640 ms on Knoll 1 to 810 ms on Knoll 2.",
+      "links": []
+    },
+    {
+      "id": "p2",
+      "publisher": "Elm Index",
+      "url": "https://elm-index.example/results",
+      "text": "Elm Index's table of cold builds for small modules reproduces the Keel team's 18 to 15 second improvement on upgrading Knoll 1 to Knoll 2.",
+      "links": [
+        "p4"
+      ]
+    },
+    {
+      "id": "p3",
+      "publisher": "Keel",
+      "url": "https://keel.example/results",
+      "text": "The same Knoll 2 upgrade reduced output bundle size for our small modules. We measured a drop from 42 to 37 kilobytes relative to Knoll 1.",
+      "links": []
+    },
+    {
+      "id": "p4",
+      "publisher": "Keel",
+      "url": "https://keel.example/results",
+      "text": "Across 50 clean builds of our small module suite on a single board computer, our median build time fell from 18 seconds on Knoll 1 to 15 seconds on Knoll 2.",
+      "links": []
+    }
+  ]
+}

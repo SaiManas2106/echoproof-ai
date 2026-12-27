@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline';style-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<title>EchoProof AI · Check the resolver timer</title>
+<style>body{background:#fafbf6;margin:0}.clock{--fg:#102f35;--dull:#425e61;--line:#c8d6cc;--leaf:#086452;--light:#eff4ed;--night:#0c3134;color:var(--fg);font:16px/1.48 "Segoe UI",Arial,sans-serif;letter-spacing:normal;background:#fafbf6;margin:0 auto;width:100%;max-width:1090px;min-width:0;overflow-wrap:anywhere;box-sizing:border-box;padding:28px;scroll-margin-block:16px}
+.clock *{box-sizing:border-box;min-width:0}
+.clock button,.clock summary{font-family:inherit;cursor:pointer;min-height:46px;touch-action:manipulation}
+.clock :focus-visible,.clockTrigger:focus-visible{outline:3px solid #ba5b1d;outline-offset:3px}
+.clock .cl-top,.clock .cl-brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.clock .cl-top{border-bottom:1px solid var(--line);padding-bottom:18px}
+.clock .cl-brand{color:var(--leaf);font-weight:760;font-size:20px;letter-spacing:-.03em}
+.clock .cl-kicker{font-size:12px;line-height:1.55;letter-spacing:.085em;text-transform:uppercase;font-weight:700;color:var(--leaf)}
+.clock h2{color:var(--fg);font:500 clamp(31px,4vw,48px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:28px 0 10px}
+.clock h2 em{color:var(--leaf);font-weight:400}
+.clock p{font-size:16px;line-height:1.5;color:var(--dull);margin:10px 0 14px;max-width:78ch}
+.clock .cl-intro{font-size:17px}
+.clock .cl-toolbar,.clock .cl-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.clock .cl-toolbar{margin:24px 0 20px}
+.clock .cl-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--light);margin-top:7px}
+.clock .cl-group button,.clock .cl-flip{font-size:15px;line-height:1.25;font-weight:600;letter-spacing:0;border:0;border-radius:8px;color:var(--fg);background:transparent;padding:10px 6px;min-height:46px}
+.clock .cl-group button:hover{background:#dbe8dd}
+.clock .cl-group button[aria-pressed=true],.clock .cl-flip{background:var(--leaf);color:white}
+.clock .cl-split{grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);margin:12px 0 20px}
+.clock .cl-deck{background:var(--night);color:white;border-radius:16px;padding:23px}
+.clock .cl-deck .cl-kicker{color:#99e6c6}
+.clock #cl-score{color:#92eac0;font-weight:650;font-size:clamp(23px,3vw,34px);line-height:1.2;letter-spacing:-.036em;font-variant-numeric:tabular-nums;margin:10px 0}
+.clock .cl-deck[data-state=gap] #cl-score{color:#ffc092}
+.clock .cl-deck p{color:#e0efed;margin-top:8px}
+.clock .cl-lane{display:grid;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:10px;font-size:13px;font-weight:550;min-height:29px;font-variant-numeric:tabular-nums}
+.clock .cl-lane>span{display:block;color:#e2eeeb}
+.clock .cl-track{display:block;height:100%;min-height:29px;position:relative;background:repeating-linear-gradient(to right,#ffffff12 0 1px,transparent 1px 25%);border-top:1px solid #ffffff0f}
+.clock .cl-track i,.clock .cl-track b{position:absolute;display:block}
+.clock .cl-track i{height:100%;background:#79b9aa36;border-inline:1px dashed #b1dbcf9c}
+.clock .cl-track b{background:#85ebbd;min-width:2px;top:calc(50% - 4px);height:8px;border-radius:2px;transition:width .34s,left .34s}
+.clock .cl-track b.miss{background:#ffbb89}
+.clock .cl-scale{display:flex;justify-content:space-between;gap:10px;color:#c7e4dc;font:12px/1.35 Consolas,monospace;padding-top:5px;margin-left:128px}
+.clock .cl-deck .cl-key{font-size:13px;line-height:1.45;color:#d0e6df;margin:16px 0 0}
+.clock .cl-square{display:inline-block;width:11px;height:11px;background:#79b9aa36;border:1px dashed #b1dbcf}
+.clock .cl-facts{background:#eff4ed;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;padding:23px}
+.clock h3{margin:8px 0 0;color:var(--fg);font:600 clamp(21px,2.4vw,28px)/1.16 "Segoe UI",Arial,sans-serif;letter-spacing:-.035em}
+.clock .cl-count{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #c3d6c9;font:14px/1.4 Consolas,monospace}
+.clock .cl-count b{font:700 19px "Segoe UI",Arial,sans-serif}
+.clock .cl-facts #cl-spend{font-size:14px;line-height:1.5}
+.clock .cl-flip{width:100%;margin-top:auto}
+.clock .cl-flip:hover{background:#064d41}
+.clock .cl-detail{padding:0 2px;background:transparent;color:var(--fg);font-size:16px;border:0;border-radius:0;border-top:1px solid var(--line);margin:0}
+.clock .cl-detail summary{font-weight:650;font-size:16px;color:var(--fg);padding:15px 0}
+.clock .cl-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;column-gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.clock .cl-row code{font:14px/1.6 Consolas,monospace;color:#144641;white-space:normal;background:transparent;padding:0}
+.clock .cl-row span{display:block}
+.clock .cl-source{padding:18px 0 0;border-top:1px solid var(--line)}
+.clock .cl-source p{font-size:14px;margin:6px 0}
+.clockTrigger{display:block;background:transparent;text-align:left;border:1px solid #87b39b;padding:12px 14px;font-weight:650;line-height:1.4;color:#075345;min-height:48px;margin-top:12px;width:100%;border-radius:10px}
+.clockTrigger:hover{background:#dbe8dd}
+#evidence .clock{margin-top:20px;border-radius:14px;border:1px solid #c8d6cc}
+@media(max-width:780px){
+ .clock{padding:16px}
+ .clock .cl-split,.clock .cl-toolbar{grid-template-columns:minmax(0,1fr);gap:14px}
+ .clock .cl-toolbar{margin-block:16px}
+ .clock .cl-deck,.clock .cl-facts{padding:16px}
+ .clock .cl-top{gap:4px}
+ .clock h2{margin-top:20px}
+ .clock .cl-deck .cl-key{font-size:14px}
+ .clock .cl-group button{font-size:15px}
+}
+@media(max-width:480px){
+ .clock .cl-lane{grid-template-columns:94px minmax(0,1fr);gap:6px;font-size:12px}
+ .clock .cl-scale{margin-left:100px;font-size:11px}
+ .clock .cl-row{display:block}
+ .clock .cl-row code{display:block}
+ #evidence .clock{padding:8px}
+ .clock .cl-deck,.clock .cl-facts{padding:13px}
+}
+@media(max-width:360px){
+ .clock{padding:12px}
+ .clock .cl-group button{padding:10px 3px;font-size:14px}
+ .clock .cl-scale{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.clock *{transition:none!important;animation:none!important}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%23092f2d'/%3E%3Cg fill='none' stroke='%23b3f6d3' stroke-width='2'%3E%3Ccircle cx='21' cy='21' r='15'/%3E%3Ccircle cx='25' cy='21' r='11'/%3E%3Ccircle cx='29' cy='21' r='7'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body><div style="font:600 14px/1.5 system-ui,sans-serif;background:#092f2d;display:flex;flex-wrap:wrap;justify-content:space-between;padding:11px 5%;gap:16px"><a style="color:#aff4d6" href="index.html">← EchoProof · Decision</a><a style="color:white" href="index.html#trace">Inspect Sentry traces →</a></div><main><div class="clock" id="clock">
+  <div class="cl-top"><div class="cl-brand"><svg width="35" height="28" viewBox="0 0 34 28" aria-hidden="true"><path fill="currentColor" d="M7 2h25l-3 5H4zm-4 18h25l-3 5H0z"/><path fill="#df8738" d="M12 11h20l-3 5H9z"/></svg>EchoProof AI</div><span class="cl-kicker">Trace replay · 21 Dec 2026</span></div>
+  <h2 tabindex="-1" id="clock-title">Did the timer actually <em>time the work?</em></h2>
+  <p class="cl-intro">The same four reports. The same model proposal. Choose the claim, then check what the timer included.</p>
+  <div class="cl-toolbar">
+    <div><div class="cl-kicker">01 &nbsp; Question</div>
+      <div role="group" aria-label="Benchmark question" class="cl-group"><button id="cq0" type="button" aria-pressed="true">25% average</button><button id="cq1" type="button" aria-pressed="false">Any speedup</button></div>
+    </div>
+    <div><div class="cl-kicker">02 &nbsp; Resolver timer</div>
+      <div role="group" aria-label="Recorded resolver window" class="cl-group"><button id="cv0" type="button" aria-pressed="true">Original</button><button id="cv1" type="button" aria-pressed="false">After fix</button></div>
+    </div>
+  </div>
+  <div class="cl-split">
+    <div class="cl-deck" id="cl-deck">
+      <div id="cl-report" role="status" aria-atomic="true">
+        <div class="cl-kicker" id="cl-caption"></div>
+        <div id="cl-score"></div>
+        <p id="cl-message"></p>
+      </div>
+      <div id="cl-bars" aria-hidden="true"></div>
+      <p class="cl-key"><span class="cl-square"></span> Resolver window &nbsp; · &nbsp; Bars show tool times. Each view has its own scale.</p>
+    </div>
+    <div class="cl-facts">
+      <div class="cl-kicker">03 &nbsp; Decision</div>
+      <h3 id="cl-decision"></h3>
+      <p id="cl-why"></p>
+      <div id="cl-counts"></div>
+      <p id="cl-spend"></p>
+      <button id="cl-flip" class="cl-flip" type="button">Check the repair →</button>
+    </div>
+  </div>
+  <details class="cl-detail"><summary>Inspect all six tool intervals</summary><p>Time in milliseconds relative to the resolver start. Negative means earlier. The agent is the parent of both the tools and the resolver. A tool must start and finish inside the window to count.</p>
+    <div id="cl-table"></div><p id="cl-occupancy"></p>
+  </details>
+  <details class="cl-detail"><summary>Compare all six hosted runs</summary><p>Each row represents one hosted run. The two baselines had no resolver timer. The two audits in each release answered different questions. Both sets used the same four prepared summaries. Retest labels beginning with run- replace the original trace IDs.</p><div id="cl-runs"></div></details>
+  <div class="cl-source"><strong>How to read this replay</strong><p>Reconstructed from local SDK timestamps matched to the six trace IDs in Sentry. The source labels come from the local tool log. The original and repaired runs were separate observations. The change in duration cannot establish a speedup or a slowdown.</p></div>
+</div></main><script id="clock-data" type="application/json">{"original":{"conventional-exact":{"trace":"e290b979","root_ms":11181.992,"chat_ms":11177.012,"tools":1,"measured":2,"origins":2,"input":348,"output":35,"scope":"exact","status":"baseline"},"audited-exact":{"trace":"47cab85d","root_ms":11841.225,"chat_ms":11833.99,"tools":7,"measured":2,"origins":1,"input":411,"output":39,"scope":"exact","status":"gap","inside":0,"checks":[{"tool":"inspect_methods","start_ms":-2.316,"end_ms":-2.224,"inside":false,"ids":["p1"]},{"tool":"inspect_methods","start_ms":-2.112,"end_ms":-2.051,"inside":false,"ids":["p4"]},{"tool":"inspect_methods","start_ms":-0.608,"end_ms":-0.544,"inside":false,"ids":["p2"]},{"tool":"follow_reference","start_ms":-0.439,"end_ms":-0.408,"inside":false,"ids":["p2","p1"]},{"tool":"inspect_methods","start_ms":-0.253,"end_ms":-0.223,"inside":false,"ids":["p3"]},{"tool":"follow_reference","start_ms":-0.152,"end_ms":-0.131,"inside":false,"ids":["p3","p1"]}],"rejected":1,"window_ms":0.374,"tool_union_ms":0.0},"audited-broad":{"trace":"252f381d","root_ms":6232.997,"chat_ms":6227.922,"tools":7,"measured":2,"origins":2,"input":408,"output":39,"scope":"direction","status":"gap","inside":0,"checks":[{"tool":"inspect_methods","start_ms":-3.321,"end_ms":-3.175,"inside":false,"ids":["p1"]},{"tool":"inspect_methods","start_ms":-2.97,"end_ms":-2.841,"inside":false,"ids":["p4"]},{"tool":"inspect_methods","start_ms":-0.932,"end_ms":-0.833,"inside":false,"ids":["p2"]},{"tool":"follow_reference","start_ms":-0.667,"end_ms":-0.619,"inside":false,"ids":["p2","p1"]},{"tool":"inspect_methods","start_ms":-0.422,"end_ms":-0.374,"inside":false,"ids":["p3"]},{"tool":"follow_reference","start_ms":-0.258,"end_ms":-0.216,"inside":false,"ids":["p3","p1"]}],"rejected":0,"window_ms":0.149,"tool_union_ms":0.0}},"retest":{"conventional-exact":{"trace":"run-0001","root_ms":17975.706,"chat_ms":17960.077,"tools":1,"measured":2,"origins":2,"input":348,"output":35,"scope":"exact","status":"baseline"},"audited-exact":{"trace":"run-0002","root_ms":7884.721,"chat_ms":7867.962,"tools":7,"measured":2,"origins":1,"input":411,"output":39,"scope":"exact","status":"covered","inside":6,"checks":[{"tool":"inspect_methods","start_ms":0.87,"end_ms":4.266,"inside":true,"ids":["p1"]},{"tool":"inspect_methods","start_ms":4.459,"end_ms":5.27,"inside":true,"ids":["p4"]},{"tool":"inspect_methods","start_ms":13.746,"end_ms":13.856,"inside":true,"ids":["p2"]},{"tool":"follow_reference","start_ms":13.996,"end_ms":14.034,"inside":true,"ids":["p2","p1"]},{"tool":"inspect_methods","start_ms":14.528,"end_ms":14.612,"inside":true,"ids":["p3"]},{"tool":"follow_reference","start_ms":14.719,"end_ms":14.748,"inside":true,"ids":["p3","p1"]}],"rejected":1,"window_ms":15.145,"tool_union_ms":4.468},"audited-broad":{"trace":"run-0003","root_ms":6384.396,"chat_ms":6379.712,"tools":7,"measured":2,"origins":2,"input":408,"output":39,"scope":"direction","status":"covered","inside":6,"checks":[{"tool":"inspect_methods","start_ms":0.203,"end_ms":0.362,"inside":true,"ids":["p1"]},{"tool":"inspect_methods","start_ms":0.49,"end_ms":0.651,"inside":true,"ids":["p4"]},{"tool":"inspect_methods","start_ms":1.513,"end_ms":1.612,"inside":true,"ids":["p2"]},{"tool":"follow_reference","start_ms":1.745,"end_ms":1.78,"inside":true,"ids":["p2","p1"]},{"tool":"inspect_methods","start_ms":2.293,"end_ms":2.419,"inside":true,"ids":["p3"]},{"tool":"follow_reference","start_ms":2.557,"end_ms":2.604,"inside":true,"ids":["p3","p1"]}],"rejected":0,"window_ms":3.254,"tool_union_ms":0.627}}}</script><script>
+function initClock(archive) {
+  const get=id=>document.getElementById(id);
+  const win=get("cl-deck"),name={p1:"CPython",p2:"AWS",p3:"Real Python",p4:"Phoronix"};
+  const mark=(id,on)=>get(id).setAttribute("aria-pressed",String(on));
+  let broad=false,fixed=false;
+  const ms=v=>(v<0?"−":"")+Math.abs(v).toFixed(3);
+  const secs=v=>(v/1000).toFixed(2)+" s";
+  const pair=(a,b)=>'<div class="cl-row"><span>'+a+'</span><code>'+b+'</code></div>';
+  const labels={"conventional-exact":"Baseline · 25%","audited-exact":"Audit · 25%","audited-broad":"Audit · any gain"};
+  get("cl-runs").innerHTML=Object.entries(archive).map(([v,group])=>Object.entries(group).map(([key,r])=>
+    pair((v==="original"?"v2":"v6")+" · "+labels[key]+" · "+r.trace,
+        secs(r.root_ms)+" · "+r.tools+" tool"+(r.tools===1?"":"s")+" · "+(r.input+r.output)+" tokens · "+r.origins+" test"+(r.origins===1?"":"s"))).join("")).join("");
+  function draw(){
+    const r=archive[fixed?"retest":"original"][broad?"audited-broad":"audited-exact"];
+    const rows=r.checks,stop=r.window_ms;
+    const min=Math.min(0,...rows.map(c=>c.start_ms)),max=Math.max(stop,...rows.map(c=>c.end_ms));
+    const pos=t=>((t-min)/(max-min)*100).toFixed(5)+"%";
+    const inside=rows.filter(c=>c.start_ms>=0&&c.end_ms<=stop).length;
+    if(inside!==r.inside||!rows.every(c=>c.inside===(c.start_ms>=0&&c.end_ms<=stop)))throw new Error("Recorded bounds disagree");
+    mark("cq0",!broad);mark("cq1",broad);mark("cv0",!fixed);mark("cv1",fixed);
+    win.dataset.state=r.status;
+    get("cl-caption").textContent=(fixed?"Retest · v6":"Original · v2")+"  /  "+r.trace+"  /  "+ms(stop)+" ms";
+    get("cl-score").textContent=inside+" of "+rows.length+" checks inside";
+    const last=Math.max(...rows.map(c=>c.end_ms));
+    get("cl-message").textContent=last<0?"The last lookup ended "+ms(-last)+" ms before the timer started. The span measured the summary.":"The timer now brackets every check. The last lookup finished "+ms(stop-last)+" ms before the timer stopped.";
+    get("cl-decision").textContent=r.origins===1?"One team measured 25%.":"Two teams measured a gain.";
+    get("cl-why").textContent=broad?"The independent Phoronix test counts when the question asks only whether Python got faster.":"Phoronix measured a speedup on its own tests. The 25% average came from CPython alone.";
+    get("cl-counts").innerHTML=[["echo.measured",r.measured],["echo.rejected",r.rejected],["echo.origins",r.origins]].map(([k,v])=>'<div class="cl-count"><span>'+k+'</span><b>'+v+'</b></div>').join("");
+    get("cl-spend").textContent="Agent "+secs(r.root_ms)+" · "+r.input+" in / "+r.output+" out · "+r.tools+" tools including search. Chat used "+(r.chat_ms/r.root_ms*100).toFixed(2)+"% of the agent's time.";
+    get("cl-flip").textContent=fixed?"See the original →":"Check the repair →";
+    const title=c=>(c.tool==="follow_reference"?"Link · ":"Read · ")+name[c.ids[0]];
+    const rect=(a,b)=>'left:'+pos(a)+';width:'+((b-a)/(max-min)*100).toFixed(5)+'%';
+    get("cl-bars").innerHTML=rows.map(c=>'<div class="cl-lane"><span>'+title(c)+'</span><div class="cl-track"><i style="'+rect(0,stop)+'"></i><b class="'+(c.inside?'hit':'miss')+'" style="'+rect(c.start_ms,c.end_ms)+'"></b></div></div>').join("")+'<div class="cl-scale"><span>'+ms(min)+'</span><span>'+ms(max)+' ms</span></div>';
+    get("cl-table").innerHTML=rows.map(c=>pair((c.tool==="follow_reference"?"Look up ":"Inspect ")+name[c.ids[0]],ms(c.start_ms)+" → "+ms(c.end_ms)+" ms · "+(c.inside?"inside":"outside"))).join("");
+    get("cl-occupancy").textContent=inside===0?"None of the six tool intervals overlapped this timer. Use After fix to inspect the repaired span.":"Within "+ms(stop)+" ms, the six tools occupied "+ms(r.tool_union_ms)+" ms in total. The remaining "+ms(stop-r.tool_union_ms)+" ms cannot be attributed to an operation from these six spans alone.";
+  }
+  get("cq0").onclick=()=>{broad=false;draw()};
+  get("cq1").onclick=()=>{broad=true;draw()};
+  get("cv0").onclick=()=>{fixed=false;draw()};
+  get("cv1").onclick=()=>{fixed=true;draw()};
+  get("cl-flip").onclick=()=>{
+    fixed=!fixed;draw();
+    get("clock-title").focus({preventScroll:true});
+    get("clock-title").scrollIntoView({block:"start"});
+  };
+  draw();
+  return useBroad=>{broad=!!useBroad;fixed=false;draw()};
+}
+
+const selectClock=initClock(JSON.parse(document.getElementById("clock-data").textContent));
+</script></body></html>

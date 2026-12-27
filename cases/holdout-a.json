@@ -1,0 +1,43 @@
+{
+  "id": "holdout-a",
+  "title": "Packaging throughput across platforms",
+  "scope": "direction",
+  "claim": "Purl 9 packed more files per second than Purl 8.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "Byte Dispatch",
+      "url": "https://byte-dispatch.example/results",
+      "text": "The 301 files per second for Purl 9 and 260 for Purl 8 in our chart are from Sound Shed's workstation series.",
+      "links": [
+        "p3"
+      ]
+    },
+    {
+      "id": "p2",
+      "publisher": "Ridge Tools",
+      "url": "https://ridge-tools.example/results",
+      "text": "Linux archive trial K consisted of 500,000 custom files on Ridge Tools' production replica. Our counter recorded 7,900 files per second under Purl 9 and 6,420 under Purl 8.",
+      "links": []
+    },
+    {
+      "id": "p3",
+      "publisher": "Sound Shed",
+      "url": "https://sound-shed.example/results",
+      "text": "Following Ridge Tools' Linux report, we timed our own archive of 9,000 clips on a Mac workstation. Purl 8 packed 260 files per second and Purl 9 packed 301.",
+      "links": [
+        "p2"
+      ]
+    },
+    {
+      "id": "p4",
+      "publisher": "Byte Dispatch",
+      "url": "https://byte-dispatch.example/results",
+      "text": "Ridge Tools also saw a packing throughput gain for Purl 9 over Purl 8 on its Linux replica.",
+      "links": [
+        "p2"
+      ]
+    }
+  ]
+}

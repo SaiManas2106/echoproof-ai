@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en"><head><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoProof AI · Python migration review</title>
+<meta name="description" content="Review a Python upgrade claim. Follow four public reports back to two experiments and inspect the Sentry traces behind the decision.">
+<meta name="theme-color" content="#092f2d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%23092f2d'/%3E%3Cg fill='none' stroke='%23b3f6d3' stroke-width='2'%3E%3Ccircle cx='21' cy='21' r='15'/%3E%3Ccircle cx='25' cy='21' r='11'/%3E%3Ccircle cx='29' cy='21' r='7'/%3E%3C/g%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#0a312f;--deep:#072825;--green:#006552;--mint:#b4f4ce;--dim:#516b65;--hair:#d1ddd6;--warm:#994719;--paper:#f6f6f0;--faint:#e8f3ec;--white:#fffefa;--serif:Georgia,Cambria,serif;--mono:Consolas,'Courier New',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 'Segoe UI',system-ui,sans-serif}
+html{scroll-padding-top:14px}
+button,input,textarea{font:inherit;color:inherit}
+button,.dark,.signal{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:var(--white);border:1px solid #becfc6;border-radius:10px;padding:11px 17px;min-height:44px;font-weight:650;font-size:15px;line-height:1.32;transition:background .16s ease,color .16s ease,box-shadow .16s ease;text-decoration:none}
+button svg,.dark svg{flex:none;width:18px;height:18px}
+button:hover{background:#e5f3e8}
+button:disabled{opacity:.55;cursor:default}
+a{color:var(--green);font-weight:650;text-underline-offset:4px}
+a:hover,.link:hover{text-decoration:underline}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ba5b1d;outline-offset:4px}
+.result :focus-visible,.capture :focus-visible{outline-color:#ffc78f}
+.wrap{width:min(1190px,91.5%);margin:0 auto}
+.skip{position:absolute;left:1em;top:-150px;background:white;padding:12px;z-index:40}
+.skip:focus{top:12px}
+header{background:var(--white);border-bottom:1px solid var(--hair)}
+.top,nav,.brand,.row,.actions,.tools,footer .wrap{display:flex;align-items:center}
+.row,footer .wrap{justify-content:space-between;gap:1em}
+.top{justify-content:space-between;gap:22px;min-height:77px}
+.brand{text-decoration:none;letter-spacing:-.04em;font-size:24px;color:var(--ink);gap:10px;font-weight:740}
+.brand svg{height:36px;width:36px;color:var(--green)}
+.brand i{font:700 14px var(--mono);letter-spacing:0;background:#d7f0dd;border-radius:5px;padding:3px 5px;margin-left:-4px}
+nav{align-self:stretch;gap:clamp(14px,3vw,40px)}
+nav a{display:flex;align-items:center;text-decoration:none;color:var(--dim);font-size:15px;font-weight:640;position:relative;min-height:48px;height:100%}
+nav a[aria-current]{color:var(--green)}
+nav a[aria-current]:after{content:'';position:absolute;bottom:0;height:3px;background:var(--green);border-radius:8px;width:100%}
+.dark{color:white;background:var(--ink);border-color:transparent}
+.dark:hover{background:var(--green);text-decoration:none}
+.dark svg,.dark small{color:var(--mint)}
+.dark small{font:600 14px var(--mono);padding-left:6px;border-left:1px solid #80ba9977}
+#watch{gap:7px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font:400 clamp(40px,4.55vw,66px)/1.045 var(--serif);letter-spacing:-.044em;text-wrap:balance;margin:18px 0}
+h2{font-size:clamp(21px,2.1vw,27px);line-height:1.24;letter-spacing:-.025em}
+h3{font-size:23px;letter-spacing:-.02em;line-height:1.22}
+p{color:var(--dim)}
+main:focus{outline:none}
+main>section{padding:clamp(28px,3.2vw,48px) 0}
+main>section:not(#decision)>.lead{max-width:780px;margin-bottom:26px}
+.eyebrow,.steps small,.legend,code{font:600 13px/1.42 var(--mono);letter-spacing:.045em}
+.eyebrow{text-transform:uppercase;display:flex;align-items:center;gap:10px;color:var(--green);flex-wrap:wrap}
+.sep{color:#819690}
+.dot{width:8px;height:8px;border-radius:50%;background:#07966d;box-shadow:0 0 0 4px #dceee0;flex:none;margin:0 2px 0 4px}
+.lead{font-size:clamp(16px,1.35vw,19px);max-width:650px;line-height:1.55}
+.intro{display:grid;grid-template-columns:1.38fr 1fr;gap:clamp(30px,5.6vw,82px);align-items:stretch}
+.questions{align-self:center;padding:6px 0}
+.switch{display:inline-flex;gap:4px;background:#e6ebe3;padding:4px;border-radius:14px;border:1px solid #d6dfd7;max-width:100%;margin-top:24px}
+.switch button{padding:10px clamp(13px,1.8vw,25px);background:none;border:0;min-height:44px;font-weight:650}
+.switch button:hover,.steps button:hover{background:#f9fff9}
+.switch button[aria-pressed=true]{color:white;background:var(--green);box-shadow:0 2px 4px #0f393029}
+.result{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;gap:12px;background:linear-gradient(116deg,var(--deep) 22%,#0d433a);color:var(--white);padding:clamp(22px,2.4vw,36px);border-radius:23px;position:relative;isolation:isolate;overflow:hidden}
+.result>*{z-index:1}
+.result .orb{position:absolute;z-index:0;pointer-events:none;right:-16%;top:-19%;width:73%;opacity:.31}
+.result .eyebrow{color:var(--mint)}
+.result p{color:#ddede4;margin-top:6px;font-size:16px}
+.score{display:flex;align-items:baseline;line-height:1;gap:14px;color:#dfede6;font-weight:600;font-size:22px}
+.score strong{font:400 84px/.88 var(--serif);color:var(--mint)}
+.signal{border:0;background:var(--mint);color:var(--ink);margin-top:6px}
+.signal:hover{background:white}
+.panel{padding:clamp(20px,2.25vw,32px);background:var(--white);border:1px solid var(--hair);border-radius:21px;margin-top:24px;box-shadow:0 5px 16px #0a362d03}
+.link{border:0;color:var(--green);padding:6px 0;background:none;text-align:left;justify-content:flex-start}
+.link:hover{background:none}
+.heading p{margin-top:4px;font-size:15px}
+.graph{display:grid;grid-template-columns:28% 10% 24% 38%;align-items:center;margin-top:22px}
+.nodes{display:grid;gap:8px}
+.nodes button{width:100%;justify-content:flex-start;min-height:52px;gap:10px;padding:8px clamp(8px,1vw,15px)}
+.nodes button svg{color:var(--green)}
+.nodes span{margin-left:auto;font-size:13px;font-weight:500;color:var(--dim)}
+.nodes button[aria-pressed=true]{border-color:#087960;background:#ecf7ee;box-shadow:inset 0 0 0 1px #087960}
+.paths{width:100%;height:232px;overflow:visible}
+.paths path{fill:none;stroke:#9db7a9;stroke-width:1.45;vector-effect:non-scaling-stroke}
+.paths path.chosen{stroke:#02755a;stroke-width:2.5;stroke-dasharray:6 4;animation:draw 1.6s linear 1}
+.origins{display:flex;flex-direction:column;gap:10px}
+.origin{display:grid;align-content:center;gap:4px;border-radius:12px;background:#e8f4eb;padding:11px 17px;min-height:102px}
+.origin b{font-size:17px}
+.origin span{font-size:14px;color:var(--dim)}
+.origin strong{font-size:14px;color:var(--green)}
+.origin.miss{background:#fbecdc}
+.origin.miss strong{color:var(--warm)}
+#explainer{margin-left:clamp(20px,2.4vw,34px);padding-left:clamp(20px,2.4vw,34px);border-left:1px solid var(--hair);font-size:15px;min-height:230px;display:grid;align-content:center;gap:7px}
+#explainer .eyebrow{font-size:12px}
+.answer{color:var(--ink);font-weight:600}
+.note{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:24px 30px;margin-top:22px;background:#e2eee3;border-radius:18px}
+.note p{font:400 23px/1.42 var(--serif);margin-top:8px;color:var(--ink);max-width:815px}
+.note>div+div{flex:none}
+#copyResult{display:block;color:var(--green);font-size:14px;text-align:center}
+#pending:not(:empty){border-top:1px solid var(--hair);margin:17px 0 5px;padding-top:16px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.steps button{display:grid;text-align:left;justify-content:start;padding:14px 18px;font-size:18px;gap:4px}
+.steps small{font-size:13px;color:var(--dim);letter-spacing:0}
+.steps button[aria-pressed=true]{background:var(--ink);color:white;border-color:transparent}
+.steps button[aria-pressed=true] small{color:var(--mint)}
+.inspect{display:grid;grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);gap:3.3%;align-items:center;margin-top:16px}
+.story{display:grid;gap:18px;align-content:center;padding:5px}
+.story h2{font:400 clamp(29px,3vw,42px)/1.12 var(--serif);letter-spacing:-.03em}
+.story p{font-size:17px;color:var(--ink)}
+code{padding:8px 11px;background:var(--faint);color:var(--green);border-radius:6px;overflow-wrap:anywhere;letter-spacing:0;font-size:15px;width:fit-content}
+p.hint,.story .hint{font-size:14px;color:var(--dim)}
+.controls{justify-content:flex-start;gap:10px}
+.capture{min-width:0;background:#252426;border-radius:16px;padding:10px}
+#enlarge{display:block;padding:0;position:relative;background:transparent;border:0;width:100%;overflow:hidden}
+#shot{display:block;width:100%;max-height:405px;object-fit:contain}
+#enlarge span{position:absolute;bottom:8px;right:9px;color:var(--ink);background:var(--mint);font-size:14px;padding:7px 10px;border-radius:7px}
+.stats,.legend{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stats{color:white;margin:10px 6px 4px;font:600 14px/1.45 var(--mono)}
+summary{cursor:pointer;font-size:17px;font-weight:650;min-height:34px;padding:6px 0}
+details.panel{padding-block:14px}
+details p{margin-block:15px}
+.stat{display:grid;grid-template-columns:1.2fr .8fr .95fr;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums;padding:13px 0;border-bottom:1px solid var(--hair)}
+.stat b{font-weight:600}
+.stat span{color:var(--dim);text-align:right}
+#rows .stat{grid-template-columns:1.65fr .7fr .7fr 1fr}
+.timing,.saving{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(26px,4vw,65px)}
+.timing .switch{margin:0}
+#coverage{font:400 57px/1.1 var(--serif);margin:22px 0 12px;color:var(--green);letter-spacing:-.035em}
+#insight{margin:12px 0 22px}
+.legend{font-size:14px;text-transform:none;font-weight:500;letter-spacing:0}
+.legend i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:5px;background:#c7e7d4}
+.legend span+span i{background:var(--green)}
+#bars{margin:18px 0}
+.timeRow{display:grid;align-items:center;grid-template-columns:136px auto;gap:9px;font-size:14px;font-weight:540;min-height:33px}
+.track{height:32px;position:relative;background:linear-gradient(to right,#f4f3ef var(--start),#d6ecdf var(--start))}
+.track:after{content:"";position:absolute;left:var(--start);top:0;bottom:0;border-left:1px solid var(--green)}
+.track i{position:absolute;top:10px;height:12px;border-radius:3px;min-width:3px;background:var(--green)}
+.axis{margin-left:145px;display:flex;justify-content:space-between;font:13px var(--mono);color:var(--dim);gap:6px;margin-top:6px}
+.timing details{margin-top:14px}
+#intervals .stat{font-size:14px;grid-template-columns:1fr 1fr}
+.saving{grid-template-columns:1fr 1fr}
+.saving h2,.saving p{margin-top:12px}
+.pairs{margin-top:12px}
+.pairs table{width:100%;border-collapse:collapse;font-size:clamp(13px,1.3vw,16px);font-variant-numeric:tabular-nums}
+.pairs caption{text-align:left;font-weight:600;margin-bottom:8px;color:var(--dim)}
+.pairs :is(td,th){border-bottom:1px solid var(--hair);text-align:left;padding:7px 3px}
+.pairs :is(td,th):nth-child(n+3){text-align:right}
+.pairs summary{font-size:16px;min-height:44px;display:list-item;padding:11px 0}
+.actions,.tools{gap:16px;flex-wrap:wrap}
+.actions{margin-top:22px}
+footer{border-top:1px solid var(--hair);font-size:14px;color:var(--dim)}
+footer .wrap{min-height:90px;flex-wrap:wrap;gap:12px;padding:16px 0}
+footer a{color:var(--green)}
+dialog{background:var(--white);color:var(--ink);width:min(690px,94%);max-width:94vw;max-height:94dvh;padding:0;border:1px solid var(--hair);border-radius:20px;overscroll-behavior:contain}
+dialog::backdrop{background:#021e1ce6}
+body:has(dialog[open]){overflow:hidden}
+dialog.wide{width:min(1170px,95vw)}
+.modalHead{position:sticky;top:0;z-index:4;padding:12px 22px;background:var(--white);border-bottom:1px solid var(--hair)}
+.modalHead h2{font-size:22px}
+#close{flex:none}
+#modalText,#zoomView,#theatre{padding:20px 24px 26px}
+#modalText p,#modalText li,#theatre p{margin:0 0 14px}
+#modalText ol{padding-left:22px}
+#modalText strong,#modalText b{color:var(--ink)}
+#modalText textarea{width:100%;padding:12px;min-height:170px}
+#theatre video{width:100%;max-height:64dvh;background:var(--deep);display:block;border-radius:10px;aspect-ratio:16/9}
+#theatre #sound{margin:0;font-size:14px;flex:1 1 190px}
+.mediaHelp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+#chapters button[aria-current=time]{background:#113b36;color:white}
+#words button[aria-current=time]{background:#dff7e9;color:#103e34;box-shadow:inset 4px 0 #087960}
+#chapters button{min-height:44px}
+#chapters{gap:8px;margin:12px 0}
+#chapters button{font-size:14px;padding:9px 13px}
+#words p{display:grid;grid-template-columns:55px 1fr;gap:8px}
+.zoomBox{overflow:auto;max-height:66dvh;background:#232226;border-radius:8px;margin-bottom:12px}
+.zoomBox img{display:block;width:100%;height:auto;margin:auto}
+.zoomBox img.actual{width:auto;max-width:none}
+@keyframes enter{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes draw{to{stroke-dashoffset:-40}}
+.enter{animation:enter .32s ease-out}
+@media(max-width:1050px){
+ .intro{gap:26px;grid-template-columns:1.16fr 1fr}
+ .graph{grid-template-columns:41% 20% 39%}
+ #explainer{grid-column:1/-1;margin:20px 0 0;padding:20px 0 0;border:0;border-top:1px solid var(--hair);min-height:0}
+ .steps button{padding:12px;font-size:16px}
+ .inspect{grid-template-columns:1fr 1.15fr}
+ .story{gap:12px}
+ .timing,.saving{gap:25px}
+ .stat{font-size:15px}
+}
+@media(max-width:860px){
+ .top{flex-wrap:wrap;gap:0;min-height:0;padding-top:12px}
+ nav{order:3;flex:0 0 100%;justify-content:center;gap:10%;margin-top:4px}
+ .intro,.inspect,.timing,.saving{grid-template-columns:1fr;gap:20px}
+ .intro .lead{max-width:100%}
+ h1{font-size:clamp(39px,6.6vw,54px)}
+ .result{display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:center}
+ .result .score{display:grid;gap:6px}
+ .score strong{font-size:66px}
+ .score span{font-size:17px}
+ .result .eyebrow,.result button{grid-column:1/-1;justify-self:start}
+ .orb{display:none}
+ .heading,.run .row{align-items:flex-start;gap:6px;flex-direction:column}
+ .note{align-items:flex-start;flex-direction:column;gap:14px;padding:22px}
+ .steps{grid-template-columns:repeat(6,1fr);gap:7px}
+ .steps button{grid-column:span 2;display:grid;gap:2px;text-align:center;justify-content:center}
+ .steps button:nth-child(n+4){grid-column:span 3}
+ .capture{padding:8px}
+ .story{padding:0}
+ .controls{justify-content:space-between}
+ #rows .stat{grid-template-columns:1fr 1fr}
+ #rows .stat b{text-align:right}
+ .tools{order:3;width:100%}
+ .stat{font-size:16px}
+}
+@media(max-width:560px){
+ .wrap{width:calc(100% - 32px)}
+ .brand{font-size:20px;gap:6px}
+ .brand i{font-size:12px;margin-left:0}
+ .brand svg{width:29px;height:29px}
+ #watch{gap:5px;font-size:14px;padding:8px 11px}
+ #watch svg{width:15px}
+ .extra{display:none}
+ nav{gap:10px;justify-content:space-between}
+ nav a{font-size:14px}
+ main>section{padding:23px 0}
+ .questions{padding:0}
+ h1{font-size:clamp(34px,9vw,46px);margin:14px 0}
+ .eyebrow{font-size:11.5px;letter-spacing:.03em;gap:7px}
+ .lead{line-height:1.45;font-size:15.5px}
+ .switch{margin-top:17px}
+ #claims{display:grid;grid-template-columns:1.08fr 1.06fr 1fr;gap:3px;padding:3px}
+ #claims button{font-size:14px;padding:8px 4px}
+ .intro{gap:16px}
+ .panel{border-radius:16px;margin-top:16px;padding:17px}
+ .result{padding:19px;column-gap:17px;row-gap:12px;border-radius:17px}
+ .score strong{font-size:61px}
+ .score span{font-size:15px}
+ .result h2{font-size:20px}
+ .result p,.note p{font-size:15px;line-height:1.42}
+ .note p{font-size:20px}
+ .result .signal{width:100%;margin-top:3px}
+ .graph{grid-template-columns:44% 9% 47%;margin-top:12px}
+ .nodes button{display:grid;gap:1px;justify-content:start;text-align:left;padding:5px 8px;min-height:55px}
+ .nodes span{margin:0;font-size:12px}
+ .nodes svg{display:none}
+ .paths{height:244px}
+ .origin{padding:10px;gap:6px;min-height:112px}
+ .origin b{font-size:15px}
+ .origin span,.origin strong{font-size:13px;line-height:1.3}
+ .steps button{padding:9px 3px;font-size:14px}
+ .steps small{font-size:11px}
+ .story p{font-size:15px}
+ .story .hint{font-size:14px}
+ .stats{font-size:13px;gap:6px}
+ #enlarge span{font-size:12px;padding:5px 8px;right:4px;bottom:4px}
+ .timeRow{grid-template-columns:109px auto;font-size:12px;gap:6px}
+ .axis{margin-left:115px;font-size:11px}
+ .legend{font-size:12px}
+ .legend i{width:10px;margin-right:2px}
+ .stat{font-size:14px;gap:7px}
+ .stat span{justify-self:end}
+ .note,.actions,.tools{gap:12px}
+ footer .wrap{gap:4px}
+ .tools{padding-top:10px}
+ .modalHead{padding:10px 14px}
+ .modalHead h2{font-size:18px}
+ #close{padding:8px 10px}
+ #modalText,#zoomView,#theatre{padding:14px}
+ #chapters button{font-size:13px;padding:6px 9px}
+}
+@media(max-width:360px){
+ .wrap{width:calc(100% - 24px)}
+ #watch small{display:none}
+ .brand{font-size:19px}
+ nav a{font-size:13px}
+ .result{column-gap:10px;padding:15px}
+ .graph{grid-template-columns:45% 6% 49%}
+ .nodes button{font-size:14px;padding:5px}
+ .nodes span{font-size:11px}
+ .origin{padding:7px}
+ .panel{padding:13px}
+ .steps button{font-size:13px}
+ .stat{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.probe h2{margin:8px 0}
+.probe>p{max-width:780px}
+.probe .switch{margin-top:16px}
+.probeResult{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:24px 0 16px}
+.probeResult strong{font:400 29px/1.26 var(--serif);letter-spacing:-.02em}
+.probeResult p{margin-top:8px}
+.matrix{display:grid;grid-template-columns:repeat(49,1fr);gap:1px;background:white;border-radius:6px;overflow:hidden}
+.matrix i{height:2px;background:#128065}
+.matrix .lost{background:#a64d19}
+#sub{margin-top:10px;padding:12px 15px;background:#092f2d;color:white;border-radius:9px;text-align:center;font-size:16px;font-weight:600;line-height:1.47}
+@media(min-width:761px){#sub{display:none}}
+@media(max-width:860px){.probeResult{grid-template-columns:1fr;gap:18px}}
+@media(max-width:560px){
+ .probe .switch{width:100%;display:grid;grid-template-columns:1fr 1fr 1.15fr}
+ .probe .switch button{font-size:13px;padding:8px 3px}
+ .probeResult strong{font-size:24px}
+ .probeResult p{font-size:15px}
+ .matrix{gap:1px}
+ .matrix i{height:1.5px}
+ .switch button,.steps button{overflow-wrap:anywhere;min-width:0}
+}
+@media(max-width:760px) and (orientation:landscape){#sub{display:none}}
+
+/* Keep long translations, large fonts and narrow screens usable. */
+.intro>*,.panel>*,.graph>*,.story>*,.row>*,.origin>*,.timeRow>*,.stat>*,.saving>*,.timing>*,.inspect>*{min-width:0}
+.origin,.nodes button,.signal,.stat,.steps button,#pending,.traceTask,.modalHead h2,.timeRow span{overflow-wrap:anywhere}
+.score span{line-height:1.13;font-size:19px}
+.score{align-items:center}
+.prompt{margin-top:12px}
+.prompt summary{font-size:15px;min-height:44px;padding:10px 0;color:var(--green)}
+.prompt>div{background:white;border:1px solid var(--hair);border-radius:11px;padding:15px 19px}
+#actualClaim{font-size:18px;line-height:1.4;margin:6px 0 10px;color:var(--ink)}
+.prompt p,.pairs p{margin-block:8px}
+.traceTask{font-weight:650;font-size:14px;color:var(--green);margin:0 0 -7px}
+#words button{display:grid;grid-template-columns:48px 1fr;gap:8px;width:100%;border:0;border-bottom:1px solid var(--hair);border-radius:0;text-align:left;line-height:1.5;padding:11px 6px;font-weight:450}
+#words b{font:650 15px/1.53 var(--mono);color:var(--green)}
+#words button:hover{background:#e8f4eb}
+#theatre video{object-fit:contain}
+.comparison{margin:18px 0 16px;padding:18px;background:var(--faint);border-radius:14px}
+.comparison.changed{background:#faf1e6}
+.comparison h3{font-size:20px}
+.comparison p{margin-top:7px;max-width:52em}
+.comparison table{border-collapse:collapse;table-layout:fixed;width:100%;margin-top:12px;font-size:15px;text-align:left}
+.comparison caption{text-align:left;padding-block:6px;font-weight:600}
+.comparison :is(th,td){overflow-wrap:anywhere;border-bottom:1px solid #becfc6;padding:8px 6px;vertical-align:top}
+.comparison .change{background:#ffe0bf}
+.comparison .change small{display:block;color:#833906}
+#pending{font-size:15px}
+#json{display:inline-flex;align-items:center;min-height:44px}
+#main{scroll-margin:10px}
+@media(min-width:861px) and (max-width:1050px){
+  .inspect,.timing,.saving{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .steps small{font-size:12px}
+}
+@media(max-width:860px){
+ .intro,.timing,.saving,.inspect{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .prompt{margin-top:4px}
+ .score span{font-size:16px}
+ .switch{min-width:0}
+ .timing .switch button{min-width:0}
+ .result{grid-template-columns:minmax(0,auto) minmax(0,1fr)}
+}
+@media(max-width:560px){
+ .comparison{padding:10px}
+ .comparison table{font-size:13px}
+ .comparison :is(th,td){padding:8px 3px}
+ .score span{font-size:14px}
+ .result .score{max-width:95px}
+ .origin span{font-size:12px}
+ .nodes button,.origin{min-width:0}
+ .nodes button{grid-template-columns:minmax(0,1fr)}
+ .panel .switch{max-width:100%}
+ .modalHead{gap:7px}
+ .modalHead h2{line-height:1.25}
+ .actions{align-items:stretch}
+ .actions .dark,.actions .link{min-width:0;text-align:center;justify-content:center}
+ .prompt summary{font-size:14px}
+ .traceTask{font-size:13px}
+ #words button{font-size:14px;grid-template-columns:42px minmax(0,1fr)}
+ .probe .switch{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr)}
+ .controls{gap:8px;flex-wrap:wrap}
+ .timeRow{grid-template-columns:minmax(0,41%) minmax(0,1fr)}
+ .axis{margin-left:calc(41% + 6px);flex-wrap:wrap;row-gap:2px}
+ .pairs table{font-size:13px}
+}
+@media(max-width:360px){
+ .result .score{max-width:78px}
+ .eyebrow{font-size:11px}
+ .nodes button{font-size:14px}
+ .stat{gap:5px}
+ .story{gap:13px}
+}
+@media(max-width:560px) and (max-height:730px){.questions h1{font-size:32px}.result{padding:15px}.result p{font-size:14px}.lead{font-size:15px}}
+
+.auditMap p{max-width:76ch}
+#reviewMap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.originRow{padding:16px;border:1px solid #d3ddd7;border-radius:14px;background:#f8faf6;color:#113e38}
+.originRow h3{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:19px;margin:0 0 12px}
+.originRow small{font-weight:600;background:#ffdea4;color:#743510;padding:4px 8px;border-radius:7px;font-size:13px}
+.originRow dl,.originRow dd{margin:0}
+.originRow dl div{border-top:1px solid #d3ddd7;padding:8px 0}
+.originRow dt{font-size:14px;color:#49605b}
+.originRow dd{font-size:16px;font-weight:600}
+.originRow.differs{background:#ffefd6;border-color:#dcab68}
+.originRow.differs dl div:nth-child(2) dd{color:#963909}
+@media(max-width:1050px){#reviewMap{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){
+ #reviewMap{grid-template-columns:1fr}
+ .originRow{padding:12px}
+ .originRow dl div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:space-between}
+ .originRow dd{font-size:15px}
+}
+
+@media(max-width:560px){
+ #chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #chapters button{font-size:14px;padding:8px 3px;white-space:normal}
+
+}
+
+.run{border-color:#b3d4c2;background:linear-gradient(112deg,#eff9ef 0,#fffefa 75%);padding-block:20px}
+.run h2{font-size:clamp(1.35rem,2.4vw,1.8rem);letter-spacing:-.03em}
+.run .row{flex-wrap:wrap}
+.run .row>div{flex:1 1 270px;min-width:0}
+.serviceLine,.tryLab{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+.serviceLine{font-size:.95rem;color:var(--dim);margin-top:5px}
+#service::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#937441;margin-right:8px}
+#service.ready::before{background:#087154;box-shadow:0 0 0 4px #11886214}
+#service.down{color:#793812}
+#retry,.tryLab a{min-height:44px;display:inline-flex;align-items:center}
+.tryLab{border-top:1px solid var(--hair);margin:14px 0 -7px;padding-top:5px;font-size:15px}
+.tryLab a{font-weight:650}
+#live{min-height:46px;min-width:150px}
+#live:disabled{opacity:.7;cursor:progress}
+@media(max-width:860px){.run .row>div{flex:0 0 auto}.run .row{gap:12px}.run .row>div,#live{width:100%}.tryLab span{flex-basis:100%}.tryLab{padding-top:12px}}
+.guide67{flex-wrap:wrap;gap:12px}</style>
+<style>.guide67{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:650;margin:10px 0 0}.guide67 a{display:inline-flex;align-items:center;color:#16554a;min-height:44px;text-underline-offset:4px}@media(max-width:500px){.guide67{font-size:13px}}.guide67+.intro{margin-top:0}</style></head>
+<body>
+<a class="skip" href="#main">Skip to review</a>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="echo" viewBox="0 0 42 42"><g stroke="currentColor" fill="none" stroke-width="2.4"><circle cx="21" cy="21" r="18"/><circle cx="25.7" cy="21" r="13.3"/><circle cx="30.3" cy="21" r="8.7"/></g></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><g stroke="currentColor" fill="none" stroke-width="1.7"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4q-1 0-1-2V5q0-2 2-2h10q1 0 1 2"/></g></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z" fill="currentColor"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H5V2zm8 1v5h5m-11 5h8m-8 4h6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</defs></svg>
+<header><div class="wrap top">
+<a class="brand" href="#decision"><svg aria-hidden="true"><use href="#echo"/></svg>EchoProof <i>AI</i></a>
+<nav aria-label="Review"><a href="#decision" aria-current="page">Decision</a><a href="#trace">Sentry trace</a><a href="#timing">Timing &amp; cost</a></nav>
+<button id="watch" class="dark" aria-label="Stream the 90-second narrated demo from GitHub Pages"><svg aria-hidden="true"><use href="#play"/></svg> Watch<span class="extra"> demo</span> <small>1:30</small></button>
+</div></header>
+<noscript><p class="wrap">Enable JavaScript for the interactive review, or watch the companion MP4 with open captions.</p></noscript><main id="main" class="wrap" tabindex="-1">
+<div class="guide67"><a href="brief.html">← Project brief</a><a href="history.html">Decision history</a><a href="measure.html#latency">Review the 50 ms claim →</a></div>
+<section id="decision" aria-label="Decision">
+ <div class="intro">
+  <div class="questions">
+   <div class="eyebrow"><span class="dot"></span> Python 3.10 → 3.11 <span class="sep">/</span> Saved review</div>
+   <h1 id="question">Did two teams measure a 25% average speedup?</h1>
+   <p class="lead">Try three claims against the same four reports. Check which tests support a migration plan before you budget for a speedup.</p>
+   <div role="group" aria-label="Claim to review" class="switch" id="claims"><button data-claim="0" aria-pressed="true">25% average</button><button data-claim="1" aria-pressed="false">Any speedup</button><button data-claim="2" aria-pressed="false">Our service</button></div>
+   <details class="prompt"><summary>What did the agent actually receive?</summary>
+    <div><p class="eyebrow" id="packetScope"></p><p id="actualClaim"></p><p class="hint">I supplied the claim, its scope, four summaries and two citation links. EchoProof checks the supplied material. I chose the scope and checked the full articles separately.</p></div>
+   </details>
+  </div>
+  <article class="result" aria-live="polite" aria-atomic="true">
+   <svg class="orb" viewBox="0 0 300 300" aria-hidden="true"><circle cx="151" cy="148" r="143" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="155" cy="148" r="135" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="159" cy="148" r="127" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="163" cy="148" r="119" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="167" cy="148" r="111" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="171" cy="148" r="103" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="175" cy="148" r="95" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="179" cy="148" r="87" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="183" cy="148" r="79" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="187" cy="148" r="71" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="191" cy="148" r="63" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="195" cy="148" r="55" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="199" cy="148" r="47" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="203" cy="148" r="39" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="207" cy="148" r="31" fill="none" stroke="#9de9ba" stroke-width=".8"/><circle cx="211" cy="148" r="23" fill="none" stroke="#9de9ba" stroke-width=".8"/></svg>
+   <div class="eyebrow" id="decisionLabel">Review outcome</div>
+   <div class="score"><strong id="score">1</strong><span>of 2 tests</span></div>
+   <div><h2 id="outcome">Only one reported 25%.</h2><p id="reason">CPython measured that average. Phoronix tested a different mix of programs.</p></div>
+   <button id="why" class="signal">See why in Sentry <svg aria-hidden="true"><use href="#arr"/></svg></button>
+  </article>
+ </div>
+ <div class="panel run" id="runner" hidden><div class="row"><div><h2>Review this claim with Llama</h2><div id="serviceLine" class="serviceLine"><span id="service" role="status">Connecting to Ollama…</span><button type="button" class="link" id="retry" hidden>Check again</button></div></div><button id="live" class="dark">Run locally</button></div><div id="pending" role="status"></div>
+  <div class="comparison" id="comparison" aria-live="polite" hidden>
+   <h3 id="matchHead"></h3><p id="matchText"></p>
+   <table><caption>How each report was used</caption><thead><tr><th scope="col">Report</th><th scope="col">Saved</th><th scope="col">Local</th></tr></thead><tbody id="liveRows"></tbody></table>
+  </div><a id="json" download="EchoProof-local-run.json" hidden>Download this local result ↓</a>
+  <div class="tryLab"><span>Have a result of your own?</span> <a href="measure.html#latency">Try the 50 ms case</a><a href="measure.html">Check a measurement →</a><a href="sources.html">Trace a source →</a><a href="lab.html">Compare reports →</a></div></div>
+ <div class="panel map">
+  <div class="row heading"><div><h2>Four reports, two experiments</h2><p>Select a report to see its source and why it counts.</p></div>
+   <button id="how" class="link">How does the agent decide? <span>↗</span></button></div>
+  <div class="graph">
+   <div class="nodes" id="sources"><button data-doc="0" aria-pressed="true"><svg aria-hidden="true"><use href="#doc"/></svg><b>CPython</b><span>Ran test</span></button>
+    <button data-doc="1" aria-pressed="false"><svg aria-hidden="true"><use href="#doc"/></svg><b>AWS</b><span>Cites CPython</span></button>
+    <button data-doc="2" aria-pressed="false"><svg aria-hidden="true"><use href="#doc"/></svg><b>Real Python</b><span>Cites CPython</span></button>
+    <button data-doc="3" aria-pressed="false"><svg aria-hidden="true"><use href="#doc"/></svg><b>Phoronix</b><span>Ran test</span></button></div>
+   <svg class="paths" viewBox="0 0 150 232" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M0 26 C80 26 70 70 150 70"/><path d="M0 86 C80 86 70 70 150 70"/><path d="M0 146 C80 146 70 70 150 70"/><path d="M0 206 C80 206 70 184 150 184"/></svg>
+   <div class="origins"><div class="origin" id="exp0"><b>CPython</b><span>3 reports · pyperformance</span><strong id="match0"></strong></div>
+   <div class="origin" id="exp1"><b>Phoronix</b><span>1 report · separate suite</span><strong id="match1"></strong></div></div>
+   <div id="explainer" aria-live="polite"><div class="eyebrow" id="role"></div><h3 id="publisher"></h3><p id="passage"></p><p class="answer" id="detail"></p><a id="originLink" target="_blank" rel="noopener noreferrer">Read original report ↗</a></div>
+  </div>
+ </div>
+ <div class="note"><div><div class="eyebrow">Migration note · saved review</div><p id="takeaway"></p></div><div><button id="copyNote"><svg aria-hidden="true"><use href="#copy"/></svg>Copy note</button><span id="copyResult" role="status"></span></div></div>
+</section>
+<section id="trace" aria-label="Trace inspector" hidden>
+ <div class="eyebrow"><span class="dot"></span> Sentry screenshots <span class="sep">/</span> 21 Dec 2026</div>
+ <h1>Zero errors. One wrong answer.</h1>
+ <p class="lead">My first agent counted both tests for the 25% claim. Follow the same four reports through three recorded reviews. Steps 2–4 belong to the same trace.</p>
+ <div class="steps" role="group" aria-label="Select a recorded Sentry span or trace">
+ <button data-step="0"><small>01 · Original</small>2 accepted</button>
+ <button data-step="1"><small>02 · Model</small>2 proposed</button>
+ <button data-step="2"><small>03 · Check</small>1 excluded</button>
+ <button data-step="3"><small>04 · Result</small>1 accepted</button>
+ <button data-step="4"><small>05 · Broader claim</small>2 accepted</button>
+ </div>
+ <div class="panel inspect">
+  <div class="story" aria-live="polite"><div class="traceTask" id="traceTask"></div><span class="eyebrow" id="traceId"></span><h2 id="traceTitle"></h2><code id="field"></code><p id="traceBody"></p><p class="hint" id="traceProof"></p>
+   <div class="row controls"><button id="prev" aria-label="Previous trace step">←</button><button id="next" class="dark">Next step →</button></div>
+  </div>
+  <div class="capture"><button id="enlarge" aria-label="Open full Sentry capture"><img id="shot" alt=""><span>⤢ &nbsp; Enlarge image</span></button><div class="stats" id="traceStats"></div></div>
+ </div>
+ <details class="panel auditMap"><summary>Which report changed the answer?</summary>
+  <p>The model gave the same four assignments in all three runs. Compare that proposal with the two reviews after the checks ran.</p>
+  <div id="reviewMap"></div>
+  <p class="hint">The model proposed who ran each test. I supplied the question and its scope. The checks decided which tests supported the claim. These rows come from local records matched to Sentry by trace ID.</p>
+ </details>
+ <details class="panel"><summary>Compare the three hosted runs</summary>
+ <p>Each row represents one local Llama 3.2 3B call traced in Sentry. The prompt and the checks both changed. Each example is one run. No per-token fee applied. Electricity and hardware costs were unmeasured.</p>
+ <div id="rows"></div><button class="link" id="overview">Inspect Sentry’s trace list ↗</button></details>
+  <div class="panel" style="padding:clamp(16px,3vw,32px)">
+   <div class="eyebrow">Second investigation &middot; 26 December &middot; Hosted traces</div>
+   <h2>Why two extra calls couldn’t fix the hold</h2>
+   <p>Two engineering reports started at 250 ms. Only one measured indexing. The model found it, but the checker couldn’t verify the numbers. After the hold, both follow-up calls picked whichever passage came first.</p>
+   <p><strong>752 to 468 tokens on the same input.</strong> Checking the workload, percentile and change lets the agent skip those two calls.</p>
+   <a href="measure.html#latency">Compare the runs and test a misleading claim &#8594;</a>
+  </div>
+ <div id="localEvidence" class="note" hidden><div><div class="eyebrow">Local follow-up · Our service</div><p id="localText"></p></div><a href="#decision">Back to claim →</a></div>
+</section>
+<section id="timing" aria-label="Timing and cost" hidden>
+ <div class="eyebrow"><span class="dot"></span> Resolver timing <span class="sep">/</span> Saved SDK timestamps</div>
+ <h1>What took 0.374 milliseconds?</h1>
+ <p class="lead">All six checks finished before my timer started. The corrected span covers the actual work. Compare the two windows to see why the longer time is the accurate one.</p>
+ <div class="panel timing">
+  <div><div class="switch" role="group" aria-label="Timer comparison"><button data-clock="0">Before</button><button data-clock="1">After the fix</button></div>
+   <div aria-live="polite"><div id="coverage"></div><h2 id="duration"></h2><p id="insight"></p><code id="runId"></code></div></div>
+  <div><div class="row legend"><span><i></i> Timer window</span><span><i></i> Tool interval</span></div>
+   <div id="bars"></div><p class="hint">The retest uses a display ID. Each run has its own time scale. Bars have a minimum width for visibility. Open the exact times below.</p>
+   <details><summary>Inspect all six intervals</summary><div id="intervals"></div></details>
+  </div>
+ </div>
+ <div class="panel saving"><div><div class="eyebrow">Where the time went · Sentry retest</div><h2 id="share"></h2><p>One model call took 7,867.962 ms of the 7,884.721 ms run. With both links supplied, all 2,401 possible model plans produced the same evidence map on this input.</p></div>
+  <div><div class="eyebrow">Local follow-up · Four paired runs</div><div class="stat"><strong>Always ask Llama</strong><b>3.187 s</b><span>1,800 tokens</span></div><div class="stat"><strong>Check links first</strong><b>4.95 ms</b><span>0 tokens</span></div>
+  <p class="hint">Median time per review and total tokens. Both paths kept the same tests and citations in every pair.</p>
+  <details class="pairs"><summary>Inspect the four pairs</summary>
+   <p class="hint">I alternated which path ran first after a warm-up. Both paths used the same four reports and two links. Each model call used 411 input and 39 output tokens.</p>
+   <table><caption>Local review time in milliseconds</caption><thead><tr><th scope="col">Pair</th><th scope="col">First</th><th scope="col">Llama</th><th scope="col">Links</th></tr></thead><tbody><tr><th scope="row">1</th><td>Llama</td><td>3298.229</td><td>4.212</td></tr><tr><th scope="row">2</th><td>Links</td><td>3265.615</td><td>5.388</td></tr><tr><th scope="row">3</th><td>Llama</td><td>3087.098</td><td>6.873</td></tr><tr><th scope="row">4</th><td>Links</td><td>3107.968</td><td>4.512</td></tr></tbody></table>
+   <p class="hint">This shortcut saved a call on this example. The simulation below tests what happens when a link is missing.</p>
+  </details></div></div>
+ <div class="panel probe">
+  <div class="eyebrow">Saved simulation · 25% claim</div><h2>Could a correct verdict hide a broken citation?</h2>
+  <p>Keep the reports fixed. Remove the supplied link from AWS, then withdraw the original experiment. Watch what happens across every possible source assignment.</p>
+  <div class="switch" role="group" aria-label="Change the available evidence"><button data-probe="0">Both links</button><button data-probe="1">Hide AWS link</button><button data-probe="2">Remove CPython</button></div>
+  <div class="probeResult" aria-live="polite">
+    <div><strong id="planScore"></strong><p id="planExplanation"></p></div>
+    <div><div class="matrix" id="matrix" aria-hidden="true"></div><p class="hint" id="matrixNote"></p></div>
+  </div>
+  <p class="hint">Each of the four reports can point to one of four sources or be marked unrelated, opposing or unclear. That gives 7⁴ possible assignments. Their frequency in real use is unknown.</p>
+ </div>
+ <div class="actions"><a href="#decision" class="dark">Back to decision →</a><button class="link" id="toService">What about our service?</button></div>
+</section>
+</main>
+<footer><div class="wrap"><div><b>EchoProof AI</b> <span>·</span> <span id="mode">Saved review</span></div>
+<div class="tools" id="tools" hidden><a href="lab.html">Evidence lab</a><a href="decision.html">Workload checks</a><a href="measure.html">Measurement lab</a></div>
+<button class="link" id="about">Sources &amp; limits</button></div></footer>
+<dialog id="modal" aria-labelledby="modalHeading"><div class="row modalHead"><h2 id="modalHeading"></h2><button id="close" aria-label="Close dialog">Close ×</button></div>
+<div id="modalText"></div><div id="zoomView" hidden><div class="zoomBox"><img id="zoom" alt=""></div><button id="size">Show actual size</button></div>
+<div id="theatre" hidden><video id="film" aria-label="EchoProof demo with English narration and open captions" controls playsinline preload="none" poster="media/poster.jpg"></video>
+<div id="sub" hidden></div>
+<div class="mediaHelp">
+<button id="unmute" hidden type="button" class="dark">Turn sound on</button>
+<p id="sound" role="status">This narrated film streams from GitHub Pages. Use the volume control or follow the captions.</p></div>
+<div id="chapters" class="actions"><button data-seek="0">0:00 Claim</button><button data-seek="18">0:18 App</button><button data-seek="36">0:36 Sentry</button><button data-seek="54">0:54 Claim scope</button><button data-seek="66.6">1:06 Indexing</button><button data-seek="81.1">1:21 Savings</button></div>
+<p class="hint"><a href="https://saimanas2106.github.io/echoproof-trace-demo/media/EchoProof-demo-v75.mp4" target="_blank" rel="noopener noreferrer">Open MP4 on GitHub Pages</a> &nbsp; · &nbsp; <a href="measure.html#latency">Replay the 50 ms case from the film &#8594;</a></p><details><summary>Transcript · jump to a scene</summary><div id="words"></div></details></div>
+</dialog>
+<script type="application/json" id="data">{"replay":{"labels":["p1","p2","p3","p4","irrelevant","opposes","unclear"],"observedIndex":3,"conditions":{"exact-both":{"claim":"CPython 3.11 was 25% faster on average than 3.10 in benchmarks.","edges":["p2","p3"],"withdrawn":[],"results":[{"groups":[["p1","p2","p3"]],"opposing":[],"unresolved":[],"irrelevant":["p4"],"verdict":"single"}],"lookup":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","counts":[2401]},"exact-aws":{"claim":"CPython 3.11 was 25% faster on average than 3.10 in benchmarks.","edges":["p2"],"withdrawn":[],"results":[{"groups":[["p1","p2","p3"]],"opposing":[],"unresolved":[],"irrelevant":["p4"],"verdict":"single"},{"groups":[["p1","p2"]],"opposing":[],"unresolved":["p3"],"irrelevant":["p4"],"verdict":"single"}],"lookup":"0000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000","counts":[1715,686]},"exact-real":{"claim":"CPython 3.11 was 25% faster on average than 3.10 in benchmarks.","edges":["p3"],"withdrawn":[],"results":[{"groups":[["p1","p2","p3"]],"opposing":[],"unresolved":[],"irrelevant":["p4"],"verdict":"single"},{"groups":[["p1","p3"]],"opposing":[],"unresolved":["p2"],"irrelevant":["p4"],"verdict":"single"}],"lookup":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","counts":[1715,686]},"exact-neither":{"claim":"CPython 3.11 was 25% faster on average than 3.10 in benchmarks.","edges":[],"withdrawn":[],"results":[{"groups":[["p1","p2","p3"]],"opposing":[],"unresolved":[],"irrelevant":["p4"],"verdict":"single"},{"groups":[["p1","p2"]],"opposing":[],"unresolved":["p3"],"irrelevant":["p4"],"verdict":"single"},{"groups":[["p1","p3"]],"opposing":[],"unresolved":["p2"],"irrelevant":["p4"],"verdict":"single"},{"groups":[["p1"]],"opposing":[],"unresolved":["p2","p3"],"irrelevant":["p4"],"verdict":"single"}],"lookup":"0000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000022222223333333222222233333332222222222222222222222222222333333322222223333333222222222222222222222000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000002222222333333322222223333333222222222222222222222222222233333332222222333333322222222222222222222200000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000222222233333332222222333333322222222222222222222222222223333333222222233333332222222222222222222220000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000022222223333333222222233333332222222222222222222222222222333333322222223333333222222222222222222222000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000002222222333333322222223333333222222222222222222222222222233333332222222333333322222222222222222222200000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000222222233333332222222333333322222222222222222222222222223333333222222233333332222222222222222222220000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000022222223333333222222233333332222222222222222222222222222333333322222223333333222222222222222222222000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000","counts":[1225,490,490,196]},"exact-withdraw":{"claim":"CPython 3.11 was 25% faster on average than 3.10 in benchmarks.","edges":["p2","p3"],"withdrawn":["p1"],"results":[{"groups":[],"opposing":[],"unresolved":["p2","p3"],"irrelevant":["p4"],"verdict":"unresolved"}],"lookup":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","counts":[2401]},"broad-both":{"claim":"CPython 3.11 ran faster than 3.10 on tested workloads.","edges":["p2","p3"],"withdrawn":[],"results":[{"groups":[["p1","p2","p3"],["p4"]],"opposing":[],"unresolved":[],"irrelevant":[],"verdict":"corroborated"}],"lookup":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","counts":[2401]},"broad-aws":{"claim":"CPython 3.11 ran faster than 3.10 on tested workloads.","edges":["p2"],"withdrawn":[],"results":[{"groups":[["p1","p2","p3"],["p4"]],"opposing":[],"unresolved":[],"irrelevant":[],"verdict":"corroborated"},{"groups":[["p1","p2"],["p4"]],"opposing":[],"unresolved":["p3"],"irrelevant":[],"verdict":"corroborated"}],"lookup":"0000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000","counts":[1715,686]},"broad-real":{"claim":"CPython 3.11 ran faster than 3.10 on tested workloads.","edges":["p3"],"withdrawn":[],"results":[{"groups":[["p1","p2","p3"],["p4"]],"opposing":[],"unresolved":[],"irrelevant":[],"verdict":"corroborated"},{"groups":[["p1","p3"],["p4"]],"opposing":[],"unresolved":["p2"],"irrelevant":[],"verdict":"corroborated"}],"lookup":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","counts":[1715,686]},"broad-neither":{"claim":"CPython 3.11 ran faster than 3.10 on tested workloads.","edges":[],"withdrawn":[],"results":[{"groups":[["p1","p2","p3"],["p4"]],"opposing":[],"unresolved":[],"irrelevant":[],"verdict":"corroborated"},{"groups":[["p1","p2"],["p4"]],"opposing":[],"unresolved":["p3"],"irrelevant":[],"verdict":"corroborated"},{"groups":[["p1","p3"],["p4"]],"opposing":[],"unresolved":["p2"],"irrelevant":[],"verdict":"corroborated"},{"groups":[["p1"],["p4"]],"opposing":[],"unresolved":["p2","p3"],"irrelevant":[],"verdict":"corroborated"}],"lookup":"0000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000022222223333333222222233333332222222222222222222222222222333333322222223333333222222222222222222222000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000002222222333333322222223333333222222222222222222222222222233333332222222333333322222222222222222222200000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000222222233333332222222333333322222222222222222222222222223333333222222233333332222222222222222222220000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000022222223333333222222233333332222222222222222222222222222333333322222223333333222222222222222222222000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000002222222333333322222223333333222222222222222222222222222233333332222222333333322222222222222222222200000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000222222233333332222222333333322222222222222222222222222223333333222222233333332222222222222222222220000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000000000011111110000000111111100000000000000000000022222223333333222222233333332222222222222222222222222222333333322222223333333222222222222222222222000000011111110000000111111100000000000000000000000000001111111000000011111110000000000000000000000000000111111100000001111111000000000000000000000","counts":[1225,490,490,196]},"broad-withdraw":{"claim":"CPython 3.11 ran faster than 3.10 on tested workloads.","edges":["p2","p3"],"withdrawn":["p1"],"results":[{"groups":[["p4"]],"opposing":[],"unresolved":["p2","p3"],"irrelevant":[],"verdict":"single"}],"lookup":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","counts":[2401]}}},"clock":{"original":{"conventional-exact":{"trace":"e290b979","root_ms":11181.992,"chat_ms":11177.012,"tools":1,"measured":2,"origins":2,"input":348,"output":35,"scope":"exact","status":"baseline"},"audited-exact":{"trace":"47cab85d","root_ms":11841.225,"chat_ms":11833.99,"tools":7,"measured":2,"origins":1,"input":411,"output":39,"scope":"exact","status":"gap","inside":0,"checks":[{"tool":"inspect_methods","start_ms":-2.316,"end_ms":-2.224,"inside":false,"ids":["p1"]},{"tool":"inspect_methods","start_ms":-2.112,"end_ms":-2.051,"inside":false,"ids":["p4"]},{"tool":"inspect_methods","start_ms":-0.608,"end_ms":-0.544,"inside":false,"ids":["p2"]},{"tool":"follow_reference","start_ms":-0.439,"end_ms":-0.408,"inside":false,"ids":["p2","p1"]},{"tool":"inspect_methods","start_ms":-0.253,"end_ms":-0.223,"inside":false,"ids":["p3"]},{"tool":"follow_reference","start_ms":-0.152,"end_ms":-0.131,"inside":false,"ids":["p3","p1"]}],"rejected":1,"window_ms":0.374,"tool_union_ms":0.0},"audited-broad":{"trace":"252f381d","root_ms":6232.997,"chat_ms":6227.922,"tools":7,"measured":2,"origins":2,"input":408,"output":39,"scope":"direction","status":"gap","inside":0,"checks":[{"tool":"inspect_methods","start_ms":-3.321,"end_ms":-3.175,"inside":false,"ids":["p1"]},{"tool":"inspect_methods","start_ms":-2.97,"end_ms":-2.841,"inside":false,"ids":["p4"]},{"tool":"inspect_methods","start_ms":-0.932,"end_ms":-0.833,"inside":false,"ids":["p2"]},{"tool":"follow_reference","start_ms":-0.667,"end_ms":-0.619,"inside":false,"ids":["p2","p1"]},{"tool":"inspect_methods","start_ms":-0.422,"end_ms":-0.374,"inside":false,"ids":["p3"]},{"tool":"follow_reference","start_ms":-0.258,"end_ms":-0.216,"inside":false,"ids":["p3","p1"]}],"rejected":0,"window_ms":0.149,"tool_union_ms":0.0}},"retest":{"conventional-exact":{"trace":"run-0001","root_ms":17975.706,"chat_ms":17960.077,"tools":1,"measured":2,"origins":2,"input":348,"output":35,"scope":"exact","status":"baseline"},"audited-exact":{"trace":"run-0002","root_ms":7884.721,"chat_ms":7867.962,"tools":7,"measured":2,"origins":1,"input":411,"output":39,"scope":"exact","status":"covered","inside":6,"checks":[{"tool":"inspect_methods","start_ms":0.87,"end_ms":4.266,"inside":true,"ids":["p1"]},{"tool":"inspect_methods","start_ms":4.459,"end_ms":5.27,"inside":true,"ids":["p4"]},{"tool":"inspect_methods","start_ms":13.746,"end_ms":13.856,"inside":true,"ids":["p2"]},{"tool":"follow_reference","start_ms":13.996,"end_ms":14.034,"inside":true,"ids":["p2","p1"]},{"tool":"inspect_methods","start_ms":14.528,"end_ms":14.612,"inside":true,"ids":["p3"]},{"tool":"follow_reference","start_ms":14.719,"end_ms":14.748,"inside":true,"ids":["p3","p1"]}],"rejected":1,"window_ms":15.145,"tool_union_ms":4.468},"audited-broad":{"trace":"run-0003","root_ms":6384.396,"chat_ms":6379.712,"tools":7,"measured":2,"origins":2,"input":408,"output":39,"scope":"direction","status":"covered","inside":6,"checks":[{"tool":"inspect_methods","start_ms":0.203,"end_ms":0.362,"inside":true,"ids":["p1"]},{"tool":"inspect_methods","start_ms":0.49,"end_ms":0.651,"inside":true,"ids":["p4"]},{"tool":"inspect_methods","start_ms":1.513,"end_ms":1.612,"inside":true,"ids":["p2"]},{"tool":"follow_reference","start_ms":1.745,"end_ms":1.78,"inside":true,"ids":["p2","p1"]},{"tool":"inspect_methods","start_ms":2.293,"end_ms":2.419,"inside":true,"ids":["p3"]},{"tool":"follow_reference","start_ms":2.557,"end_ms":2.604,"inside":true,"ids":["p3","p1"]}],"rejected":0,"window_ms":3.254,"tool_union_ms":0.627}}},"packets":[{"id":"python-exact","title":"Was the 25% average reproduced?","claim":"CPython 3.11 was 25% faster on average than 3.10 in benchmarks.","kind":"public","scope":"exact","passages":[{"id":"p1","publisher":"Python documentation","url":"https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython","text":"The CPython team measured a 25% average speedup for CPython 3.11 over 3.10 on pyperformance using GCC builds on Ubuntu Linux.","links":[]},{"id":"p2","publisher":"AWS Compute Blog","url":"https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/","text":"AWS cites the Python community's benchmarks in the Python documentation for a 25% average speedup in CPython 3.11 over 3.10.","links":["p1"]},{"id":"p3","publisher":"Real Python","url":"https://realpython.com/python311-new-features/","text":"Real Python attributes the 25% average performance gain for CPython 3.11 over 3.10 to the Python documentation and recommends testing your own code.","links":["p1"]},{"id":"p4","publisher":"Phoronix","url":"https://www.phoronix.com/review/python-311-performance","text":"Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was faster than 3.10.6 in these tests.","links":[]}]},{"id":"python-broad","title":"Did another team measure a speedup?","claim":"CPython 3.11 ran faster than 3.10 on tested workloads.","kind":"public","scope":"direction","passages":[{"id":"p1","publisher":"Python documentation","url":"https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython","text":"The CPython team measured a 25% average speedup for CPython 3.11 over 3.10 on pyperformance using GCC builds on Ubuntu Linux.","links":[]},{"id":"p2","publisher":"AWS Compute Blog","url":"https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/","text":"AWS cites the Python community's benchmarks in the Python documentation for a 25% average speedup in CPython 3.11 over 3.10.","links":["p1"]},{"id":"p3","publisher":"Real Python","url":"https://realpython.com/python311-new-features/","text":"Real Python attributes the 25% average performance gain for CPython 3.11 over 3.10 to the Python documentation and recommends testing your own code.","links":["p1"]},{"id":"p4","publisher":"Phoronix","url":"https://www.phoronix.com/review/python-311-performance","text":"Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was faster than 3.10.6 in these tests.","links":[]}]},{"id":"migration-check","title":"Migration review","claim":"CPython 3.11 ran faster than 3.10 on our workloads.","kind":"public","scope":"direction","passages":[{"id":"p1","publisher":"Python documentation","url":"https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython","text":"The CPython team measured a 25% average speedup for CPython 3.11 over 3.10 on pyperformance using GCC builds on Ubuntu Linux.","links":[]},{"id":"p2","publisher":"AWS Compute Blog","url":"https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/","text":"AWS cites the Python community's benchmarks in the Python documentation for a 25% average speedup in CPython 3.11 over 3.10.","links":["p1"]},{"id":"p3","publisher":"Real Python","url":"https://realpython.com/python311-new-features/","text":"Real Python attributes the 25% average performance gain for CPython 3.11 over 3.10 to the Python documentation and recommends testing your own code.","links":["p1"]},{"id":"p4","publisher":"Phoronix","url":"https://www.phoronix.com/review/python-311-performance","text":"Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was faster than 3.10.6 in these tests.","links":[]}]}],"scope":[{"claim":"CPython 3.11 ran faster than 3.10 on tested workloads.","ending":"on tested workloads.","a":{"id":"run-0004","tokens":447,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0},"b":{"id":"run-0005","tokens":447,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0}},{"claim":"CPython 3.11 ran faster than 3.10 on our workloads.","ending":"on our workloads.","a":{"id":"run-0006","tokens":447,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0},"b":{"id":"run-0007","tokens":447,"origins":0,"measured":2,"unknown":2,"owner":2,"workload":0}},{"claim":"CPython 3.11 ran faster than 3.10 on our Linux fleet.","ending":"on our Linux fleet.","a":{"id":"run-0008","tokens":447,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0},"b":{"id":"run-0009","tokens":447,"origins":0,"measured":2,"unknown":2,"owner":2,"workload":0}},{"claim":"CPython 3.11 ran faster than 3.10 for our users.","ending":"for our users.","a":{"id":"run-0010","tokens":446,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0},"b":{"id":"run-0011","tokens":446,"origins":0,"measured":2,"unknown":2,"owner":2,"workload":0}},{"claim":"CPython 3.11 ran faster than 3.10 on pyperformance.","ending":"on pyperformance.","a":{"id":"run-0012","tokens":446,"origins":1,"measured":2,"unknown":1,"owner":0,"workload":0},"b":{"id":"run-0013","tokens":446,"origins":1,"measured":2,"unknown":1,"owner":0,"workload":0}},{"claim":"CPython 3.11 ran faster than 3.10 on our own code.","ending":"on our own code.","a":{"id":"run-0014","tokens":447,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0},"b":{"id":"run-0015","tokens":447,"origins":0,"measured":2,"unknown":2,"owner":2,"workload":0}},{"claim":"CPython 3.11 ran faster than 3.10 on customer traffic.","ending":"on customer traffic.","a":{"id":"run-0016","tokens":446,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0},"b":{"id":"run-0017","tokens":446,"origins":0,"measured":2,"unknown":2,"owner":0,"workload":2}},{"claim":"CPython 3.11 ran faster than 3.10 when we deploy it.","ending":"when we deploy it.","a":{"id":"run-0018","tokens":447,"origins":2,"measured":2,"unknown":0,"owner":0,"workload":0},"b":{"id":"run-0019","tokens":447,"origins":0,"measured":2,"unknown":2,"owner":2,"workload":0}}],"cues":[[0,5.55,"Would you plan for a 25% speedup by upgrading Python?"],[5.55,10,"My first agent counted two independent tests."],[10,14,"Sentry showed zero errors across three runs."],[14,18,"But did both tests show 25%?"],[18,22.3,"I gave EchoProof four summaries and two links."],[22.3,26.6,"Llama grouped the reports by who ran the tests."],[26.6,30.5,"Tools checked the methods and both citations."],[30.5,36,"Two articles cited the same experiment. That left two tests."],[36,40.5,"The model proposed two. I traced what happened next."],[40.5,45.2,"I checked for that exact average. One test dropped out."],[45.2,49.5,"Only CPython supported that average."],[49.5,54,"Then I spotted a suspiciously short span in Sentry."],[54,57.4,"All six checks ran outside the timer."],[57.4,61.5,"I moved the timer. Now it covers all six."],[61.5,66.6,"Two suites saw gains. I’d test our service before budgeting."],[66.6,72,"Now a release note. Did indexing fall by 50 milliseconds?"],[72,76.8,"Llama picked B. Both comparisons favored the first option."],[76.8,81.1,"The reader found the match. Code verified the math."],[81.1,85,"Two fewer calls saved 284 tokens."],[85,90,"Down to 200. Down by 50."]],"proposal":{"p1":"p1","p2":"p1","p3":"p1","p4":"p4"},"maps":[{"trace":"47cab85d","mode":"hosted","claim":"CPython 3.11 was 25% faster on average than 3.10 in benchmarks.","scope":"exact","result":{"groups":[["p1","p2","p3"]],"opposing":[],"unresolved":[],"irrelevant":["p4"],"verdict":"single"}},{"trace":"252f381d","mode":"hosted","claim":"CPython 3.11 ran faster than 3.10 on tested workloads.","scope":"direction","result":{"groups":[["p1","p2","p3"],["p4"]],"opposing":[],"unresolved":[],"irrelevant":[],"verdict":"corroborated"}},{"trace":"run-0007","mode":"local","claim":"CPython 3.11 ran faster than 3.10 on our workloads.","scope":"direction","result":{"groups":[],"opposing":[],"unresolved":["p1","p2","p3","p4"],"irrelevant":[],"verdict":"unresolved"}}],"images":{"audited-broad":"media/verdict.png","audited-exact":"media/verdict.png","conventional-exact":"media/verdict.png","overview":"media/overview.jpg","proposal":"media/proposal.jpg","resolve-origins":"media/resolve-origins.jpg"},"app":true,"media":"https://saimanas2106.github.io/echoproof-trace-demo/media/EchoProof-demo-v75.mp4"}</script>
+<script id="review">'use strict';
+(function(){
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+const db=JSON.parse($('data').textContent), hosted=db.clock.original, before=hosted['audited-exact'], after=db.clock.retest['audited-exact'], owner=db.scope[1];
+const pageIds=['decision','trace','timing'], btn=(id,f)=>$(id).addEventListener('click',f);
+const set=(id,x)=>$(id).textContent=String(x);
+const motion=id=>{const el=$(id);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')};
+const mark=(sel,key,value)=>all(sel).forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset[key])===value)));
+const bind=(key,f)=>all('[data-'+key+']').forEach(b=>b.addEventListener('click',()=>f(Number(b.dataset[key]))));
+const tick=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const claims=[
+ {question:'Did two teams measure a 25% average speedup?',title:'Only one reported 25%.',reason:'CPython reported that average. Phoronix tested a different mix of programs.',count:before.origins,labels:['Counts for 25%','Different comparison'],note:'CPython reported a 25% geometric mean speedup on pyperformance. We found no independent replication of that figure in these reports.',source:'Sentry · '+before.trace},
+ {question:'Did both teams see a speedup?',title:'Both saw faster Python.',reason:'The question now asks only about direction. The two teams can agree even if the size of the gain differs.',count:hosted['audited-broad'].origins,labels:['Counts for direction','Counts for direction'],note:'Two teams found Python 3.11 faster in their own tests. The size of the gain depends on the workload.',source:'Sentry · '+hosted['audited-broad'].trace},
+ {question:'Will our service run faster?',title:'Our workload is untested.',reason:'Neither team ran our code. Replay the same traffic on both versions before making a promise.',count:owner.b.origins,labels:['Different workload','Different workload'],note:'The public benchmarks support testing the upgrade. Replay our own workload on both Python versions and compare latency and errors before setting a target.',source:'Local follow-up · '+owner.b.id}
+];
+const reasons=[
+ ['This is the experiment behind the 25% figure.','This article repeats CPython’s finding. It adds no new test.','This article also points back to the CPython team.','Its summary establishes a speedup, without a 25% average. I checked the full conclusion separately. It reports 32% against prior releases.'],
+ ['The result supports a speedup in this suite.','The same CPython run is counted only once.','This citation also belongs to the CPython run.','Its own tests also found an improvement. The percentage can differ.'],
+ ['A standard benchmark cannot predict our service.','The article cites a public benchmark. Our traffic was never tested.','Its advice is to test your code. It gives no result for our workload.','This hardware and suite describe the reviewer’s test, without measurements of our service.']
+];
+const steps=[
+ ['conventional-exact','The original mistake','echo.origins = 2','I asked if two teams reproduced the 25% average. The original code accepted the model’s two assignments without checking the reported result.','Read the left column. The original agent used one search tool. It had already linked both articles to CPython.','Sentry comparison, left column. The original reviewer counted two origins for the exact claim.'],
+ ['proposal','Llama proposes two tests','echo.measured = 2','The model found two teams that ran benchmarks. That is a useful starting point. The size of the gain still needs checking.','The saved local proposal identifies the passages. Sentry shows counts and timing, with no passage text.','Sentry chat span showing two proposed experiments and 411 input plus 39 output tokens.'],
+ ['resolve-origins','One comparison falls out','echo.rejected = 1','The Phoronix summary shows a speedup but gives no 25% average. Its full report separately gives 32% against prior releases.','Sentry shows one changed assignment. The local record identifies Phoronix. I checked the full report separately.','Sentry resolver span showing one rejected result, one origin and two references.'],
+ ['audited-exact','One test supports 25%','echo.origins = 1','The agent kept CPython’s result and both citations. Its verdict changed to a single experiment. A second test replicated the direction only.','Read the middle column. The audit used 67 more tokens. Both prompts led to the same assignments. The extra checks changed the decision.','Sentry comparison, middle column. One experiment supports the exact average.'],
+ ['audited-broad','Broaden the claim','echo.origins = 2','Did Python 3.11 run faster at all? Phoronix now counts alongside CPython. I switched the requested scope from an exact percentage to direction. The same four summaries and two links support that claim.','Read the right column. This was a separate recorded run. Both teams saw a speedup on the programs they tested.','Sentry comparison, right column. Both experiments support the direction of change.']
+];
+let claim=0,doc=0,step=0,running=false,zoomed=false;
+const isLocal=db.app&&/^https?:$/.test(location.protocol)&&['localhost','127.0.0.1'].includes(location.hostname);
+let revision=0;
+const clean=()=>{revision++;$('comparison').hidden=true;$('liveRows').innerHTML='';set('copyResult','');set('pending','');$('json').hidden=true;if($('json').href){URL.revokeObjectURL($('json').href);$('json').removeAttribute('href')}};
+function pickDoc(v){
+ doc=v;mark('[data-doc]','doc',v);const p=db.packets[0].passages[v];
+ set('publisher',p.publisher);set('role',p.links.length?'Citation · Same experiment':'Original experiment');set('passage',p.text);set('detail',reasons[claim][v]);
+ $('originLink').href=v===3?p.url+'/3':p.url;
+ set('originLink',v===3?'Read the conclusion ↗':'Read original report ↗');
+ all('.paths path').forEach((el,j)=>el.classList.toggle('chosen',j===v));motion('explainer')
+}
+function pickClaim(n){
+ claim=n;let c=claims[n];clean();mark('[data-claim]','claim',n);
+ set('actualClaim',db.packets[n].claim);
+ set('packetScope',db.packets[n].scope==='exact'?'Exact amount':'Direction of change');
+ set('question',c.question);set('decisionLabel',c.source);set('score',c.count);set('outcome',c.title);set('reason',c.reason);set('takeaway',c.note);
+ c.labels.forEach((s,j)=>{const hit=(n!==2&&(j===0||n===1));$('exp'+j).classList.toggle('miss',!hit); set('match'+j,(hit?'✓  ':'—  ')+s)});
+ $('why').firstChild.nodeValue=n===2?'Compare local runs ':n===1?'Inspect the broader claim ':'See why in Sentry ';
+ $('localEvidence').hidden=n!==2;
+ set('localText','On this saved local check, the deployment rule changed the count from '+owner.a.origins+' to '+owner.b.origins+'. The model still proposed two. Neither report identified our own workload.');
+ if(n!==2)pickStep(n===1?4:0);pickDoc(doc);motion('score');motion('outcome');motion('question');
+}
+function pickStep(n){
+ step=n;mark('[data-step]','step',n);
+ const [asset,title,field,body,hint,alt]=steps[n];const r=hosted[n===0?'conventional-exact':n===4?'audited-broad':'audited-exact'];
+ set('traceTask',n===0?'Original review · 25% average':n===4?'Broader review · Any speedup':'Corrected review · 25% average');
+ set('traceId',r.trace+' · '+['Agent root','gen_ai.chat','resolve_origins','Agent root','Agent root'][n]);
+ set('traceTitle',title);set('field',field);set('traceBody',body);set('traceProof',hint);
+ $('shot').src=db.images[asset];$('shot').alt=alt;
+ $('traceStats').innerHTML='<span>Run '+(r.root_ms/1000).toFixed(2)+' s</span><span>'+r.tools+(r.tools===1?' tool':' tools')+'</span><span>'+r.input+' in / '+r.output+' out</span>';
+ $('prev').disabled=n===0;set('next',['Check proposal →','See exclusion →','Read verdict →','Broaden claim →','Inspect timing →'][n]);
+ motion('shot');motion('traceTitle');
+}
+function pickTimer(n){
+ mark('[data-clock]','clock',n);let r=n?after:before;
+ let lo=Math.min(0,...r.checks.map(q=>q.start_ms)),hi=Math.max(r.window_ms,...r.checks.map(q=>q.end_ms));
+ const pct=t=>(t-lo)*100/(hi-lo);
+ const name=q=>(q.tool==='follow_reference'?'Link':'Read')+' · '+({p1:'CPython',p2:'AWS',p3:'Real Python',p4:'Phoronix'})[q.ids[0]];
+ const ok=r.checks.filter(q=>q.start_ms>=0&&q.end_ms<=r.window_ms).length;
+ set('coverage',ok+' of '+r.checks.length+' inside');set('duration',r.window_ms.toFixed(3)+' ms window');
+ set('insight',n?'The longer interval captures the work. We check that every tool starts and ends inside it.':'The final lookup ended 0.131 ms before the timer opened. The short interval covered only the summary.');
+ set('runId','Trace '+r.trace);
+ $('bars').style.setProperty('--start',pct(0)+'%');
+ $('bars').innerHTML=r.checks.map(q=>'<div class="timeRow"><span>'+name(q)+'</span><div class="track" aria-hidden="true"><i style="left:'+pct(q.start_ms)+'%;width:'+(pct(q.end_ms)-pct(q.start_ms))+'%"></i></div></div>').join('')+'<div class="axis"><span>'+lo.toFixed(3)+' ms</span><span>'+hi.toFixed(3)+' ms</span></div>';
+ $('intervals').innerHTML='<p class="hint">Start and end in milliseconds relative to the resolver start.</p>'+r.checks.map(q=>'<div class="stat"><strong>'+name(q)+'</strong><span>'+q.start_ms.toFixed(3)+' to '+q.end_ms.toFixed(3)+'</span></div>').join('');
+ motion('coverage');motion('bars');
+}
+function route(){
+ const id=pageIds.includes(location.hash.slice(1))?location.hash.slice(1):'decision';
+ pageIds.forEach(p=>$(p).hidden=p!==id);
+ all('nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title='EchoProof AI · '+({decision:'Python migration review',trace:'Sentry trace',timing:'Timing and cost'})[id];
+ window.scrollTo(0,0);motion(id);
+}
+window.addEventListener('hashchange',()=>{route();$('main').focus({preventScroll:true})});
+bind('claim',pickClaim);bind('doc',pickDoc);bind('step',pickStep);bind('clock',pickTimer);
+btn('prev',()=>pickStep(Math.max(0,step-1)));btn('next',()=>{if(step===4)location.hash='timing';else pickStep(step+1)});
+btn('toService',()=>{pickClaim(2);location.hash='decision'});
+set('share',(100*after.chat_ms/after.root_ms).toFixed(2)+'% went to chat');
+$('rows').innerHTML=['conventional-exact','audited-exact','audited-broad'].map((k,j)=>{
+ let r=hosted[k];return '<div class="stat"><strong>'+['Original 25%','Checked 25%','Any speedup'][j]+' · '+r.trace+'</strong><b>'+(r.root_ms/1000).toFixed(2)+' s</b><span>'+r.tools+(r.tools===1?' tool':' tools')+'</span><span>'+r.input+' in / '+r.output+' out</span></div>'
+}).join('');
+const modal=$('modal'),film=$('film');
+function dialog(title,content,mode='modalText'){
+ $('modalText').innerHTML=content;
+ ['modalText','zoomView','theatre'].forEach(id=>$(id).hidden=id!==mode);
+ modal.classList.toggle('wide',mode!=='modalText');
+ set('modalHeading',title);
+ modal.showModal();modal.scrollTop=0;$('close').focus({preventScroll:true})
+}
+btn('close',()=>modal.close());
+modal.addEventListener('close',()=>{film.pause()});
+modal.addEventListener('click',e=>{if(e.target!==modal)return;const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()});
+function zoom(src,title,alt){
+ zoomed=false;$('zoom').classList.remove('actual');set('size','Show actual size');$('zoom').src=src;$('zoom').alt=alt;
+ dialog(title,'','zoomView')
+}
+btn('size',()=>{zoomed=!zoomed;$('zoom').classList.toggle('actual',zoomed);set('size',zoomed?'Fit to window':'Show actual size')});
+btn('enlarge',()=>zoom($('shot').src,$('traceId').textContent,$('shot').alt));
+btn('overview',()=>zoom(db.images.overview,'Sentry · Trace samples','Three runs, zero errors and one model call in each.'));
+btn('why',()=>{
+ if(claim!==2){pickStep(claim===1?4:0);location.hash='trace';return}
+ dialog('Whose workload was tested?','<p>The public tests tell us nothing specific about our own traffic. These two saved <strong>local</strong> runs used the same wording and model.</p><div class="stat"><strong>Earlier</strong><b>'+owner.a.origins+' counted</b><span>'+owner.a.id+'</span></div><div class="stat"><strong>With check</strong><b>'+owner.b.origins+' counted</b><span>'+owner.b.id+'</span></div><p>The labels identify saved runs without exposing their local trace IDs. Both runs proposed two experiments. The deployment check held back both.</p><p><code>echo.blocked_owner = '+owner.b.owner+'</code></p><p>Replay a representative workload on 3.10 and 3.11 with the same configuration. Compare a latency percentile, error rate and resource use before making a decision.</p>')
+});
+btn('how',()=>dialog('How the agent decides','<ol><li><b>Read four summaries.</b> A local Llama 3.2 3B model proposes which team ran each experiment.</li><li><b>Follow the links.</b> Python tools check each method and the two supplied references. AWS and Real Python both cite the CPython team.</li><li><b>Check the wording.</b> “Faster” and “25% faster on average” need different evidence. “Our service” also requires a measurement on our workload.</li></ol><p>Open <b>Sentry trace</b> to see the model proposal and the decision recorded separately. You can compare the time spent in the model and the tools under <b>Timing &amp; cost</b>.</p>'));
+btn('about',()=>dialog('Sources & limits','<p>These are four prepared summaries of public reports. The check relies on the supplied links and wording. It cannot verify the experimental design, retrieve missing sources or predict performance on your machine.</p><ul>'+db.packets[0].passages.map((p,j)=>'<li><a target="_blank" rel="noopener noreferrer" href="'+p.url+(j===3?'/3':'')+'">'+p.publisher+' ↗</a></li>').join('')+'</ul><p>These links open the original sites. The saved review works offline. Playing the film connects to GitHub Pages.</p><p><b>Hosted evidence.</b> Sentry screenshots from 21 December 2026 show counts, tokens and timings. Resolver intervals are reconstructed from the corresponding saved SDK timestamps. Source identities come from local records. The three public Python runs retain their published prefixes. Other historical traces have display labels beginning with run-.</p><p><b>Local evidence.</b> The workload check, exhaustive replay and four paired runs were separate laptop tests. Results here cannot establish superiority on unfamiliar claims. There was no participant study.</p>'));
+btn('copyNote',async()=>{
+ const note=claims[claim].note;const ticket=revision;
+ try{await navigator.clipboard.writeText(note);if(ticket===revision&&note===claims[claim].note)set('copyResult','Copied')}
+ catch{if(ticket!==revision||modal.open)return;dialog('Copy migration note','<p>Select and copy this text.</p><textarea id="manualCopy" readonly aria-label="Migration note"></textarea>');$('manualCopy').value=note;$('manualCopy').select()}
+});
+$('words').innerHTML=db.cues.map((c,i)=>'<button data-cue="'+i+'"><b>'+tick(c[0])+'</b><span>'+c[2]+'</span></button>').join('');
+all('[data-cue]').forEach((el,i)=>el.addEventListener('click',()=>{play(db.cues[i][0]);film.focus({preventScroll:true});modal.scrollTop=0}));
+const audioHint=$('sound').textContent;
+function volumeHint(){
+ const quiet=film.muted||film.volume===0;
+ $('unmute').hidden=!quiet;
+ if(!film.error&&!film.ended)set('sound',quiet?'This video is muted. Turn sound on here or use the transcript.':audioHint)
+}
+film.addEventListener('volumechange',volumeHint);
+btn('unmute',()=>{
+ // This control affects only the video, never device or system volume.
+ if(film.volume===0)film.volume=.75;
+ film.muted=false;volumeHint();film.focus({preventScroll:true})
+});
+function play(at){
+ volumeHint();
+ if(!film.hasAttribute('src'))film.src=db.media;
+ if(typeof at==='number'||film.ended)film.currentTime=at||0;sync();
+ film.play().catch(()=>{if(modal.open)set('sound','Press play in the player. If this browser cannot play embedded video, open the companion MP4 or read the transcript below.')})
+}
+btn('watch',()=>{dialog('EchoProof · The 90-second review','','theatre');play()});
+bind('seek',play);
+film.addEventListener('error',()=>set('sound','Playback is unavailable here. Open the companion MP4 or use the transcript below.'));
+film.addEventListener('ended',()=>{
+ $('unmute').hidden=true;
+ set('sound','Try the 50 ms case or edit the claim and rerun it locally.')
+});
+film.addEventListener('playing',volumeHint);
+$('runner').hidden=$('tools').hidden=!isLocal;
+// Compare the source assigned to each passage. Display order is irrelevant.
+// The first member of a group identifies its actual measuring experiment.
+function sourceMap(result,packet){
+ const ids=packet.passages.map(p=>p.id), labels=new Map();
+ function put(id,value){
+  if(!ids.includes(id)||labels.has(id))throw Error('response');
+  labels.set(id,value)
+ }
+ if(!Array.isArray(result.groups))throw Error('response');
+ for(const g of result.groups){
+  if(!Array.isArray(g)||!g.length)throw Error('response');
+  for(const id of g)put(id,g[0]);
+ }
+ for(const field of ['opposing','irrelevant','unresolved']){
+  if(!Array.isArray(result[field]))throw Error('response');
+  for(const id of result[field])put(id,field)
+ }
+ const verdict=result.opposing.length?'disputed':result.groups.length>1?'corroborated':result.groups.length?'single':'unresolved';
+ if(verdict!==result.verdict||labels.size!==ids.length)throw Error('response');
+ return ids.map(id=>labels.get(id));
+}
+const reportLabels=['CPython','AWS','Real Python','Phoronix'];
+function describeAssignment(packet,j,v){
+ if(v===packet.passages[j].id)return 'Ran test';
+ return ({unresolved:'Unresolved',opposing:'Contradicts',irrelevant:'Out of scope'})[v]||'Cites '+reportLabels[packet.passages.findIndex(p=>p.id===v)];
+}
+function drawMap(){
+ const packet=db.packets[0], exact=sourceMap(db.maps[0].result,packet), broad=sourceMap(db.maps[1].result,db.packets[1]);
+ const field=(k,v)=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>';
+ $('reviewMap').innerHTML=packet.passages.map((p,j)=>{
+   const changed=exact[j]!==broad[j];
+   const describe=v=>describeAssignment(packet,j,v);
+   const audit=v=>v===p.id?'Counts':describe(v);
+   return '<div class="originRow'+(changed?' differs':'')+'"><h3>'+reportLabels[j]+(changed?'<small>Changes</small>':'')+'</h3><dl>'+
+     field('Model',describe(db.proposal[p.id]))+field('25% average',audit(exact[j]))+field('Any speedup',audit(broad[j]))+'</dl></div>'
+ }).join('');
+}
+drawMap();
+function coveredChecks(packet,run){
+ const t=run.timing;
+ if(!t||t.trace!==run.trace_id||t.status!=='covered'||t.scope!==packet.scope||
+    t.origins!==run.groups.length||t.input!==run.input_tokens||t.output!==run.output_tokens||
+    !Number.isFinite(t.window_ms)||t.window_ms<0||!Array.isArray(run.steps)||
+    !Array.isArray(t.checks)||t.checks.length<1||t.inside!==t.checks.length)return false;
+ const calls=run.steps.filter(step=>step?.kind==='tool').map(step=>step.name);
+ if(calls[0]!=='search_passages'||calls.length!==t.tools||calls.length!==t.checks.length+1)return false;
+ const valid=new Set(['inspect_methods','follow_reference','find_replication','read_passage']);
+ return t.checks.every((c,j)=>c?.inside===true&&calls[j+1]===c.tool&&valid.has(c.tool)&&
+   Number.isFinite(c.start_ms)&&Number.isFinite(c.end_ms)&&c.start_ms>=0&&c.start_ms<=c.end_ms&&c.end_ms<=t.window_ms);
+}
+function showComparison(n,obj){
+ const packet=db.packets[n], saved=db.maps[n];
+ if(obj.policy!=='echoproof'||!Number.isFinite(obj.latency_ms)||obj.latency_ms<0||!/^[a-f0-9]{32}$/.test(obj.trace_id))throw Error('response');
+ const expected=sourceMap(saved.result,packet), received=sourceMap(obj,packet);
+ const change=expected.filter((v,j)=>v!==received[j]).length, sameCount=obj.groups.length===saved.result.groups.length;
+ const names=reportLabels;
+ const describe=(j,v)=>describeAssignment(packet,j,v);
+ set('matchHead',change?(sameCount?'Same count, different evidence':'The supporting evidence changed'):'All four reports match the saved review');
+ const changed=change===1?'One report has a different assignment.':change+' reports have different assignments.';
+ set('matchText',change?changed+' Review the highlighted rows before using the migration note.':'The sources, citations and treatment of each report agree with the saved run. This comparison checks the evidence map only.');
+ $('liveRows').innerHTML=packet.passages.map((p,j)=>{
+   const diff=expected[j]!==received[j];
+   return '<tr'+(diff?' class="change"':'')+'><th scope="row">'+names[j]+(diff?'<small>Changed</small>':'')+'</th><td>'+describe(j,expected[j])+'</td><td>'+describe(j,received[j])+'</td></tr>'
+ }).join('');
+ $('comparison').classList.toggle('changed',change>0);
+ $('comparison').hidden=false
+}
+if(isLocal){
+ set('mode','Saved review + local tools');
+ let probeId=0;
+ const connected=(state,message)=>{
+  set('service',message);
+  $('service').classList.toggle('ready',state==='ready');
+  $('service').classList.toggle('down',state==='down');
+  $('retry').hidden=state!=='down';
+ };
+ const ready=()=>connected('ready','Llama 3.2 3B ready · Local tracing · The result above is saved.');
+ async function checkService(){
+  const mine=++probeId;
+  connected('checking','Connecting to Ollama…');
+  try{
+   const r=await fetch('/api/health',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(6000)});
+   if(!r.ok)throw Error();
+   const h=await r.json();if(mine!==probeId)return;
+   if(h.live===true&&h.trace==='local')ready();
+   else connected('down','Model unavailable. Check that Ollama has llama3.2:3b.');
+  }catch(e){if(mine===probeId)connected('down','Cannot reach EchoProof. Reopen the local launcher and use the address it shows.')}
+ }
+ btn('retry',checkService);
+ checkService();
+ btn('live',async()=>{
+  if(running)return;
+  const n=claim,packet=db.packets[n];running=true;++probeId;clean();connected('checking','Review in progress · Local tracing');const ticket=revision;$('live').disabled=true;set('live','Running…');
+  set('pending','Running Llama locally. The first call may take a minute.');
+  try{
+   const r=await fetch('/api/investigate',{method:'POST',headers:{'Content-Type':'application/json','x-echoproof-timing':'1'},body:JSON.stringify({policy:'echoproof',packet}),signal:AbortSignal.timeout(105000)});
+   if(!r.ok)throw Error(String(r.status));
+   const obj=await r.json();if(claim!==n||ticket!==revision){checkService();return;}
+   if(!obj||obj.mode!=='local'||obj.case_id!==packet.id||obj.error||!Array.isArray(obj.groups)||typeof obj.trace_id!=='string')throw Error('response');
+   const count=obj.groups.length;const timing=obj.timing;
+   const covered=coveredChecks(packet,obj);
+   const span=covered?' · '+timing.inside+' of '+timing.checks.length+' checks timed':' · timing needs review';
+   const tokens=[obj.input_tokens,obj.output_tokens].every(t=>Number.isSafeInteger(t)&&t>=0)?' · '+(obj.input_tokens+obj.output_tokens)+' tokens':'';
+   set('pending','New local review · '+count+(count===1?' experiment':' experiments')+' · '+obj.verdict+' · '+(obj.latency_ms/1000).toFixed(2)+' s'+tokens+' · '+obj.trace_id.slice(0,8)+span+'.');
+   showComparison(n,obj);ready();
+   $('json').href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));$('json').hidden=false
+  }catch(e){if(claim!==n||ticket!==revision){checkService();return}if(e.message==='409')connected('down','Another review is running.');else if(e.message==='response')connected('down','Response could not be verified.');else connected('down','Local review unavailable.');if(claim===n&&ticket===revision){$('comparison').hidden=true;$('json').hidden=true;set('pending',e.message==='response'?'The local review was incomplete. Its evidence could not be verified.':e.message==='409'?'Another local run is in progress. Try again when it finishes.':'Local run unavailable. Check that Ollama has llama3.2:3b and the FastAPI server is running. You can still explore every saved result.')}}
+  finally{running=false;$('live').disabled=false;set('live','Run locally')}
+ })
+}
+function probe(n){
+ mark('[data-probe]','probe',n);
+ const run=db.replay.conditions[['exact-both','exact-real','exact-withdraw'][n]];
+ const allPlans=Array.from(run.lookup,k=>run.results[Number(k)]);
+ const missing=allPlans.filter(p=>p.unresolved.length>0).length;
+ const tests=new Set(allPlans.map(p=>p.groups.length));
+ const count=[...tests][0];
+ if(tests.size!==1)throw Error('Replay verdicts changed');
+ set('planScore',count===0?'No original test remains.':'One test still supports 25%.');
+ set('planExplanation',[
+  'Both articles point to CPython. Every assignment leads to the same evidence map. On this example, the model call could be skipped.',
+  'The recorded plan still connects AWS correctly. In '+missing.toLocaleString('en-US')+' other possible plans the AWS article loses its source. Counting tests alone misses that failure.',
+  'AWS and Real Python cite a missing original. Phoronix still describes another test, but it does not establish this average.'
+ ][n]);
+ set('matrixNote',missing.toLocaleString('en-US')+' of '+allPlans.length.toLocaleString('en-US')+' plans leave a citation unresolved. Each mark is one plan.'+(missing?' Orange marks the gaps.':''));
+ $('matrix').innerHTML=allPlans.map(p=>p.unresolved.length?'<i class="lost"></i>':'<i></i>').join('');
+ motion('planScore')
+}
+bind('probe',probe);probe(0);
+const sync=()=>{
+ const line=db.cues.find(c=>film.currentTime>=c[0]&&film.currentTime<c[1]);
+ $('sub').hidden=!line;if(line)set('sub',line[2]);
+ const chapters=all('[data-seek]');
+ chapters.forEach((el,i)=>{if(line&&film.currentTime>=Number(el.dataset.seek)&&(!chapters[i+1]||film.currentTime<Number(chapters[i+1].dataset.seek)))el.setAttribute('aria-current','time');else el.removeAttribute('aria-current')});
+ all('[data-cue]').forEach((el,i)=>{if(line&&db.cues[i]===line)el.setAttribute('aria-current','time');else el.removeAttribute('aria-current')})
+};
+film.addEventListener('timeupdate',sync);film.addEventListener('seeked',sync);
+
+pickClaim(0);pickTimer(0);route();
+})();</script>
+</body></html>

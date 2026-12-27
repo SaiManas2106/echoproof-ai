@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en"><head><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision history · EchoProof AI</title>
+<meta name="description" content="Replay the same claim in v66 and v71, then compare v73 and v74 with the AI reader and stronger rules on fresh reports.">
+<meta name="theme-color" content="#092f2d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%23092f2d'/%3E%3Cg fill='none' stroke='%23b3f6d3' stroke-width='2'%3E%3Ccircle cx='21' cy='21' r='15'/%3E%3Ccircle cx='25' cy='21' r='11'/%3E%3Ccircle cx='29' cy='21' r='7'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0a312f;--deep:#072825;--green:#006552;--mint:#b4f4ce;--dim:#516b65;--hair:#d1ddd6;--warm:#994719;--paper:#f6f6f0;--faint:#e8f3ec;--white:#fffefa;--serif:Georgia,Cambria,serif;--mono:Consolas,'Courier New',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 'Segoe UI',system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--green);font-weight:650;text-underline-offset:4px}
+button,select{font:inherit;color:inherit;cursor:pointer;min-height:44px;background:var(--white);border:1px solid #becfc6;border-radius:10px;padding:10px 14px;font-weight:650;font-size:15px;line-height:1.32}
+button:not([aria-pressed=true]):hover{background:#e5f3e8}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+a:hover,summary:hover{text-decoration:underline}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ba5b1d;outline-offset:4px}
+.hero :focus-visible{outline-color:#ffc78f}
+.wrap{width:min(1190px,91.5%);margin:0 auto}
+.skip{position:absolute;left:1em;top:-150px;background:white;padding:12px;z-index:40}
+.skip:focus{top:12px}
+header{background:var(--white);border-bottom:1px solid var(--hair)}
+header .wrap,nav,.brand,.row,footer .wrap,.line,.replay,.verdicts,.match,.choice,.filt,.keys,.metrics,.eyebrow,.cases{display:flex;align-items:center}
+header .wrap,.row,footer .wrap,.replay,.line{justify-content:space-between;gap:14px}
+header .wrap{min-height:77px}
+.brand{text-decoration:none;letter-spacing:-.04em;font-size:24px;color:var(--ink);gap:10px;font-weight:740}
+.brand svg{height:36px;width:36px;color:var(--green)}
+.brand i{font:700 14px var(--mono);letter-spacing:0;background:#d7f0dd;border-radius:5px;padding:3px 5px;margin-left:-4px}
+nav{align-self:stretch;gap:clamp(14px,3vw,40px)}
+nav a{display:flex;align-items:center;text-decoration:none;color:var(--dim);font-size:15px;font-weight:640;position:relative;min-height:48px;height:100%}
+nav a[aria-current]{color:var(--green)}
+nav a[aria-current]:after{content:'';position:absolute;bottom:0;height:3px;background:var(--green);border-radius:8px;width:100%}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1{font:400 clamp(38px,4.35vw,64px)/1.07 var(--serif);letter-spacing:-.045em;text-wrap:balance;margin:11px 0}
+h2{font-size:clamp(22px,2.1vw,27px);line-height:1.24;letter-spacing:-.025em}
+p{color:var(--dim)}
+.eyebrow,dt,.mono,.serial,.tag,.keys,.clock,.time{font:600 13px/1.42 var(--mono)}
+.eyebrow,dt,.serial{letter-spacing:.045em;text-transform:uppercase}
+.eyebrow{gap:10px;color:var(--green);flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#07966d;box-shadow:0 0 0 4px #dceee0;flex:none;margin:0 2px 0 4px}
+main{padding:clamp(25px,3.2vw,48px) 0}
+.lead{font-size:clamp(16px,1.35vw,19px)}
+.cases{gap:8px;flex-wrap:wrap;margin:23px 0 16px}
+.cases button{flex:1 1 auto;padding-inline:12px}
+#choose{display:none;margin:20px 0 14px}
+#choose select{display:block;width:100%;margin-top:5px;font-size:16px}
+.hero{background:linear-gradient(112deg,var(--deep) 22%,#0d433a);color:var(--white);border-radius:22px;position:relative;isolation:isolate;overflow:hidden}
+.hero:after{content:'';position:absolute;inset:-225px -120px auto auto;width:550px;height:550px;z-index:-1;background:repeating-radial-gradient(circle,transparent 0 28px,#b0e8ce12 29px 30px);pointer-events:none}
+.hero .eyebrow{color:var(--mint)}
+.headline{padding:clamp(24px,2.7vw,36px);display:grid;grid-template-columns:1.26fr 1fr;gap:clamp(22px,3.8vw,52px);align-items:center}
+#claim{font:400 clamp(26px,2.8vw,40px)/1.14 var(--serif);letter-spacing:-.024em;text-wrap:pretty;margin:10px 0 13px}
+.hero p{color:#dbeee2}
+.hero b{color:var(--mint)}
+.hero button{background:transparent;color:var(--mint);border:1px solid #75b29f;min-height:44px}
+.hero button:not([aria-pressed=true]):hover{background:#21574e}
+.verdicts{gap:10px;justify-content:space-around;flex-wrap:wrap}
+.verdict{min-width:0;flex:1}
+.verdict strong{display:block;font:400 clamp(25px,2.6vw,36px)/1.14 var(--serif);letter-spacing:-.02em;margin:8px 0}
+.verdict .mono{color:#cee6db}
+.arrow{font-size:27px;color:var(--mint);margin-right:12px}
+.match{font-size:14px;color:var(--mint);gap:6px;line-height:1.32}
+.match.miss{color:#ffd39d}
+.hero .replay{border-top:1px solid #d5f3e82e;background:#00181644;padding:12px clamp(24px,2.7vw,36px);flex-wrap:wrap}
+.replay p{font-size:15px;flex:1 1 400px}
+.replay button{padding:9px 14px;font-size:14px}
+#compare{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+#compare:hover{background:white}
+.reports,.runs,.flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.reports{margin-top:16px}
+.reports section,.run,.flow{background:var(--white);border:1px solid var(--hair);border-radius:17px;padding:clamp(17px,2vw,25px)}
+.reports section{display:grid;grid-template-columns:34px 1fr;gap:13px;align-items:start}
+.reports p{color:var(--ink);font-size:16px;text-wrap:pretty}
+.letter{font:700 17px var(--mono);display:grid;place-items:center;background:var(--faint);border-radius:9px;width:34px;height:34px;color:var(--green)}
+#decision{scroll-margin:20px}
+.section{margin:clamp(28px,3.4vw,48px) 0 16px;flex-wrap:wrap}
+.section p{margin-top:6px}
+.filt{padding:4px;gap:3px;border-radius:13px;border:1px solid var(--hair);background:#e6ebe3;max-width:100%;flex-wrap:wrap}
+.filt button{border:0;background:none;padding:9px 15px}
+.filt button[aria-pressed=true]{background:var(--green)}
+.filt button:not([aria-pressed=true]):hover{background:var(--white)}
+.run,.flow{min-width:0}
+.runhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.runhead h3,summary{font-size:18px;line-height:1.25;letter-spacing:-.018em}
+.tag{color:var(--green);background:var(--faint);border-radius:7px;padding:4px 8px}
+.tag.miss{background:#fcebd8;color:#874319}
+.metrics{flex-wrap:wrap;gap:0;margin:13px 0 15px;color:var(--dim);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.metrics span+span:before{content:'·';color:#708a81;margin:0 8px}
+dl>div{border-top:1px solid var(--hair);padding:14px 0}
+dl>div:last-child{padding-bottom:0}
+dt{color:var(--green);margin-bottom:4px}
+dd{color:var(--ink);text-wrap:pretty}
+.route{font:500 13px/1.4 var(--mono);color:var(--dim);margin-top:10px}
+.runs.single,.flows.single{grid-template-columns:minmax(0,1fr)}
+.runs.single dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.keys{color:var(--dim);gap:16px;flex-wrap:wrap}
+.keys span{display:inline-flex;align-items:center;gap:7px}
+.model{--sw:#037f68}
+.tool{--sw:#5972a8}
+.decision{--sw:#b15c22}
+.keys span:before{content:'';width:10px;height:10px;border-radius:3px;background:var(--sw)}
+.trace-id{margin-top:8px}
+summary{cursor:pointer;font-size:15px;color:var(--green);font-weight:650;padding:11px 0;min-height:44px}
+code{font:14px/1.5 var(--mono);user-select:all;display:block;padding:9px 12px;background:var(--paper);border-radius:6px}
+.clock{display:flex;justify-content:space-between;color:var(--dim);font-weight:500;gap:8px;margin:6px 0 10px}
+.span{padding:8px 0;border-top:1px solid #e0e8e2}
+.span .line{font-size:14px;gap:8px;flex-wrap:wrap}
+.time{color:var(--dim);font-weight:500;font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:3px;margin-top:6px;position:relative;background:#edf1ec;overflow:hidden}
+.bar{position:absolute;inset-block:0;min-width:2px;border-radius:3px;background:var(--sw)}
+.note{font-size:14px;margin-top:13px}
+footer .wrap{border-top:1px solid var(--hair);padding:20px 0 32px;flex-wrap:wrap;color:var(--dim);font-size:15px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+#empty{margin-top:30px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@supports(grid-template-rows:subgrid){@media(min-width:941px){.runs:not(.single) .run{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0}.runs:not(.single) dl{display:contents}}}
+@media(max-width:940px){.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.headline{grid-template-columns:1fr 1fr}.line .keys{gap:10px}.verdicts{gap:8px}.arrow{margin-right:0}.replay button{flex:auto}}
+@media(max-width:740px){.headline,.runs,.flows,.runs.single dl{grid-template-columns:minmax(0,1fr)}.headline{gap:18px}.verdicts{padding-top:16px;border-top:1px solid #d5f3e82e}.arrow{margin:0 8px 0 0}.reports{gap:10px}.reports section{grid-template-columns:minmax(0,1fr);gap:8px}.runs.single dl{display:block}.hero .replay{gap:9px}.cases{display:none}#choose{display:block}header .wrap{flex-direction:column;align-items:stretch;gap:4px;padding-top:12px}.brand{justify-content:center}nav{justify-content:space-around;gap:10px}nav a{font-size:14px}.section{gap:12px}.reports p{font-size:15px}.replay button{font-size:14px}}
+@media(max-width:570px){.reports{grid-template-columns:minmax(0,1fr)}.reports section{grid-template-columns:28px 1fr;gap:10px}.letter{height:28px;width:28px;font-size:15px}.reports,.runs,.flows{gap:10px}.top .brand{font-size:22px}.brand svg{width:30px;height:30px}.headline,.hero .replay{padding-inline:19px}.headline{padding-block:20px}.arrow{font-size:20px}.match,.mono{font-size:13px}.verdicts{gap:6px}.verdict strong{font-size:clamp(21px,5.9vw,28px)}.filt{width:100%}.filt button{flex:auto;padding-inline:9px}#claim{font-size:26px}.lead{font-size:16px}.keys{gap:10px}.metrics{font-size:14px}.replay button{padding-inline:10px}.clock,.time{font-size:12px}.runhead h3{font-size:17px}}
+@media(max-width:395px){nav{gap:7px}nav a{font-size:13px;text-align:center}.hero .replay{display:grid;grid-template-columns:minmax(0,1fr)}.hero .replay p{font-size:14px}.arrow{margin-right:0}.match{font-size:12px}.row .filt button{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.change{animation:appear .24s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
+@media print{.top nav,.cases,#choose,button,.filt,.replay button,footer{display:none!important}.hero,.hero p,.hero b,.hero .eyebrow,.hero .mono,.hero .match{background:white;color:var(--ink)}.hero{border:1px solid var(--hair)}.hero:after{display:none}.run,.reports section,.flow{break-inside:avoid}.bar{print-color-adjust:exact}.wrap{width:100%}}
+
+#field{border-top:1px solid var(--hair);margin:42px 0 8px;padding:31px 0 12px;scroll-margin-top:16px;overflow-wrap:anywhere}
+#field h2{margin:8px 0;font-size:clamp(24px,2.4vw,31px)}
+#field p{line-height:1.5;margin:6px 0}
+#field .trRow,#trControls,#trFilters,#trPanels,#trLinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#field .trRow{justify-content:space-between;margin-bottom:12px}
+#trPanels{padding:4px;border:1px solid var(--hair);background:#e8eee8;border-radius:12px;gap:3px}
+#trPanels button{border:0;background:transparent}
+#trPanels button:hover:not([aria-pressed=true]){background:white}
+#field button{font:600 14px/1.3 "Segoe UI",system-ui,sans-serif;cursor:pointer;min-height:44px;padding:8px 13px}
+#field button[aria-pressed=true]{background:var(--green);color:white}
+#field button:disabled{cursor:default;opacity:.63;background:var(--paper)}
+#field .trSmall{color:var(--dim);font-size:14px;line-height:1.5}
+#trScore{width:100%;border-spacing:0;border:1px solid var(--hair);background:var(--white);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums;margin:15px 0 12px}
+#trScore td,#trScore th{padding:10px clamp(6px,1.3vw,16px);text-align:right;font-size:15px;border-bottom:1px solid var(--hair)}
+#trScore th:first-child{text-align:left}
+#trScore thead th{background:var(--faint);font-size:14px;color:var(--dim)}
+#trScore td:nth-child(2){font-weight:750}
+#trScore tr:last-child>*{border-bottom:0}
+#trScore tbody tr:last-child{background:var(--deep);color:var(--white)}
+#trScore tbody tr:last-child td:nth-child(2){color:var(--mint)}
+#trScore .trMini{display:none}
+#trSummary{font-size:17px;color:var(--ink)}
+#trPanels{max-width:100%}
+#trFilters button{font-size:14px;padding:8px 11px}
+#trReport,#trialRun{text-decoration:underline;text-underline-offset:4px}
+#trType{letter-spacing:.025em}
+#trLogs code{overflow-wrap:anywhere}
+#trLogs summary{cursor:pointer;padding:12px 0;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+#trLogs .flows{margin-top:14px}
+#field #trLead{background:#ffefd6;color:#633f12;padding:11px 15px;border-radius:8px;font-size:15px}
+#trContent .trMark{border-left:3px solid #ba6718;padding-left:9px}
+#trInfo code{display:block;max-width:100%;font-size:13px}
+#field #trInfo .trSmall{margin-bottom:0}
+#field .trRow button{line-height:1.28}
+#trOrder{max-width:95ch}
+#field #trLinks{margin-top:5px}
+@media(max-width:580px){#field #trPanels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#field #trPanels button{padding-inline:4px}}
+#trReadout{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:14px 22px;background:#e8eee8;border-radius:12px;padding:14px 16px;margin:14px 0}
+#trReadout dl{min-width:0}
+#trReadout dd{font-variant-numeric:tabular-nums;font-weight:600}
+#trReadout .trSmall{grid-column:1/-1;margin:0}
+#trGate{font-size:15px;color:var(--ink);background:var(--faint);padding:10px 12px;border-radius:8px}
+@media(max-width:740px){#trReadout{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#trReadout dl:nth-child(3){grid-column:1/-1}}
+
+#trTrend,#trVsRules{font-weight:650;color:var(--ink)}
+#trFilters{gap:7px;margin:18px 0 12px}
+#trControls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px}
+#trControls button{font-size:20px;line-height:1;padding:0}
+#trPick{display:block;width:100%;min-width:0;min-height:46px;font:inherit;font-size:16px;padding:9px 12px;border:1px solid #aebfb7;overflow:hidden;text-overflow:ellipsis;border-radius:9px;background:white;color:var(--ink)}
+#trContent{margin-top:11px;background:var(--white);border:1px solid var(--hair);border-radius:16px;padding:clamp(16px,2.4vw,27px);min-width:0}
+#trContent h3{margin:7px 0 17px;font:400 clamp(23px,2.45vw,32px)/1.18 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
+#trContent .trGrid,#trVotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#trContent .trGrid>div{background:var(--paper);border-radius:11px;padding:14px 16px}
+#trContent .trGrid p{white-space:pre-wrap;color:var(--ink);margin-bottom:0}
+#trVotes{grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0;gap:6px}
+#trVotes div{border-top:3px solid #33937b;padding:9px 7px;background:#eff7ef}
+#trVotes .trOff{border-color:#b97435;background:#fff2df}
+#trVotes span,#trVotes b,#trVotes small{display:block}
+#trVotes span,#trVotes small{font-size:14px;line-height:1.35}
+#trVotes b{font-size:17px;margin:3px 0}
+#trVotes small{color:var(--green)}
+#trVotes .trOff small{color:#874319}
+#trContent summary{padding:10px 0;min-height:44px;font-size:15px;cursor:pointer}
+#trContent details{border-top:1px solid var(--hair);margin-top:13px}
+#trContent code{margin:6px 0}
+#trLinks{gap:4px 20px}
+#trLinks a{display:inline-flex;align-items:center;min-height:44px}
+#trExpected{font-weight:650;color:var(--ink)}
+@media(max-width:800px){
+ #trScore,#trScore tbody{display:block;border:0;background:transparent;overflow:visible}
+ #trScore thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #trScore tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #trScore tbody tr{display:block;padding:10px 13px;background:var(--white);border-radius:11px;border:1px solid var(--hair)}
+ #trScore tbody th,#trScore tbody td{font-size:14px;line-height:1.32;padding:2px 0;display:flex;justify-content:space-between;align-items:baseline;gap:6px;border:0}
+ #trScore tbody th{font-size:16px;margin-bottom:3px}
+ #trScore .trMini{display:inline;text-align:left}
+ #trVotes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #field button{padding-inline:10px}
+}
+@media(max-width:580px){
+ #trContent .trGrid{grid-template-columns:minmax(0,1fr)}
+ #trPanels{width:100%}#trPanels button{flex:auto}
+ #trFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #trFilters button{padding-inline:4px}
+ #trContent .trGrid>div{padding:12px}
+ #trScore tbody tr{padding:9px}
+}
+@media(max-width:395px){
+ #trScore tbody{grid-template-columns:minmax(0,1fr)}
+ #trScore tbody tr{padding:9px 12px}
+ #trScore tbody td{font-size:14px;padding-block:1px}
+}
+
+.history-top{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.history-top a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+@media(max-width:590px){.history-top{gap:0}.history-top .eyebrow{font-size:12px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to review</a>
+<header><div class="top wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2.4"><circle cx="21" cy="21" r="18"/><circle cx="25.7" cy="21" r="13.3"/><circle cx="30.3" cy="21" r="8.7"/></g></svg>EchoProof <i>AI</i></a>
+<nav aria-label="Review"><a href="brief.html">Project brief</a><a href="history.html" aria-current="page">Decision history</a><a href="measure.html">Measurement lab</a></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+<div class="history-top"><div class="eyebrow"><span class="dot"></span>Replay · v66 and v71 · 26 Dec 2026 UTC</div>
+<a href="#field">See v74 on fresh reports ↓</a></div>
+<h1>What changed the verdict?</h1>
+<p class="lead">Two and a half minutes became 18 seconds. How much time did the team save? Follow the model and the calculation through two releases.</p>
+<noscript><p>Enable JavaScript to compare saved traces.</p></noscript>
+<section id="empty" hidden><h2>Review data unavailable</h2><p>Open the complete EchoProof folder so this page can load the saved runs. No connection is required.</p></section>
+<div id="active" hidden>
+<div id="choices" class="cases" role="group" aria-label="Saved claims"></div>
+<label id="choose"><span class="eyebrow">Saved claim</span><select id="picker"></select></label>
+<p class="visually-hidden" id="live" role="status" aria-atomic="true"></p>
+<section class="hero" aria-labelledby="claim">
+<div class="headline">
+<div><p class="eyebrow" id="context"></p><h2 id="claim"></h2><p id="reference"></p></div>
+<div class="verdicts" id="verdicts"></div>
+</div>
+<div class="replay">
+<p id="insight"></p>
+<button type="button" id="alternate" hidden></button>
+<button type="button" id="compare">Compare runs ↓</button>
+</div>
+</section>
+<div class="reports" role="group" aria-label="Reports supplied to both reviewers">
+<section aria-labelledby="reportA"><h3 class="letter" id="reportA"><span class="visually-hidden">Report </span>A</h3><p id="a"></p></section>
+<section aria-labelledby="reportB"><h3 class="letter" id="reportB"><span class="visually-hidden">Report </span>B</h3><p id="b"></p></section>
+</div>
+<div class="row section" id="decision">
+<div><h2 id="decision-title" tabindex="-1">Decision by release</h2><p id="change"></p></div>
+<div class="filt" role="group" aria-label="Visible runs" id="filters"></div>
+</div>
+<div class="runs" id="runs" role="group" aria-labelledby="decision-title"></div>
+<div class="row section">
+<div><h2 id="waterfall">Inside the traces</h2><p id="scale"></p></div>
+<div class="keys" aria-label="Span types"><span class="model">Model</span><span class="tool">Tool</span><span class="decision">Decision</span></div>
+</div>
+<div class="flows" id="flows" role="group" aria-labelledby="waterfall"></div>
+<p class="note" id="detail"></p><p><a id="rerun" href="measure.html">Review the same passages in the lab →</a></p>
+</div>
+<section id="field" tabindex="-1" aria-labelledby="trTitle" hidden>
+
+<div class="trRow">
+<div><div class="eyebrow"><span class="dot"></span>Local Sentry SDK · Saved reviews</div><h2 id="trTitle">Which decisions changed in v74?</h2></div>
+<div id="trPanels" role="group" aria-label="Evaluation set"></div>
+</div>
+<p id="trSummary"></p>
+<p class="trSmall">Pick A or B only when one passage supports the claim. A hold sends it for review. The examples adapt public reports and include deliberate changes to the facts.</p>
+<p class="trSmall">The AI reader shows the v74 pick after any rereads and before the final policy. Stronger rules select a single eligible passage without model confirmation. The table covers the entire selected set. Filters below narrow the examples.</p>
+<table id="trScore" aria-label="Full set results by method" role="table">
+<thead role="rowgroup"><tr role="row"><th scope="col">Method</th><th scope="col">Correct</th><th scope="col">Matches found</th><th scope="col">Correct holds</th><th scope="col">Missed matches</th><th scope="col">Wrong picks</th></tr></thead>
+<tbody id="trRows" role="rowgroup"></tbody>
+</table>
+<p id="trTrend"></p>
+<p id="trVsRules"></p>
+<div id="trReadout" role="group" aria-label="Recorded model use and diagnostic">
+<dl><dt>v73 recorded</dt><dd id="trUsageOld"></dd></dl>
+<dl><dt>v74 recorded</dt><dd id="trUsageNew"></dd></dl>
+<dl><dt>v74 diagnostic</dt><dd id="trDiagnostic"></dd></dl>
+<p class="trSmall">Recorded totals count the original passage order once per claim. The diagnostic estimates how many follow-up wording checks the v74 rules bypassed. Actual calls and tokens come from the trace. It cannot establish time, token or cost savings.</p>
+</div>
+<p id="trTriage"></p><p id="trOrder" class="trSmall"></p>
+<div id="trFilters" role="group" aria-label="Inspect v74 outcomes"></div>
+<div id="trControls">
+<button type="button" id="trPrev" aria-label="Previous claim">←</button>
+<label class="visually-hidden" for="trPick">Choose a claim from this group</label><select id="trPick"></select>
+<button type="button" id="trNext" aria-label="Next claim">→</button>
+</div>
+<p id="trSubset" class="trSmall" role="status" aria-atomic="true"></p>
+<div id="trContent" aria-live="polite">
+<div id="trType" class="eyebrow"></div><h3 id="trClaim"></h3>
+<div class="trGrid">
+<div><span class="eyebrow">Passage A</span><p id="trA"></p></div>
+<div><span class="eyebrow">Passage B</span><p id="trB"></p></div>
+</div>
+<div id="trVotes" role="group" aria-label="Choices for this claim"></div>
+<p id="trLead" hidden></p><p id="trExpected"></p><p id="trWhy"></p><p id="trReason"></p><p id="trGate"></p>
+<details id="trLogs"><summary>Compare both traces, call by call</summary><div id="trInfo"></div><p class="trSmall">Recorded local SDK spans on the same time scale. Replay labels replace the original trace IDs. Thin marks indicate short operations. Model tokens include input and output.</p><div id="trFlows" class="flows"></div></details>
+<div id="trLinks"><a id="trReport" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Original report ↗</a><a class="live74" id="trialRun" href="measure.html">Review in lab →</a></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>EchoProof AI · Replaying saved reviews makes no model calls.</span><a href="measure.html">Explore the measurement lab →</a></div></footer>
+<script src="history-data.js"></script>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+function el(tag,css,txt){
+ const item=document.createElement(tag);
+ if(css)item.className=css;
+ if(txt!==undefined)item.textContent=String(txt);
+ return item
+}
+const data=Array.isArray(window.EP_HISTORY)?window.EP_HISTORY.filter(c=>c&&c.id&&Array.isArray(c.runs)&&c.runs.length):[];
+if(!data.length){$('empty').hidden=false;return}
+const choice=key=>({a:'Report A',b:'Report B',none:'Hold'})[String(key).toLowerCase()]||'Unresolved';
+const valid=key=>['a','b','none'].includes(key);
+const n=x=>typeof x==='number'&&Number.isFinite(x);
+const num=x=>n(x)?x.toLocaleString('en-US'):'—';
+const ms=x=>!n(x)?'—':x>=1000?(x/1000).toFixed(2)+' s':x<1?'<1 ms':num(x)+' ms';
+const count=(value,unit)=>num(value)+' '+unit+(value===1?'':'s');
+const tag=(r,c)=>(r.kind||c.kind)==='hosted'?'Hosted Sentry':'Local SDK';
+const ver=v=>/^\d+$/.test(String(v))?'v'+v:String(v);
+const equal=(x,y)=>x.a===y.a&&x.b===y.b;
+const hash=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}};
+const at=()=>Math.max(0,data.findIndex(c=>String(c.id)===hash()));
+let idx=-1,filter=-1;
+const first=(c)=>c.runs[0],last=(c)=>c.runs[c.runs.length-1];
+function jump(i){
+ if(i===idx)return;
+ const target='#'+encodeURIComponent(data[i].id);
+ try{history.pushState(null,'',target)}catch{location.hash=target}
+ paint(i)
+}
+data.forEach((c,i)=>{
+ const b=el('button','',c.title);b.type='button';b.onclick=()=>jump(i);$('choices').append(b);
+ const opt=el('option','',c.title);opt.value=i;$('picker').append(opt)
+});
+$('picker').onchange=()=>jump(+$('picker').value);
+function restore(){if(!['main','field'].includes(hash()))paint(at())}
+window.addEventListener('hashchange',restore);
+window.addEventListener('popstate',restore);
+function verdict(r,i,c){
+ const panel=el('div','verdict');
+ panel.append(el('div','mono',(i?'Revised':'Earlier')+' · '+ver(r.version)),el('strong','',choice(r.choice)));
+ if(valid(c.expected)){
+  const ok=r.choice===c.expected;
+  panel.append(el('span','match'+(ok?'':' miss'),ok?'✓ As expected':'≠ Mismatch'))
+ }
+ return panel
+}
+function runPanel(r,c){
+ const row=el('section','run change');
+ const title=el('div','runhead');
+ const wrong=valid(c.expected)&&r.choice!==c.expected;
+ title.append(el('h3','',ver(r.version)+' · '+tag(r,c)),el('span','tag'+(wrong?' miss':''),choice(r.choice)));
+ const stats=el('div','metrics');
+ [count(r.calls,'call'),count(r.tokens,'token'),ms(r.ms)].forEach(s=>stats.append(el('span','',s)));
+ const notes=el('dl');
+ for(const [label,txt] of [['AI reading',r.reader],['Evidence check',r.verified],['Final decision',r.reason]]){
+  const pair=el('div');pair.append(el('dt','',label),el('dd','',txt||'No detail recorded.'));
+  if(label==='Final decision'&&r.route)pair.append(el('dd','route','Route · '+String(r.route).replaceAll('_',' ')));
+  notes.append(pair)
+ }
+ row.append(title,stats,notes);
+ return row
+}
+function labelOf(span,index){
+ const key=String(span.label||'').trim();
+ const lower=key.toLowerCase();
+ const type=n(span.tokens)&&span.tokens>0||/chat|llama|model|inference/.test(lower)?'model':/execute_tool|^tool|read_passage|check_change|extract_relation/.test(lower)?'tool':'decision';
+ const labels={read_passage:'Read passage',check_change:'Check the measurement',compare_evidence:'Compare evidence',validate_claim:'Validate claim',extract_relation:'Check the relationship',resolve_origins:'Resolve origins',inspect_methods:'Inspect methods',follow_reference:'Follow citation',find_replication:'Find replication'};
+ const clean=key.replace(/^(?:gen_ai\.)?execute_tool\s+/i,'');
+ return {type,title:labels[clean]||clean.replaceAll('_',' ')||'Span '+(index+1)}
+}
+const clamp=v=>Math.max(0,Math.min(v,100));
+function timeline(r,c,limit,positioned){
+ const panel=el('section','flow change');
+ const heading=el('div','runhead');
+ heading.append(el('h3','',ver(r.version)+' · '+tag(r,c)),el('span','mono',ms(r.ms)));
+ panel.append(heading);
+ if(r.trace){
+  const details=el('div','trace-id');
+  details.append(el('code','','Replay ID · '+r.trace));
+  panel.append(details)
+ }
+ const spans=Array.isArray(r.spans)?r.spans:[];
+ if(!spans.length){panel.append(el('p','note','No child spans recorded.'));return panel}
+ const ruler=el('div','clock');
+ ruler.append(el('span','','Start'),el('span','',ms(limit/2)),el('span','',ms(limit)));
+ panel.append(ruler);
+ let passage=0,model=0;
+ spans.forEach((s,i)=>{
+  const {type,title}=labelOf(s,i);
+  const item=el('div','span '+type),line=el('div','line');
+  let label=title;
+  if(title==='Read passage')label+=' '+(++passage);
+  if(type==='model'){
+   ++model;
+   if(/^(?:gen ai )?chat\b/i.test(label)){
+    const parts=label.split(' / ');
+    label='Model call '+model+(parts.length>1?' · '+parts.slice(1).join(' / '):'')
+   }
+  }
+  const metrics=(n(s.tokens)&&s.tokens>0?count(s.tokens,'token')+' · ':'')+ms(s.ms);
+  const caption=el('span');caption.append(el('span','visually-hidden',type+' · '),label);line.append(caption,el('span','time',metrics));
+  const track=el('div','track');
+  track.setAttribute('aria-hidden','true');
+  const bar=el('div','bar');
+  const left=positioned?clamp(s.left*r.ms/limit):0;
+  const width=positioned?clamp(s.width*r.ms/limit):clamp(s.ms*100/limit);
+  bar.style.left='min('+left+'%, calc(100% - 2px))';
+  bar.style.width=Math.min(width,100-left)+'%';
+  track.append(bar);
+  item.append(line,track);panel.append(item)
+ });
+ return panel
+}
+function view(f){
+ filter=f;
+ const c=data[idx], all=c.runs;
+ const active=f===-1?all:[all[f]];
+ const scale=Math.max(1,...active.map(r=>n(r.ms)?r.ms:0));
+ const positioned=active.every(r=>n(r.ms)&&r.ms>0&&Array.isArray(r.spans)&&r.spans.every(s=>n(s.left)&&n(s.width)));
+ $('scale').textContent=positioned?(active.length>1?'Both timelines use the same time scale.':'Each bar starts when the operation began.'):'Bars show duration in execution order.';
+ $('detail').textContent='Each row represents one recorded operation. Very short operations appear as thin marks. Times are rounded. Historical runs use display IDs in place of their trace IDs.';
+ for(const id of ['runs','flows'])$(id).classList.toggle('single',active.length===1);
+ $('runs').replaceChildren(...active.map(r=>runPanel(r,c)));
+ $('flows').replaceChildren(...active.map(r=>timeline(r,c,scale,positioned)));
+ [...$('filters').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j-1===f)));
+ const old=first(c),fresh=last(c);
+ const changed=old.choice!==fresh.choice;
+ const summary=active.length===1?'Showing '+ver(active[0].version)+' · '+choice(active[0].choice):changed?'The verdict changed from '+choice(old.choice)+' to '+choice(fresh.choice)+'.':'Both releases returned '+choice(fresh.choice)+'.';
+ $('change').textContent=summary;
+ $('live').textContent=c.title+'. '+c.claim+' '+summary
+}
+function paint(i){
+ if(idx===i)return;
+ idx=i;
+ const c=data[i],old=first(c),fresh=last(c);
+ const pair=data.findIndex((x,k)=>k!==i&&equal(x,c)&&x.claim!==c.claim);
+ [...$('choices').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('picker').value=String(i);
+ $('context').textContent='Claim '+(i+1)+' of '+data.length+' · '+c.title;
+ $('claim').textContent=c.claim;
+ const link=$('rerun');if(link)link.href='measure.html#review-'+encodeURIComponent(c.id);
+ document.querySelector('.lead').textContent=c.id.startsWith('pipeline-')?'Two and a half minutes became 18 seconds. How much time did the team save? Follow the model and the calculation through two releases.':'Compare two releases on the same passages. The model reads the reports and the reviewer checks the quantity and scope.';
+ $('a').textContent=c.a;$('b').textContent=c.b;
+ $('reference').replaceChildren();
+ if(valid(c.expected))$('reference').append('Expected decision · ',el('b','',c.expected==='none'?'Hold for review':choice(c.expected)));
+ $('verdicts').replaceChildren(verdict(old,0,c));
+ if(c.runs.length>1){
+  const arrow=el('span','arrow','→');arrow.setAttribute('aria-hidden','true');
+  $('verdicts').append(arrow,verdict(fresh,1,c))
+ }
+ const other=pair>=0?data[pair]:null;
+ const coincides=other&&first(other).version===old.version&&n(old.tokens)&&n(old.calls)&&first(other).tokens===old.tokens&&first(other).calls===old.calls;
+ $('insight').textContent=coincides&&valid(other.expected)&&valid(c.expected)&&((other.expected==='none')!==(c.expected==='none'))?
+   'Same reports, different claims. '+ver(old.version)+' used '+count(old.calls,'call')+' and '+count(old.tokens,'token')+' for each. Only one claim is supported.':
+   other?'Keep both reports fixed and change only the claim. Does the verdict still hold?':
+   valid(c.expected)&&c.expected==='none'?'Check the conditions as well as the numbers. Hold means no single report was selected.':
+   'Read both reports, then compare how each release checked the claim.';
+ $('alternate').hidden=!other;
+ if(other){
+  $('alternate').textContent='Try '+other.title+' →';
+  $('alternate').onclick=()=>jump(pair)
+ }
+ $('filters').replaceChildren();
+ ['Compare',...c.runs.map(r=>ver(r.version))].forEach((label,j)=>{
+  const b=el('button','',label);b.type='button';b.onclick=()=>view(j-1);$('filters').append(b)
+ });
+ $('filters').hidden=c.runs.length<2;
+ view(-1)
+}
+$('compare').onclick=()=>{if(filter!==-1)view(-1);$('decision-title').focus({preventScroll:true});$('decision').scrollIntoView({block:'start'})};
+$('active').hidden=false;
+paint(at())
+Object.defineProperty(window,"drawLocalTrace",{value:timeline,enumerable:false});
+})();
+</script>
+<script>
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id);
+const put=(id,t)=>{el(id).textContent=t};
+const item=(tag,t)=>{const a=document.createElement(tag);if(t!==undefined)a.textContent=t;return a};
+const panels=[['Fresh reports',window.EP_NEW],['Previous test',window.EP_PREVIOUS],['Pilot',window.EP_PILOT],['Development',window.EP_DEVELOPMENT]].filter(p=>Array.isArray(p[1])&&p[1].length);
+if(!panels.length)return;
+const methods=[['raw','AI reader'],['strong','Stronger rules'],['old','v73'],['final','v74']];
+const known=v=>['a','b','none'].includes(v);
+const outcome=v=>v==='none'?'Hold':known(v)?'Passage '+v.toUpperCase():'Unavailable';
+const correct=(x,k)=>x[k]===x.expected;
+const gained=x=>!correct(x,'old')&&correct(x,'final');
+const lost=x=>correct(x,'old')&&!correct(x,'final');
+const found=(x,k)=>correct(x,k)&&x.expected!=='none';
+const held=(x,k)=>correct(x,k)&&x.expected==='none';
+const missed=(x,k)=>x[k]==='none'&&x.expected!=='none';
+const wrong=(x,k)=>!correct(x,k)&&x[k]!=='none';
+const ratio=(x,n)=>x+' / '+n;
+const filters=[['All cases',()=>true],['Changed vs. v73',x=>x.old!==x.final],['Gains vs. v73',gained],['Losses vs. v73',lost],['Found',x=>found(x,'final')],['Correct holds',x=>held(x,'final')],['Missed',x=>missed(x,'final')],['Wrong picks',x=>wrong(x,'final')],['Differs from rules',x=>x.strong!==x.final],['AI-only leads',x=>x.raw!=='none'&&x.strong==='none'&&x.final==='none'],['AI leads held',x=>x.raw!=='none'&&x.final==='none'],['Skipped checks',x=>x.avoided_checks>0],['Order changed',x=>x.orderStable===false]];
+const reasons={
+ verified_only:'One calculation independently matched the claim.',
+ reader_link:'The AI confirmed the link between the claim and the checked measurement.',
+ order_match:'The passage held up in both reading orders.',
+ joint_match:'The reader and measurement checks agreed.',
+ multiple:'Multiple passages remained possible.',
+ reader_uncertain:'The reading could not identify a unique source reliably.',
+ scope_unverified:'The metric or population could not be verified.',
+ quantity_mismatch:'Neither passage verified this claim. At least one had an arithmetic conflict.',
+ insufficient:'No single measurement could be verified.'
+};
+const align={match:'The wording check passed',uncertain:'The meaning was uncertain',literal:'Rule check passed',different:'The wording check did not favor this passage',ambiguous:'Several candidates remained',skipped:'Separate wording check skipped'};
+let rows=[],visible=[],group=0;
+const picker=el('trPick'),bar=el('trFilters'),pan=el('trPanels');
+function show(index){
+ const c=visible[index];if(!c)return;
+ picker.value=String(index);
+ el('trPrev').disabled=index===0;el('trNext').disabled=index===visible.length-1;
+ const right=visible.filter(x=>correct(x,'final')).length;
+ put('trSubset',filters[group][0]+' · '+(index+1)+' of '+visible.length+' · v74 correct on '+right+' of '+visible.length+' in this view');
+ put('trType',c.id+' · '+c.source);
+ put('trClaim',c.claim);put('trA',c.a);put('trB',c.b);
+ el('trVotes').replaceChildren();
+ for(const [k,title] of methods){
+  const node=item('div');node.className=correct(c,k)?'':'trOff';
+  node.append(item('span',title),item('b',outcome(c[k])),item('small',found(c,k)?'Correct pick':held(c,k)?'Correct hold':missed(c,k)?'Missed match':'Wrong pick'));
+  el('trVotes').append(node)
+ }
+ put('trExpected','Expected decision · '+outcome(c.expected));
+ put('trWhy',c.why);
+ const reason=reasons[c.reason]||String(c.reason||'No detail recorded').replaceAll('_',' ')+'.';
+ const order=typeof c.orderStable==='boolean'?(c.orderStable?'Same decision after reversing A and B.':'Decision changed after reversing A and B.'):'';
+ const rank=c.checks.length?' Masked comparison, mapped back to original labels · '+c.checks.map(r=>r.order.toUpperCase()+' → '+(r.side==='none'?'Unscored':r.side.toUpperCase())+(r.margin==null?'':' (margin '+r.margin.toFixed(2)+')')).join(' · ')+'.':'';
+ const note = {exact:'The calculation and scope rules matched a single passage',joined:'The reader and the measurement agreed, so no additional wording check ran',blocked:'The measurement needed stronger support from the text'}[c.gate];
+ put('trReason','v74 · '+reason+' '+(note||align[c.alignment]||'Wording check unavailable')+'. '+order+rank);
+ put('trGate','v74 diagnostic \u00b7 Gate '+c.gate+' \u00b7 '+c.avoided_checks+' secondary wording '+(c.avoided_checks===1?'check':'checks')+' bypassed (estimate).');
+ const lead=c.final==='none'&&c.raw!=='none'?c.raw:'';
+ el('trLead').hidden=!lead;
+ put('trLead',lead?'Manual check · The reader suggested '+outcome(lead)+'. '+(lead===c.expected?'This was a missed match.':'The answer key rejects this suggestion.'):'');
+ for(const k of ['a','b'])el('tr'+k.toUpperCase()).classList.toggle('trMark',k===lead);
+ const info=el('trInfo');info.replaceChildren();el('trLogs').open=false;
+ for(const [version,calls,tokens,id] of [['v73',c.oldCalls,c.oldTokens,c.oldTrace],['v74',c.calls,c.tokens,c.trace]]){
+  const metric=item('p',version+' · '+calls+(calls===1?' call':' calls')+' · '+tokens+' tokens');metric.className='trSmall';
+  info.append(metric,item('code',id))
+ }
+ const scale=Math.max(1,...c.runs.map(r=>r.ms));
+ el('trFlows').replaceChildren(...c.runs.map(r=>window.drawLocalTrace(r,c,scale,true)));
+ const link=el('trReport');link.hidden=true;link.removeAttribute('href');
+ if(/^https:\/\/[a-z0-9.-]+\//i.test(String(c.url))){link.href=c.url;link.hidden=false}
+ if(el('trialRun'))el('trialRun').href='measure.html#review-'+encodeURIComponent(c.id)
+}
+function filter(i){
+ group=i;visible=rows.filter(filters[i][1]);
+ [...bar.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ picker.replaceChildren();
+ visible.forEach((c,j)=>{const option=item('option',(j+1)+' / '+visible.length+' · '+c.id+' · '+c.claim);option.value=String(j);picker.append(option)});
+ show(0)
+}
+function setPanel(idx){
+ const [title,list]=panels[idx];rows=list;
+ const count=f=>rows.filter(f).length;
+ [...pan.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(idx===j)));
+ const context={
+  'Fresh reports':'Independent AI assistants prepared and checked panels K and L. The reviewer code was frozen before its developer opened them.',
+  'Previous test':'Panels I and J were the previous test. They now count as development data.',
+  Pilot:'Panels G and H were used in the pilot and informed development.',
+  Development:'Panels E and F were used during development.'
+ };
+ put('trSummary',title+' · '+rows.length+' claims across '+new Set(rows.map(x=>x.url)).size+' public report links. '+context[title]+' Each set is scored separately.');
+ const support=count(x=>x.expected!=='none'),negative=rows.length-support;
+ el('trRows').replaceChildren();
+ for(const [k,label] of methods){
+  const tr=item('tr'),th=item('th',label);th.scope='row';th.setAttribute('role','rowheader');tr.setAttribute('role','row');tr.append(th);
+  const hits=count(x=>found(x,k)),holds=count(x=>held(x,k));
+  const stats=[['Correct',ratio(hits+holds,rows.length)],['Found',support?ratio(hits,support):'—'],['Correct holds',negative?ratio(holds,negative):'—'],['Missed',count(x=>missed(x,k))],['Wrong picks',count(x=>wrong(x,k))]];
+  for(const [title,value] of stats){
+   const td=item('td'),caption=item('span',title);td.setAttribute('role','cell');
+   caption.className='trMini';caption.setAttribute('aria-hidden','true');td.append(caption,item('span',value));tr.append(td)
+  }
+  el('trRows').append(tr)
+ }
+ function contrast(method,label){
+  const wins=count(x=>correct(x,'final')&&!correct(x,method)),losses=count(x=>correct(x,method)&&!correct(x,'final'));
+  const net=wins-losses;
+  return 'v74 vs. '+label+' · '+wins+' newly correct · '+losses+' newly incorrect · Net change '+(net>0?'+':'')+net+' correct';
+ }
+ put('trTrend',contrast('old','v73'));put('trVsRules',contrast('strong','stronger rules'));
+ const sum=key=>rows.reduce((total,row)=>total+row[key],0);
+ const usage=(calls,tokens)=>sum(calls).toLocaleString('en-US')+' calls \u00b7 '+sum(tokens).toLocaleString('en-US')+' tokens';
+ put('trUsageOld',usage('oldCalls','oldTokens'));
+ put('trUsageNew',usage('calls','tokens'));
+ const skipped=sum('avoided_checks'),affected=count(x=>x.avoided_checks>0);
+ put('trDiagnostic','Estimated '+skipped+' wording '+(skipped===1?'check':'checks')+' bypassed on '+affected+' of '+rows.length+' claims');
+ const leads=rows.filter(x=>x.raw!=='none'&&x.final==='none');
+ const extra=leads.filter(x=>x.strong==='none');
+ const useful=leads.filter(x=>x.raw===x.expected).length;
+ put('trTriage',leads.length?('The reader suggested a passage on '+leads.length+' holds. '+useful+' matched the answer key and '+(leads.length-useful)+' did not. '+(extra.length?('On '+extra.length+' of these the stronger rules had no pick. The reader was right on '+extra.filter(x=>x.raw===x.expected).length+'. '):'')+'Select “AI leads held” to inspect the passages.'):'No unconfirmed AI leads on this set.');
+ const checked=count(x=>typeof x.orderStable==='boolean');
+ put('trOrder','A missed match means a hold on a supported claim. A wrong pick means a passage was recommended incorrectly.'+(checked?' Reversing A and B preserved '+count(x=>x.orderStable===true)+' of '+checked+' v74 decisions. Reversed runs count only toward this check.':''));
+ bar.replaceChildren();
+ filters.forEach(([label,test],i)=>{
+  if(label==='Order changed'&&!checked)return;
+  const n=count(test),b=item('button',label+' · '+n);b.type='button';b.disabled=!n;b.onclick=()=>filter(i);bar.append(b)
+ });
+ filter(0)
+}
+panels.forEach(([label],i)=>{const b=item('button',label);b.type='button';b.onclick=()=>setPanel(i);pan.append(b)});
+picker.onchange=()=>show(Number(picker.value));
+el('trPrev').onclick=()=>show(Number(picker.value)-1);el('trNext').onclick=()=>show(Number(picker.value)+1);
+setPanel(0);el('field').hidden=false
+})();
+</script>
+</body></html>

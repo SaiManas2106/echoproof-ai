@@ -1,0 +1,48 @@
+{
+  "id": "holdout-d",
+  "title": "Parsing throughput in the field",
+  "scope": "exact",
+  "claim": "Glyph 2 achieved 2x the parsing throughput of Glyph 1.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "Data Mill",
+      "url": "https://data-mill.example/results",
+      "text": "Our reanalysis of Saffron Lab's published raw timings yielded a 2x parsing throughput ratio for Glyph 2 versus Glyph 1. We made no new timings.",
+      "links": [
+        "p3"
+      ]
+    },
+    {
+      "id": "p2",
+      "publisher": "Moor Engineering",
+      "url": "https://moor-engineering.example/results",
+      "text": "Our own tests on a different feed yielded 1.6x the parsing throughput on Glyph 2 compared with Glyph 1.",
+      "links": []
+    },
+    {
+      "id": "p3",
+      "publisher": "Saffron Lab",
+      "url": "https://saffron-lab.example/results",
+      "text": "We timed parser builds on dataset F. Glyph 1 ingested 8,000 and Glyph 2 ingested 16,000 records per second, giving a 2x throughput ratio.",
+      "links": []
+    },
+    {
+      "id": "p4",
+      "publisher": "System Weekly",
+      "url": "https://system-weekly.example/results",
+      "text": "System Weekly credits Data Mill for the recalculated 2x parsing throughput of Glyph 2 versus Glyph 1.",
+      "links": [
+        "p1"
+      ]
+    },
+    {
+      "id": "p5",
+      "publisher": "Dataset Desk",
+      "url": "https://dataset-desk.example/results",
+      "text": "The 2x increase in parsing throughput from Glyph 1 to Glyph 2 appears in several customer anecdotes. No identifiable run is provided.",
+      "links": []
+    }
+  ]
+}

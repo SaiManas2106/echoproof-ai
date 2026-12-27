@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+web/dist/assets/* linguist-generated=true
+web/dist/lab.html linguist-generated=true
+web/dist/history-data.js linguist-generated=true
+artifacts/**/*.json linguist-generated=true
+web/package-lock.json linguist-generated=true

@@ -1,0 +1,32 @@
+{
+  "id": "conflict",
+  "title": "When results disagree",
+  "scope": "direction",
+  "claim": "Quill 2 reduced median render time relative to Quill 1.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "Tool Mirror",
+      "url": "https://tool-mirror.example/results",
+      "text": "Tool Mirror cites Elm Studio's finding that Quill 2 cut median render time compared with Quill 1.",
+      "links": [
+        "p3"
+      ]
+    },
+    {
+      "id": "p2",
+      "publisher": "Cape Studio",
+      "url": "https://cape-studio.example/results",
+      "text": "Our team ran both versions on scene set C using GPU rendering. Median render time increased from 42 ms on Quill 1 to 53 ms on Quill 2.",
+      "links": []
+    },
+    {
+      "id": "p3",
+      "publisher": "Elm Studio",
+      "url": "https://elm-studio.example/results",
+      "text": "We benchmarked our CPU scene set E. Median render time fell from 51 ms in Quill 1 to 40 ms in Quill 2.",
+      "links": []
+    }
+  ]
+}

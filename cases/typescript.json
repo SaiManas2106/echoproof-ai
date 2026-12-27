@@ -1,0 +1,32 @@
+{
+  "id": "typescript",
+  "kind": "public",
+  "scope": "exact",
+  "title": "A faster compiler for which project?",
+  "claim": "The native TypeScript compiler ran 10.4x faster on the VS Code codebase.",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "TypeScript Blog",
+      "url": "https://devblogs.microsoft.com/typescript/typescript-native-port/",
+      "text": "Microsoft's TypeScript team timed tsc on VS Code. Its native compiler took 7.5 seconds versus 77.8 seconds for the existing compiler, a 10.4x speedup.",
+      "links": []
+    },
+    {
+      "id": "p2",
+      "publisher": "bool.dev",
+      "url": "https://bool.dev/news/detail/microsoft-ports-typescript-compiler-to-go",
+      "text": "bool.dev links to the TypeScript team's announcement and reports the same 10.4x gain on VS Code, with times of 77.8 and 7.5 seconds.",
+      "links": [
+        "p1"
+      ]
+    },
+    {
+      "id": "p3",
+      "publisher": "TypeScript Blog",
+      "url": "https://devblogs.microsoft.com/typescript/typescript-native-port/",
+      "text": "The TypeScript team also benchmarked Playwright. Switching to the native compiler cut tsc time from 11.1 to 1.1 seconds, a 10.1x improvement.",
+      "links": []
+    }
+  ]
+}

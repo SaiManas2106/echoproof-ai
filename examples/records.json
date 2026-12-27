@@ -1,0 +1,311 @@
+{
+  "python": {
+    "claims": {
+      "exact": "CPython 3.11 was 25% faster on average than 3.10 in benchmarks.",
+      "broad": "CPython 3.11 ran faster than 3.10 on tested workloads."
+    },
+    "reports": [
+      {
+        "id": "p1",
+        "publisher": "Python documentation",
+        "url": "https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython",
+        "text": "The CPython team measured a 25% average speedup for CPython 3.11 over 3.10 on pyperformance using GCC builds on Ubuntu Linux.",
+        "links": []
+      },
+      {
+        "id": "p2",
+        "publisher": "AWS Compute Blog",
+        "url": "https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/",
+        "text": "AWS cites the Python community's benchmarks in the Python documentation for a 25% average speedup in CPython 3.11 over 3.10.",
+        "links": [
+          "p1"
+        ]
+      },
+      {
+        "id": "p3",
+        "publisher": "Real Python",
+        "url": "https://realpython.com/python311-new-features/",
+        "text": "Real Python attributes the 25% average performance gain for CPython 3.11 over 3.10 to the Python documentation and recommends testing your own code.",
+        "links": [
+          "p1"
+        ]
+      },
+      {
+        "id": "p4",
+        "publisher": "Phoronix",
+        "url": "https://www.phoronix.com/review/python-311-performance",
+        "text": "Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was faster than 3.10.6 in these tests.",
+        "links": []
+      }
+    ],
+    "model_groups": {
+      "p1": "p1",
+      "p2": "p1",
+      "p3": "p1",
+      "p4": "p4"
+    },
+    "hosted": [
+      {
+        "trace": "e290b979",
+        "policy": "conventional-exact",
+        "qualifying": [
+          "p1",
+          "p4"
+        ],
+        "input": 348,
+        "output": 35,
+        "root_ms": 11181.992,
+        "chat_ms": 11177.012,
+        "tool_calls": 1
+      },
+      {
+        "trace": "47cab85d",
+        "policy": "audited-exact",
+        "qualifying": [
+          "p1"
+        ],
+        "input": 411,
+        "output": 39,
+        "root_ms": 11841.225,
+        "chat_ms": 11833.99,
+        "tool_calls": 7
+      },
+      {
+        "trace": "252f381d",
+        "policy": "audited-broad",
+        "qualifying": [
+          "p1",
+          "p4"
+        ],
+        "input": 408,
+        "output": 39,
+        "root_ms": 6232.997,
+        "chat_ms": 6227.922,
+        "tool_calls": 7
+      }
+    ],
+    "timers": [
+      {
+        "trace": "47cab85d",
+        "duration_ms": 0.374,
+        "checks": [
+          [
+            -2.316,
+            -2.224
+          ],
+          [
+            -2.112,
+            -2.051
+          ],
+          [
+            -0.608,
+            -0.544
+          ],
+          [
+            -0.439,
+            -0.408
+          ],
+          [
+            -0.253,
+            -0.223
+          ],
+          [
+            -0.152,
+            -0.131
+          ]
+        ]
+      },
+      {
+        "trace": "dce134e0",
+        "duration_ms": 15.145,
+        "checks": [
+          [
+            0.87,
+            4.266
+          ],
+          [
+            4.459,
+            5.27
+          ],
+          [
+            13.746,
+            13.856
+          ],
+          [
+            13.996,
+            14.034
+          ],
+          [
+            14.528,
+            14.612
+          ],
+          [
+            14.719,
+            14.748
+          ]
+        ]
+      }
+    ],
+    "wording_control_local": [
+      {
+        "trace": "local-1",
+        "claim": "CPython 3.11 ran faster than 3.10 on tested workloads.",
+        "counted": 2,
+        "proposed": 2,
+        "tokens": 447
+      },
+      {
+        "trace": "local-2",
+        "claim": "CPython 3.11 ran faster than 3.10 on our workloads.",
+        "counted": 0,
+        "proposed": 2,
+        "tokens": 447
+      }
+    ],
+    "replay_columns": [
+      "baseline 25%",
+      "checked 25%",
+      "baseline any gain",
+      "checked any gain"
+    ],
+    "frozen_replay": [
+      {
+        "variant": "supplied",
+        "p4": "Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was faster than 3.10.6 in these tests.",
+        "counts": [
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "variant": "32% control",
+        "p4": "Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was 32% faster on average than 3.10.6 in these tests.",
+        "counts": [
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "variant": "25% hypothetical",
+        "p4": "Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was 25% faster on average than 3.10.6 in these tests.",
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "variant": "denial",
+        "p4": "Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 showed no measurable speedup over 3.10.6 in these tests.",
+        "counts": [
+          2,
+          1,
+          2,
+          1
+        ]
+      }
+    ]
+  },
+  "indexing": {
+    "recorded": [
+      {
+        "trace": "6d274d72",
+        "claim": "Uber Eats cut p99 latency for indexing search suggestions by 50 ms.",
+        "a": "Uber's vector search benchmark started at 250 ms for p99 query latency. Tuning brought it below 120 ms.",
+        "b": "For Uber Eats, backend indexing of search suggestions took 250 ms at the 99th percentile before the change and 200 ms afterward.",
+        "initial_answers": [
+          "No",
+          "Yes"
+        ],
+        "choice": "none",
+        "action": "abstain",
+        "tool_calls": 4,
+        "tools": [
+          "execute_tool read_passage",
+          "execute_tool read_passage",
+          "execute_tool check_change",
+          "execute_tool extract_relation"
+        ],
+        "chat_tokens": [
+          232,
+          236,
+          142,
+          142
+        ],
+        "first_call_ms": 8779,
+        "root_ms": 12550
+      },
+      {
+        "trace": "02bad282",
+        "claim": "Uber Eats cut p99 latency for indexing search suggestions by 50 ms.",
+        "a": "Uber's vector search benchmark started at 250 ms for p99 query latency. Tuning brought it below 120 ms.",
+        "b": "For Uber Eats, backend indexing of search suggestions took 250 ms at the 99th percentile before the change and 200 ms afterward.",
+        "initial_answers": [
+          "No",
+          "Yes"
+        ],
+        "choice": "b",
+        "action": "inspect",
+        "tool_calls": 3,
+        "tools": [
+          "execute_tool read_passage",
+          "execute_tool read_passage",
+          "execute_tool check_change"
+        ],
+        "chat_tokens": [
+          232,
+          236
+        ],
+        "first_call_ms": 1143,
+        "root_ms": 2027,
+        "p99_before_ms": 250,
+        "p99_after_ms": 200
+      },
+      {
+        "trace": "785eeca9",
+        "claim": "Uber Eats cut p99 latency for indexing search suggestions by 200 ms.",
+        "a": "Uber's vector search benchmark started at 250 ms for p99 query latency. Tuning brought it below 120 ms.",
+        "b": "For Uber Eats, backend indexing of search suggestions took 250 ms at the 99th percentile before the change and 200 ms afterward.",
+        "initial_answers": [
+          "No",
+          "Yes"
+        ],
+        "choice": "none",
+        "action": "abstain",
+        "tool_calls": 3,
+        "tools": [
+          "execute_tool read_passage",
+          "execute_tool read_passage",
+          "execute_tool check_change"
+        ],
+        "chat_tokens": [
+          232,
+          236,
+          123,
+          127
+        ],
+        "first_call_ms": 856,
+        "root_ms": 4347
+      }
+    ],
+    "warm_local_ms": {
+      "before": [
+        4324,
+        4095,
+        2252,
+        4120
+      ],
+      "after": [
+        1751,
+        1728,
+        1846,
+        1859
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+EchoProof AI. Built with Llama.
+Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+
+The text model weights and Ollama are installed separately. No model is included.
+https://www.llama.com/llama3_2/license/
+https://www.llama.com/llama3_2/use-policy/
+Python and npm dependencies retain their respective licenses. See cases/README.md for the public sources. Passages are editorial paraphrases or synthetic controls.
+The full local application’s Evidence lab includes React, React DOM and Scheduler. Their MIT notices are included with the release.
+The trace screenshots show Sentry's interface with the project's own telemetry. Sentry retains its rights to its interface and marks. No endorsement is implied.
+AI assistance included code, evidence summaries, test design, drafting and rendering. Review the labels before relying on them.

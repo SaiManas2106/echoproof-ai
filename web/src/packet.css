@@ -1,0 +1,94 @@
+body:has(.packet-dialog[open]) {
+  overflow: hidden;
+}
+dialog.packet-dialog {
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--pad);
+}
+dialog.packet-dialog::backdrop {
+  background: #0a3330a8;
+}
+.packet-dialog form {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.packet-dialog .eyebrow {
+  color: var(--teal);
+}
+dialog.packet-dialog .quiet[aria-label] {
+  flex: 0 0 40px;
+  width: 40px;
+  min-height: 40px;
+}
+.packet-dialog h2 {
+  margin: 0;
+  font:
+    600 clamp(21px, 4vw, 26px) / 1.15 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+.packet-dialog label {
+  font-size: 14px;
+}
+.packet-dialog .text-button {
+  min-height: 38px;
+}
+.packet-dialog .row:has(label) {
+  gap: 0 16px;
+  padding-top: 10px;
+  margin-bottom: -6px;
+  border-top: 1px solid var(--line);
+}
+.packet-dialog textarea {
+  background: var(--paper);
+  min-width: 0;
+  border: 1px solid #b5c8bf;
+  caret-color: var(--teal);
+  font-size: 14px;
+}
+.packet-dialog small {
+  display: block;
+  line-height: 1.45;
+}
+.packet-budget {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  font: 600 12px/1.45 var(--mono);
+  color: var(--teal);
+  margin-bottom: 5px;
+}
+.packet-budget[data-over="true"] span:last-child {
+  color: #983d0b;
+}
+.packet-dialog [role="status"] {
+  color: var(--teal);
+  font-size: 14px;
+}
+.packet-dialog .end-actions {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.packet-dialog .end-actions small {
+  margin-right: auto;
+  font-family: var(--mono);
+}
+.packet-dialog .end-actions button {
+  min-height: 40px;
+}
+.packet-dialog button:disabled {
+  cursor: not-allowed;
+}
+@media (max-width: 500px) {
+  .packet-dialog .end-actions small {
+    display: none;
+  }
+  .packet-dialog .end-actions button {
+    padding-inline: 10px;
+  }
+  .packet-dialog textarea {
+    font-size: 16px;
+  }
+}

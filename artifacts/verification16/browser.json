@@ -1,0 +1,1326 @@
+{
+  "runs": [
+    {
+      "groups": [
+        [
+          "p1",
+          "p2",
+          "p3"
+        ]
+      ],
+      "unresolved": [],
+      "opposing": [],
+      "irrelevant": [
+        "p4"
+      ],
+      "notes": {
+        "p1": "The passage describes its own test and matches the requested scope.",
+        "p2": "The citation leads to Python documentation (p1).",
+        "p3": "The citation leads to Python documentation (p1).",
+        "p4": "The passage does not establish the requested metric (average)."
+      },
+      "case_id": "python-exact",
+      "policy": "echoproof",
+      "trial": 1,
+      "trace_id": "f10e0000000000000000000000000031",
+      "latency_ms": 10662.8955,
+      "input_tokens": 411,
+      "output_tokens": 39,
+      "steps": [
+        {
+          "name": "search_passages",
+          "kind": "tool",
+          "ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "start_ms": 1.1455,
+          "duration_ms": 0.4711,
+          "detail": "Retrieved 4 passages for this claim from the local archive.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "chat llama3.2:3b",
+          "kind": "model",
+          "ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "start_ms": 2.759,
+          "duration_ms": 10647.0004,
+          "detail": "Proposed p1 → p1, p2 → p1, p3 → p1, p4 → p4",
+          "input_tokens": 411,
+          "output_tokens": 39
+        },
+        {
+          "name": "inspect_methods",
+          "kind": "tool",
+          "ids": [
+            "p1"
+          ],
+          "start_ms": 10650.6004,
+          "duration_ms": 3.5354,
+          "detail": "Python documentation describes a test and its method.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "inspect_methods",
+          "kind": "tool",
+          "ids": [
+            "p4"
+          ],
+          "start_ms": 10654.191,
+          "duration_ms": 0.637,
+          "detail": "Phoronix describes a test and its method.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "inspect_methods",
+          "kind": "tool",
+          "ids": [
+            "p2"
+          ],
+          "start_ms": 10659.0615,
+          "duration_ms": 0.5759,
+          "detail": "AWS Compute Blog has no clear first-hand method here.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "follow_reference",
+          "kind": "tool",
+          "ids": [
+            "p2",
+            "p1"
+          ],
+          "start_ms": 10659.6675,
+          "duration_ms": 0.1264,
+          "detail": "AWS Compute Blog points to Python documentation.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "inspect_methods",
+          "kind": "tool",
+          "ids": [
+            "p3"
+          ],
+          "start_ms": 10660.1643,
+          "duration_ms": 0.2061,
+          "detail": "Real Python has no clear first-hand method here.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "follow_reference",
+          "kind": "tool",
+          "ids": [
+            "p3",
+            "p1"
+          ],
+          "start_ms": 10660.3841,
+          "duration_ms": 0.0989,
+          "detail": "Real Python points to Python documentation.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "resolve_origins",
+          "kind": "decision",
+          "ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "start_ms": 10650.0193,
+          "duration_ms": 11.233,
+          "detail": "Supporting origins: 1. Changed assignments: 1. Citation cycles: 0. Includes overlapping tool time.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "validate_claim",
+          "kind": "decision",
+          "ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "start_ms": 10661.2787,
+          "duration_ms": 0.1961,
+          "detail": "Supporting origins: 1. Opposing: 0. Unresolved: 0.",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "mode": "local",
+      "model": "llama3.2:3b",
+      "error": null,
+      "order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "proposals": {
+        "p1": "p1",
+        "p2": "p1",
+        "p3": "p1",
+        "p4": "p4"
+      },
+      "verdict": "single",
+      "withdrawal": {
+        "case_id": "python-exact",
+        "claim": "CPython 3.11 was 25% faster on average than 3.10 in benchmarks.",
+        "scope": "exact",
+        "passages": [
+          {
+            "id": "p1",
+            "publisher": "Python documentation",
+            "url": "https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython",
+            "text": "The CPython team measured a 25% average speedup for CPython 3.11 over 3.10 on pyperformance using GCC builds on Ubuntu Linux.",
+            "links": []
+          },
+          {
+            "id": "p2",
+            "publisher": "AWS Compute Blog",
+            "url": "https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/",
+            "text": "AWS cites the Python community's benchmarks in the Python documentation for a 25% average speedup in CPython 3.11 over 3.10.",
+            "links": [
+              "p1"
+            ]
+          },
+          {
+            "id": "p3",
+            "publisher": "Real Python",
+            "url": "https://realpython.com/python311-new-features/",
+            "text": "Real Python attributes the 25% average performance gain for CPython 3.11 over 3.10 to the Python documentation and recommends testing your own code.",
+            "links": [
+              "p1"
+            ]
+          },
+          {
+            "id": "p4",
+            "publisher": "Phoronix",
+            "url": "https://www.phoronix.com/review/python-311-performance",
+            "text": "Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was faster than 3.10.6 in these tests.",
+            "links": []
+          }
+        ],
+        "source_trace_id": "f10e0000000000000000000000000031",
+        "source_release": "echoproof@9",
+        "auditor_release": "echoproof@9",
+        "proposals": {
+          "p1": "p1",
+          "p2": "p1",
+          "p3": "p1",
+          "p4": "p4"
+        },
+        "intact": {
+          "groups": [
+            [
+              "p1",
+              "p2",
+              "p3"
+            ]
+          ],
+          "unresolved": [],
+          "opposing": [],
+          "irrelevant": [
+            "p4"
+          ],
+          "notes": {
+            "p1": "The passage describes its own test and matches the requested scope.",
+            "p2": "The citation leads to Python documentation (p1).",
+            "p3": "The citation leads to Python documentation (p1).",
+            "p4": "The passage does not establish the requested metric (average)."
+          },
+          "verdict": "single"
+        },
+        "removals": [
+          {
+            "removed": [
+              "p1"
+            ],
+            "result": {
+              "groups": [],
+              "unresolved": [
+                "p2",
+                "p3"
+              ],
+              "opposing": [],
+              "irrelevant": [
+                "p4"
+              ],
+              "notes": {
+                "p2": "No unique supporting origin could be reached through these references.",
+                "p3": "No unique supporting origin could be reached through these references.",
+                "p4": "The passage does not establish the requested metric (average)."
+              },
+              "verdict": "unresolved"
+            }
+          },
+          {
+            "removed": [
+              "p2"
+            ],
+            "result": {
+              "groups": [
+                [
+                  "p1",
+                  "p3"
+                ]
+              ],
+              "unresolved": [],
+              "opposing": [],
+              "irrelevant": [
+                "p4"
+              ],
+              "notes": {
+                "p1": "The passage describes its own test and matches the requested scope.",
+                "p3": "The citation leads to Python documentation (p1).",
+                "p4": "The passage does not establish the requested metric (average)."
+              },
+              "verdict": "single"
+            }
+          },
+          {
+            "removed": [
+              "p3"
+            ],
+            "result": {
+              "groups": [
+                [
+                  "p1",
+                  "p2"
+                ]
+              ],
+              "unresolved": [],
+              "opposing": [],
+              "irrelevant": [
+                "p4"
+              ],
+              "notes": {
+                "p1": "The passage describes its own test and matches the requested scope.",
+                "p2": "The citation leads to Python documentation (p1).",
+                "p4": "The passage does not establish the requested metric (average)."
+              },
+              "verdict": "single"
+            }
+          },
+          {
+            "removed": [
+              "p4"
+            ],
+            "result": {
+              "groups": [
+                [
+                  "p1",
+                  "p2",
+                  "p3"
+                ]
+              ],
+              "unresolved": [],
+              "opposing": [],
+              "irrelevant": [],
+              "notes": {
+                "p1": "The passage describes its own test and matches the requested scope.",
+                "p2": "The citation leads to Python documentation (p1).",
+                "p3": "The citation leads to Python documentation (p1)."
+              },
+              "verdict": "single"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "groups": [
+        [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        [
+          "p4"
+        ]
+      ],
+      "unresolved": [],
+      "opposing": [],
+      "irrelevant": [],
+      "notes": {
+        "p1": "The passage describes its own test and matches the requested scope.",
+        "p2": "The citation leads to Python documentation (p1).",
+        "p3": "The citation leads to Python documentation (p1).",
+        "p4": "The passage describes its own test and matches the requested scope."
+      },
+      "case_id": "fresh-packet",
+      "policy": "echoproof",
+      "trial": 1,
+      "trace_id": "f10e0000000000000000000000000032",
+      "latency_ms": 5157.6816,
+      "input_tokens": 408,
+      "output_tokens": 39,
+      "steps": [
+        {
+          "name": "search_passages",
+          "kind": "tool",
+          "ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "start_ms": 0.2548,
+          "duration_ms": 0.0963,
+          "detail": "Retrieved 4 passages for this claim from the local archive.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "chat llama3.2:3b",
+          "kind": "model",
+          "ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "start_ms": 0.3871,
+          "duration_ms": 5153.6745,
+          "detail": "Proposed p1 → p1, p2 → p1, p3 → p1, p4 → p4",
+          "input_tokens": 408,
+          "output_tokens": 39
+        },
+        {
+          "name": "inspect_methods",
+          "kind": "tool",
+          "ids": [
+            "p1"
+          ],
+          "start_ms": 5154.2776,
+          "duration_ms": 0.3387,
+          "detail": "Python documentation describes a test and its method.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "inspect_methods",
+          "kind": "tool",
+          "ids": [
+            "p4"
+          ],
+          "start_ms": 5154.6369,
+          "duration_ms": 0.3269,
+          "detail": "Phoronix describes a test and its method.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "inspect_methods",
+          "kind": "tool",
+          "ids": [
+            "p2"
+          ],
+          "start_ms": 5155.6854,
+          "duration_ms": 0.2707,
+          "detail": "AWS Compute Blog has no clear first-hand method here.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "follow_reference",
+          "kind": "tool",
+          "ids": [
+            "p2",
+            "p1"
+          ],
+          "start_ms": 5155.977,
+          "duration_ms": 0.1266,
+          "detail": "AWS Compute Blog points to Python documentation.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "inspect_methods",
+          "kind": "tool",
+          "ids": [
+            "p3"
+          ],
+          "start_ms": 5156.463,
+          "duration_ms": 0.2367,
+          "detail": "Real Python has no clear first-hand method here.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "follow_reference",
+          "kind": "tool",
+          "ids": [
+            "p3",
+            "p1"
+          ],
+          "start_ms": 5156.7133,
+          "duration_ms": 0.1151,
+          "detail": "Real Python points to Python documentation.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "resolve_origins",
+          "kind": "decision",
+          "ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "start_ms": 5154.0927,
+          "duration_ms": 3.2779,
+          "detail": "Supporting origins: 2. Changed assignments: 0. Citation cycles: 0. Includes overlapping tool time.",
+          "input_tokens": null,
+          "output_tokens": null
+        },
+        {
+          "name": "validate_claim",
+          "kind": "decision",
+          "ids": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "start_ms": 5157.3813,
+          "duration_ms": 0.255,
+          "detail": "Supporting origins: 2. Opposing: 0. Unresolved: 0.",
+          "input_tokens": null,
+          "output_tokens": null
+        }
+      ],
+      "mode": "local",
+      "model": "llama3.2:3b",
+      "error": null,
+      "order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "proposals": {
+        "p1": "p1",
+        "p2": "p1",
+        "p3": "p1",
+        "p4": "p4"
+      },
+      "verdict": "corroborated",
+      "withdrawal": {
+        "case_id": "fresh-packet",
+        "claim": "CPython 3.11 ran faster than 3.10 on tested workloads.",
+        "scope": "direction",
+        "passages": [
+          {
+            "id": "p1",
+            "publisher": "Python documentation",
+            "url": "https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython",
+            "text": "The CPython team measured a 25% average speedup for CPython 3.11 over 3.10 on pyperformance using GCC builds on Ubuntu Linux.",
+            "links": []
+          },
+          {
+            "id": "p2",
+            "publisher": "AWS Compute Blog",
+            "url": "https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/",
+            "text": "AWS cites the Python community's benchmarks in the Python documentation for a 25% average speedup in CPython 3.11 over 3.10.",
+            "links": [
+              "p1"
+            ]
+          },
+          {
+            "id": "p3",
+            "publisher": "Real Python",
+            "url": "https://realpython.com/python311-new-features/",
+            "text": "Real Python attributes the 25% average performance gain for CPython 3.11 over 3.10 to the Python documentation and recommends testing your own code.",
+            "links": [
+              "p1"
+            ]
+          },
+          {
+            "id": "p4",
+            "publisher": "Phoronix",
+            "url": "https://www.phoronix.com/review/python-311-performance",
+            "text": "Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was faster than 3.10.6 in these tests.",
+            "links": []
+          }
+        ],
+        "source_trace_id": "f10e0000000000000000000000000032",
+        "source_release": "echoproof@9",
+        "auditor_release": "echoproof@9",
+        "proposals": {
+          "p1": "p1",
+          "p2": "p1",
+          "p3": "p1",
+          "p4": "p4"
+        },
+        "intact": {
+          "groups": [
+            [
+              "p1",
+              "p2",
+              "p3"
+            ],
+            [
+              "p4"
+            ]
+          ],
+          "unresolved": [],
+          "opposing": [],
+          "irrelevant": [],
+          "notes": {
+            "p1": "The passage describes its own test and matches the requested scope.",
+            "p2": "The citation leads to Python documentation (p1).",
+            "p3": "The citation leads to Python documentation (p1).",
+            "p4": "The passage describes its own test and matches the requested scope."
+          },
+          "verdict": "corroborated"
+        },
+        "removals": [
+          {
+            "removed": [
+              "p1"
+            ],
+            "result": {
+              "groups": [
+                [
+                  "p4"
+                ]
+              ],
+              "unresolved": [
+                "p2",
+                "p3"
+              ],
+              "opposing": [],
+              "irrelevant": [],
+              "notes": {
+                "p2": "No unique supporting origin could be reached through these references.",
+                "p3": "No unique supporting origin could be reached through these references.",
+                "p4": "The passage describes its own test and matches the requested scope."
+              },
+              "verdict": "single"
+            }
+          },
+          {
+            "removed": [
+              "p2"
+            ],
+            "result": {
+              "groups": [
+                [
+                  "p1",
+                  "p3"
+                ],
+                [
+                  "p4"
+                ]
+              ],
+              "unresolved": [],
+              "opposing": [],
+              "irrelevant": [],
+              "notes": {
+                "p1": "The passage describes its own test and matches the requested scope.",
+                "p3": "The citation leads to Python documentation (p1).",
+                "p4": "The passage describes its own test and matches the requested scope."
+              },
+              "verdict": "corroborated"
+            }
+          },
+          {
+            "removed": [
+              "p3"
+            ],
+            "result": {
+              "groups": [
+                [
+                  "p1",
+                  "p2"
+                ],
+                [
+                  "p4"
+                ]
+              ],
+              "unresolved": [],
+              "opposing": [],
+              "irrelevant": [],
+              "notes": {
+                "p1": "The passage describes its own test and matches the requested scope.",
+                "p2": "The citation leads to Python documentation (p1).",
+                "p4": "The passage describes its own test and matches the requested scope."
+              },
+              "verdict": "corroborated"
+            }
+          },
+          {
+            "removed": [
+              "p4"
+            ],
+            "result": {
+              "groups": [
+                [
+                  "p1",
+                  "p2",
+                  "p3"
+                ]
+              ],
+              "unresolved": [],
+              "opposing": [],
+              "irrelevant": [],
+              "notes": {
+                "p1": "The passage describes its own test and matches the requested scope.",
+                "p2": "The citation leads to Python documentation (p1).",
+                "p3": "The citation leads to Python documentation (p1)."
+              },
+              "verdict": "single"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "trace_id": "f10e0000000000000000000000000031",
+      "spans": [
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e000000000033",
+          "name": "invoke_agent EchoProof",
+          "status": "ok",
+          "is_segment": true,
+          "start_timestamp": 1600000000.045027,
+          "end_timestamp": 1600000010.707924,
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.invoke_agent",
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.policy": "echoproof",
+            "echo.mode": "local",
+            "sentry.platform": "python",
+            "sentry.segment.name.source": "custom",
+            "echo.scope": "exact",
+            "echo.documents": 4,
+            "echo.passages": 4,
+            "echo.verdict": "single",
+            "echo.origins": 1,
+            "echo.opposing": 0,
+            "echo.unresolved": 0,
+            "echo.cited": 2,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e000000000034",
+          "name": "execute_tool search_passages",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000000.045878,
+          "end_timestamp": 1600000000.045931,
+          "parent_span_id": "f20e000000000033",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "search_passages",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 4,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e000000000035",
+          "name": "chat llama3.2:3b",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000000.047535,
+          "end_timestamp": 1600000010.69411,
+          "parent_span_id": "f20e000000000033",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.chat",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "ollama",
+            "gen_ai.request.model": "llama3.2:3b",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.phase": "plan",
+            "gen_ai.usage.input_tokens": 411,
+            "gen_ai.usage.output_tokens": 39,
+            "gen_ai.response.model": "llama3.2:3b",
+            "echo.opposing": 0,
+            "echo.measured": 2,
+            "echo.unresolved": 0,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e000000000036",
+          "name": "resolve_origins",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000010.694751,
+          "end_timestamp": 1600000010.705792,
+          "parent_span_id": "f20e000000000033",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "echo.decision",
+            "echo.phase": "audit",
+            "echo.rejected": 1,
+            "echo.cycle": 0,
+            "echo.origins": 1,
+            "echo.references": 2,
+            "echo.version_mismatch": 0,
+            "echo.scope_excluded": 1,
+            "echo.ambiguous": 0,
+            "echo.recovered": 0,
+            "echo.merged": 0,
+            "echo.text_checks": 0,
+            "echo.text_matches": 0,
+            "echo.repaired_references": 0,
+            "echo.repaired_methods": 0,
+            "echo.foreign_reports": 0,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e000000000037",
+          "name": "execute_tool inspect_methods",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000010.695328,
+          "end_timestamp": 1600000010.698663,
+          "parent_span_id": "f20e000000000033",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_methods",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 1,
+            "echo.measured": 1,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e000000000038",
+          "name": "execute_tool inspect_methods",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000010.698917,
+          "end_timestamp": 1600000010.69946,
+          "parent_span_id": "f20e000000000033",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_methods",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 1,
+            "echo.measured": 1,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e000000000039",
+          "name": "execute_tool inspect_methods",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000010.703799,
+          "end_timestamp": 1600000010.70424,
+          "parent_span_id": "f20e000000000033",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_methods",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 1,
+            "echo.measured": 0,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e00000000003a",
+          "name": "execute_tool follow_reference",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000010.704384,
+          "end_timestamp": 1600000010.704423,
+          "parent_span_id": "f20e000000000033",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "follow_reference",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 2,
+            "echo.references": 1,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e00000000003b",
+          "name": "execute_tool inspect_methods",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000010.70488,
+          "end_timestamp": 1600000010.705001,
+          "parent_span_id": "f20e000000000033",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_methods",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 1,
+            "echo.measured": 0,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e00000000003c",
+          "name": "execute_tool follow_reference",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000010.705097,
+          "end_timestamp": 1600000010.705125,
+          "parent_span_id": "f20e000000000033",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "follow_reference",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 2,
+            "echo.references": 1,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000031",
+          "span_id": "f20e00000000003d",
+          "name": "validate_claim",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000010.706001,
+          "end_timestamp": 1600000010.706076,
+          "parent_span_id": "f20e000000000033",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "echo.decision",
+            "echo.verdict": "single",
+            "echo.origins": 1,
+            "echo.opposing": 0,
+            "echo.unresolved": 0,
+            "echo.cited": 2,
+            "sentry.segment.id": "f20e000000000033",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        }
+      ]
+    },
+    {
+      "trace_id": "f10e0000000000000000000000000032",
+      "spans": [
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e00000000003e",
+          "name": "invoke_agent EchoProof",
+          "status": "ok",
+          "is_segment": true,
+          "start_timestamp": 1600000060.567797,
+          "end_timestamp": 1600000065.725425,
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.invoke_agent",
+            "gen_ai.operation.name": "invoke_agent",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.policy": "echoproof",
+            "echo.mode": "local",
+            "sentry.platform": "python",
+            "sentry.segment.name.source": "custom",
+            "echo.scope": "direction",
+            "echo.documents": 4,
+            "echo.passages": 4,
+            "echo.verdict": "corroborated",
+            "echo.origins": 2,
+            "echo.opposing": 0,
+            "echo.unresolved": 0,
+            "echo.cited": 2,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e00000000003f",
+          "name": "execute_tool search_passages",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000060.567973,
+          "end_timestamp": 1600000060.567994,
+          "parent_span_id": "f20e00000000003e",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "search_passages",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 4,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e000000000040",
+          "name": "chat llama3.2:3b",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000060.568172,
+          "end_timestamp": 1600000065.721549,
+          "parent_span_id": "f20e00000000003e",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.chat",
+            "gen_ai.operation.name": "chat",
+            "gen_ai.provider.name": "ollama",
+            "gen_ai.request.model": "llama3.2:3b",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.phase": "plan",
+            "gen_ai.usage.input_tokens": 408,
+            "gen_ai.usage.output_tokens": 39,
+            "gen_ai.response.model": "llama3.2:3b",
+            "echo.opposing": 0,
+            "echo.measured": 2,
+            "echo.unresolved": 0,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e000000000041",
+          "name": "resolve_origins",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000065.72182,
+          "end_timestamp": 1600000065.724974,
+          "parent_span_id": "f20e00000000003e",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "echo.decision",
+            "echo.phase": "audit",
+            "echo.rejected": 0,
+            "echo.cycle": 0,
+            "echo.origins": 2,
+            "echo.references": 2,
+            "echo.version_mismatch": 0,
+            "echo.scope_excluded": 0,
+            "echo.ambiguous": 0,
+            "echo.recovered": 0,
+            "echo.merged": 0,
+            "echo.text_checks": 0,
+            "echo.text_matches": 0,
+            "echo.repaired_references": 0,
+            "echo.repaired_methods": 0,
+            "echo.foreign_reports": 0,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e000000000042",
+          "name": "execute_tool inspect_methods",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000065.721997,
+          "end_timestamp": 1600000065.72222,
+          "parent_span_id": "f20e00000000003e",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_methods",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 1,
+            "echo.measured": 1,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e000000000043",
+          "name": "execute_tool inspect_methods",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000065.722354,
+          "end_timestamp": 1600000065.722579,
+          "parent_span_id": "f20e00000000003e",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_methods",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 1,
+            "echo.measured": 1,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e000000000044",
+          "name": "execute_tool inspect_methods",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000065.723414,
+          "end_timestamp": 1600000065.723561,
+          "parent_span_id": "f20e00000000003e",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_methods",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 1,
+            "echo.measured": 0,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e000000000045",
+          "name": "execute_tool follow_reference",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000065.723697,
+          "end_timestamp": 1600000065.723735,
+          "parent_span_id": "f20e00000000003e",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "follow_reference",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 2,
+            "echo.references": 1,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e000000000046",
+          "name": "execute_tool inspect_methods",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000065.724185,
+          "end_timestamp": 1600000065.724318,
+          "parent_span_id": "f20e00000000003e",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "inspect_methods",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 1,
+            "echo.measured": 0,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e000000000047",
+          "name": "execute_tool follow_reference",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000065.72443,
+          "end_timestamp": 1600000065.724461,
+          "parent_span_id": "f20e00000000003e",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "gen_ai.execute_tool",
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "follow_reference",
+            "gen_ai.agent.name": "EchoProof",
+            "echo.passages": 2,
+            "echo.references": 1,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        },
+        {
+          "trace_id": "f10e0000000000000000000000000032",
+          "span_id": "f20e000000000048",
+          "name": "validate_claim",
+          "status": "ok",
+          "is_segment": false,
+          "start_timestamp": 1600000065.725099,
+          "end_timestamp": 1600000065.725149,
+          "parent_span_id": "f20e00000000003e",
+          "attributes": {
+            "sentry.origin": "manual",
+            "sentry.trace_lifecycle": "stream",
+            "sentry.op": "echo.decision",
+            "echo.verdict": "corroborated",
+            "echo.origins": 2,
+            "echo.opposing": 0,
+            "echo.unresolved": 0,
+            "echo.cited": 2,
+            "sentry.segment.id": "f20e00000000003e",
+            "sentry.segment.name": "invoke_agent EchoProof",
+            "sentry.sdk.name": "sentry.python",
+            "sentry.sdk.version": "3.1.0",
+            "sentry.environment": "demo",
+            "sentry.release": "echoproof@9"
+          }
+        }
+      ]
+    }
+  ]
+}

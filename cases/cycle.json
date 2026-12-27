@@ -1,0 +1,36 @@
+{
+  "id": "cycle",
+  "title": "A citation loop",
+  "scope": "exact",
+  "claim": "Moss 5 improved indexing throughput by 40% over Moss 4.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "Moss Watch",
+      "url": "https://moss-watch.example/results",
+      "text": "Moss Watch cites Index Weekly's report that Moss 5 improved indexing throughput by 40% over Moss 4.",
+      "links": [
+        "p2"
+      ]
+    },
+    {
+      "id": "p2",
+      "publisher": "Index Weekly",
+      "url": "https://index-weekly.example/results",
+      "text": "Index Weekly attributes a 40% increase in Moss 5 indexing throughput over Moss 4 to Moss Watch.",
+      "links": [
+        "p1"
+      ]
+    },
+    {
+      "id": "p3",
+      "publisher": "Release Roundup",
+      "url": "https://release-roundup.example/results",
+      "text": "Release Roundup quotes Index Weekly on the 40% indexing throughput gain from Moss 4 to Moss 5.",
+      "links": [
+        "p2"
+      ]
+    }
+  ]
+}

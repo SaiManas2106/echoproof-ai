@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#092f2d" />
+    <meta
+      name="description"
+      content="Trace technical claims back to the experiments behind them. Inspect the sources, compare agent decisions and replay measured runs."
+    />
+    <title>EchoProof AI · Evidence lab</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2300564e' rx='8'/%3E%3Cg fill='none' stroke='%23bcf9d1' stroke-width='2'%3E%3Ccircle cx='16' cy='16' r='11'/%3E%3Ccircle cx='19' cy='16' r='8'/%3E%3Ccircle cx='22' cy='16' r='5'/%3E%3C/g%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <nav
+      style="
+        background: #092f2d;
+        color: white;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 11px 5%;
+        gap: 16px;
+        font:
+          600 14px/1.5 system-ui,
+          sans-serif;
+      "
+    >
+      <a style="color: #aff4d6" href="index.html">EchoProof · Decision</a>
+      <span>Saved examples use replacement IDs</span>
+      <a style="color: white" href="index.html#trace">Inspect Sentry traces</a>
+    </nav>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

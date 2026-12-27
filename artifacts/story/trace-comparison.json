@@ -1,0 +1,542 @@
+{
+  "scope": "Sanitized regression fixture for identity checks. All IDs have been replaced.",
+  "coordinates": "Times in milliseconds relative to the resolver.",
+  "original": {
+    "conventional-exact": {
+      "trace": "f10e0000000000000000000000000049",
+      "release": "echoproof@2",
+      "span_ids": [
+        "f20e00000000004a",
+        "f20e00000000004b",
+        "f20e00000000004c",
+        "f20e00000000004d"
+      ],
+      "scope": "exact",
+      "policy": "conventional",
+      "root_ms": 11181.992,
+      "chat_ms": 11177.012,
+      "chat_share_pct": 99.96,
+      "input_tokens": 348,
+      "output_tokens": 35,
+      "tool_calls": 1,
+      "measured": 2,
+      "proposals": {
+        "p1": "p1",
+        "p2": "p1",
+        "p3": "p1",
+        "p4": "p4"
+      },
+      "origins": 2,
+      "groups": [
+        [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        [
+          "p4"
+        ]
+      ],
+      "excluded": [],
+      "verdict": "corroborated"
+    },
+    "audited-exact": {
+      "trace": "f10e000000000000000000000000004e",
+      "release": "echoproof@2",
+      "span_ids": [
+        "f20e00000000004f",
+        "f20e000000000050",
+        "f20e000000000051",
+        "f20e000000000052",
+        "f20e000000000053",
+        "f20e000000000054",
+        "f20e000000000055",
+        "f20e000000000056",
+        "f20e000000000057",
+        "f20e000000000058",
+        "f20e000000000059"
+      ],
+      "scope": "exact",
+      "policy": "echoproof",
+      "root_ms": 11841.225,
+      "chat_ms": 11833.99,
+      "chat_share_pct": 99.94,
+      "input_tokens": 411,
+      "output_tokens": 39,
+      "tool_calls": 7,
+      "measured": 2,
+      "proposals": {
+        "p1": "p1",
+        "p2": "p1",
+        "p3": "p1",
+        "p4": "p4"
+      },
+      "origins": 1,
+      "groups": [
+        [
+          "p1",
+          "p2",
+          "p3"
+        ]
+      ],
+      "excluded": [
+        "p4"
+      ],
+      "verdict": "single",
+      "resolver": {
+        "span_id": "f20e000000000058",
+        "duration_ms": 0.374,
+        "rejected": 1,
+        "inside": 0,
+        "checks": [
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p1"
+            ],
+            "span_id": "f20e000000000052",
+            "start_ms": -2.316,
+            "end_ms": -2.224,
+            "inside": false
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p4"
+            ],
+            "span_id": "f20e000000000053",
+            "start_ms": -2.112,
+            "end_ms": -2.051,
+            "inside": false
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p2"
+            ],
+            "span_id": "f20e000000000054",
+            "start_ms": -0.608,
+            "end_ms": -0.544,
+            "inside": false
+          },
+          {
+            "tool": "follow_reference",
+            "ids": [
+              "p2",
+              "p1"
+            ],
+            "span_id": "f20e000000000055",
+            "start_ms": -0.439,
+            "end_ms": -0.408,
+            "inside": false
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p3"
+            ],
+            "span_id": "f20e000000000056",
+            "start_ms": -0.253,
+            "end_ms": -0.223,
+            "inside": false
+          },
+          {
+            "tool": "follow_reference",
+            "ids": [
+              "p3",
+              "p1"
+            ],
+            "span_id": "f20e000000000057",
+            "start_ms": -0.152,
+            "end_ms": -0.131,
+            "inside": false
+          }
+        ]
+      }
+    },
+    "audited-broad": {
+      "trace": "f10e000000000000000000000000005a",
+      "release": "echoproof@2",
+      "span_ids": [
+        "f20e00000000005b",
+        "f20e00000000005c",
+        "f20e00000000005d",
+        "f20e00000000005e",
+        "f20e00000000005f",
+        "f20e000000000060",
+        "f20e000000000061",
+        "f20e000000000062",
+        "f20e000000000063",
+        "f20e000000000064",
+        "f20e000000000065"
+      ],
+      "scope": "direction",
+      "policy": "echoproof",
+      "root_ms": 6232.997,
+      "chat_ms": 6227.922,
+      "chat_share_pct": 99.92,
+      "input_tokens": 408,
+      "output_tokens": 39,
+      "tool_calls": 7,
+      "measured": 2,
+      "proposals": {
+        "p1": "p1",
+        "p2": "p1",
+        "p3": "p1",
+        "p4": "p4"
+      },
+      "origins": 2,
+      "groups": [
+        [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        [
+          "p4"
+        ]
+      ],
+      "excluded": [],
+      "verdict": "corroborated",
+      "resolver": {
+        "span_id": "f20e000000000064",
+        "duration_ms": 0.149,
+        "rejected": 0,
+        "inside": 0,
+        "checks": [
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p1"
+            ],
+            "span_id": "f20e00000000005e",
+            "start_ms": -3.321,
+            "end_ms": -3.175,
+            "inside": false
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p4"
+            ],
+            "span_id": "f20e00000000005f",
+            "start_ms": -2.97,
+            "end_ms": -2.841,
+            "inside": false
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p2"
+            ],
+            "span_id": "f20e000000000060",
+            "start_ms": -0.932,
+            "end_ms": -0.833,
+            "inside": false
+          },
+          {
+            "tool": "follow_reference",
+            "ids": [
+              "p2",
+              "p1"
+            ],
+            "span_id": "f20e000000000061",
+            "start_ms": -0.667,
+            "end_ms": -0.619,
+            "inside": false
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p3"
+            ],
+            "span_id": "f20e000000000062",
+            "start_ms": -0.422,
+            "end_ms": -0.374,
+            "inside": false
+          },
+          {
+            "tool": "follow_reference",
+            "ids": [
+              "p3",
+              "p1"
+            ],
+            "span_id": "f20e000000000063",
+            "start_ms": -0.258,
+            "end_ms": -0.216,
+            "inside": false
+          }
+        ]
+      }
+    }
+  },
+  "retest": {
+    "conventional-exact": {
+      "trace": "f10e0000000000000000000000000066",
+      "release": "echoproof@6",
+      "span_ids": [
+        "f20e000000000067",
+        "f20e000000000068",
+        "f20e000000000069",
+        "f20e00000000006a"
+      ],
+      "scope": "exact",
+      "policy": "conventional",
+      "root_ms": 17975.706,
+      "chat_ms": 17960.077,
+      "chat_share_pct": 99.91,
+      "input_tokens": 348,
+      "output_tokens": 35,
+      "tool_calls": 1,
+      "measured": 2,
+      "proposals": {
+        "p1": "p1",
+        "p2": "p1",
+        "p3": "p1",
+        "p4": "p4"
+      },
+      "origins": 2,
+      "groups": [
+        [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        [
+          "p4"
+        ]
+      ],
+      "excluded": [],
+      "verdict": "corroborated"
+    },
+    "audited-exact": {
+      "trace": "f10e000000000000000000000000006b",
+      "release": "echoproof@6",
+      "span_ids": [
+        "f20e00000000006c",
+        "f20e00000000006d",
+        "f20e00000000006e",
+        "f20e00000000006f",
+        "f20e000000000070",
+        "f20e000000000071",
+        "f20e000000000072",
+        "f20e000000000073",
+        "f20e000000000074",
+        "f20e000000000075",
+        "f20e000000000076"
+      ],
+      "scope": "exact",
+      "policy": "echoproof",
+      "root_ms": 7884.721,
+      "chat_ms": 7867.962,
+      "chat_share_pct": 99.79,
+      "input_tokens": 411,
+      "output_tokens": 39,
+      "tool_calls": 7,
+      "measured": 2,
+      "proposals": {
+        "p1": "p1",
+        "p2": "p1",
+        "p3": "p1",
+        "p4": "p4"
+      },
+      "origins": 1,
+      "groups": [
+        [
+          "p1",
+          "p2",
+          "p3"
+        ]
+      ],
+      "excluded": [
+        "p4"
+      ],
+      "verdict": "single",
+      "resolver": {
+        "span_id": "f20e00000000006f",
+        "duration_ms": 15.145,
+        "rejected": 1,
+        "inside": 6,
+        "checks": [
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p1"
+            ],
+            "span_id": "f20e000000000070",
+            "start_ms": 0.87,
+            "end_ms": 4.266,
+            "inside": true
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p4"
+            ],
+            "span_id": "f20e000000000071",
+            "start_ms": 4.459,
+            "end_ms": 5.27,
+            "inside": true
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p2"
+            ],
+            "span_id": "f20e000000000072",
+            "start_ms": 13.746,
+            "end_ms": 13.856,
+            "inside": true
+          },
+          {
+            "tool": "follow_reference",
+            "ids": [
+              "p2",
+              "p1"
+            ],
+            "span_id": "f20e000000000073",
+            "start_ms": 13.996,
+            "end_ms": 14.034,
+            "inside": true
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p3"
+            ],
+            "span_id": "f20e000000000074",
+            "start_ms": 14.528,
+            "end_ms": 14.612,
+            "inside": true
+          },
+          {
+            "tool": "follow_reference",
+            "ids": [
+              "p3",
+              "p1"
+            ],
+            "span_id": "f20e000000000075",
+            "start_ms": 14.719,
+            "end_ms": 14.748,
+            "inside": true
+          }
+        ]
+      }
+    },
+    "audited-broad": {
+      "trace": "f10e0000000000000000000000000077",
+      "release": "echoproof@6",
+      "span_ids": [
+        "f20e000000000078",
+        "f20e000000000079",
+        "f20e00000000007a",
+        "f20e00000000007b",
+        "f20e00000000007c",
+        "f20e00000000007d",
+        "f20e00000000007e",
+        "f20e00000000007f",
+        "f20e000000000080",
+        "f20e000000000081",
+        "f20e000000000082"
+      ],
+      "scope": "direction",
+      "policy": "echoproof",
+      "root_ms": 6384.396,
+      "chat_ms": 6379.712,
+      "chat_share_pct": 99.93,
+      "input_tokens": 408,
+      "output_tokens": 39,
+      "tool_calls": 7,
+      "measured": 2,
+      "proposals": {
+        "p1": "p1",
+        "p2": "p1",
+        "p3": "p1",
+        "p4": "p4"
+      },
+      "origins": 2,
+      "groups": [
+        [
+          "p1",
+          "p2",
+          "p3"
+        ],
+        [
+          "p4"
+        ]
+      ],
+      "excluded": [],
+      "verdict": "corroborated",
+      "resolver": {
+        "span_id": "f20e00000000007b",
+        "duration_ms": 3.254,
+        "rejected": 0,
+        "inside": 6,
+        "checks": [
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p1"
+            ],
+            "span_id": "f20e00000000007c",
+            "start_ms": 0.203,
+            "end_ms": 0.362,
+            "inside": true
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p4"
+            ],
+            "span_id": "f20e00000000007d",
+            "start_ms": 0.49,
+            "end_ms": 0.651,
+            "inside": true
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p2"
+            ],
+            "span_id": "f20e00000000007e",
+            "start_ms": 1.513,
+            "end_ms": 1.612,
+            "inside": true
+          },
+          {
+            "tool": "follow_reference",
+            "ids": [
+              "p2",
+              "p1"
+            ],
+            "span_id": "f20e00000000007f",
+            "start_ms": 1.745,
+            "end_ms": 1.78,
+            "inside": true
+          },
+          {
+            "tool": "inspect_methods",
+            "ids": [
+              "p3"
+            ],
+            "span_id": "f20e000000000080",
+            "start_ms": 2.293,
+            "end_ms": 2.419,
+            "inside": true
+          },
+          {
+            "tool": "follow_reference",
+            "ids": [
+              "p3",
+              "p1"
+            ],
+            "span_id": "f20e000000000081",
+            "start_ms": 2.557,
+            "end_ms": 2.604,
+            "inside": true
+          }
+        ]
+      }
+    }
+  }
+}

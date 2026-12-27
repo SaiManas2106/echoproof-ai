@@ -1,0 +1,39 @@
+{
+  "id": "plain-chain",
+  "title": "Can a text citation reach a mirror?",
+  "scope": "exact",
+  "claim": "River 8 reduced startup time by 20% compared with River 7.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "River Notes",
+      "url": "https://river-notes.example/results",
+      "text": "We ran 100 cold starts on our ARM board in run R17. River 8 reduced startup time by 20% versus River 7.",
+      "links": []
+    },
+    {
+      "id": "p2",
+      "publisher": "River Archive",
+      "url": "https://river-archive.example/results",
+      "text": "This mirror of the River Notes R17 report shows a 20% drop in startup time for River 8 relative to River 7.",
+      "links": [
+        "p1"
+      ]
+    },
+    {
+      "id": "p3",
+      "publisher": "Release Journal",
+      "url": "https://release-journal.example/results",
+      "text": "Release Journal attributes the 20% reduction in River 8 startup time compared with River 7 to the R17 tests by River Notes.",
+      "links": []
+    },
+    {
+      "id": "p4",
+      "publisher": "River Notes",
+      "url": "https://river-notes.example/server",
+      "text": "We timed startup on our x86 server in a separate run R23 with another installation. River 8 reduced startup time by 20% versus River 7.",
+      "links": []
+    }
+  ]
+}

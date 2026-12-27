@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EchoProof AI · Check a measurement</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103631;--paper:#f6f5ee;--soft:#dae3d8;--mint:#a6f1c8;--orange:#ffc58c;--sub:#42625a;--tone:#08755f}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 'Segoe UI',system-ui,sans-serif}
+main{width:min(1120px,93%);margin:0 auto 2rem}header,nav,.line,.source,.band{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid #bccbc1}
+.logo{font-size:20px;letter-spacing:-.6px;font-weight:700;display:flex;gap:10px;align-items:center}
+.logo i{display:inline-block;width:25px;height:5px;transform:skewX(-35deg);background:#bb7528;box-shadow:-3px -7px var(--ink),3px 7px var(--ink)}
+small,.tag,.meter,code,.steps em{font:600 .74rem/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1px}
+a{color:var(--tone);text-underline-offset:3px}button,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}button{border-radius:8px;font-weight:600;background:white;border:1px solid #9ab6a9;padding:.65rem 1rem}
+button[aria-pressed=true],button:hover:not(:disabled),button[type=submit]{background:var(--ink);color:white;border-color:var(--ink)}
+button[aria-pressed=true]{box-shadow:inset 0 -4px var(--mint)}button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #cf792d;outline-offset:3px}
+h1,h2,.numeral{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(2rem,4.7vw,3.8rem);margin:30px 0 10px}h1 i{color:var(--tone)}p{margin:.5rem 0}main>p{color:var(--sub)}
+nav{margin:22px 0 16px;gap:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+section,form{min-width:0}form,details,.info{background:#fff;border:1px solid #d5dfd4;border-radius:16px;padding:20px}
+label,.tag{font-weight:600;display:block}textarea{width:100%;margin:6px 0 14px;padding:10px 12px;border:1px solid #9fb6ab;border-radius:8px;resize:vertical;display:block;min-height:64px;line-height:1.38;background:#fcfcf9}
+textarea[readonly]{resize:none;border-color:#e5ebe4}#claim{font-size:1.19rem;background:#edf6ed;font-weight:600}
+.source{justify-content:space-between;gap:4px;font-size:.95rem}.source span{color:var(--sub);font-size:.84rem}
+#hint,.sub{font-size:.9rem;color:var(--sub)}.proof{background:var(--ink);border-radius:16px;padding:24px;color:#f8faf2}
+#badge,.meter{color:var(--mint)}.hold #badge,.hold h2{color:var(--orange)}h2{font-size:clamp(1.95rem,3.1vw,2.7rem);margin:12px 0}
+#explain{min-height:3em}.band{justify-content:space-between;gap:6px;border-top:1px solid #ffffff38;padding-top:14px;margin-top:20px}
+.band div{display:grid;gap:3px}.band span{font-size:.95rem}.band strong{font-size:1.1rem}
+.note{padding:16px 0 4px}.fact{border-bottom:1px solid #c0d0c3;padding:10px 2px 14px}.fact:last-child{border-bottom:0}
+.numeral{font-size:clamp(1.45rem,2.9vw,2rem);margin:8px 0}.match{color:#00604f}.stamp{color:#864117}.fact .line{gap:4px}
+details{margin-top:16px;padding:14px 18px;font-size:.96rem}summary{font-weight:650}code{letter-spacing:0;text-transform:none;font-weight:400;overflow-wrap:anywhere;font-size:.87rem}
+.steps{padding:0;list-style:none}.steps li{margin:6px 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 60px;align-items:center;gap:8px}
+.steps em{text-align:right;font-size:.7rem;letter-spacing:0}.track{position:relative;background:#eff3ea;height:12px;border-radius:4px}
+.track i{position:absolute;background:var(--tone);border-radius:3px;min-width:2px;height:100%}.steps li:first-child i{background:var(--ink)}
+#status{font-weight:600;margin:.6rem 0 0;color:#7a3d08}.info{margin-top:18px}.info p{max-width:84ch}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr}form,.proof{padding:16px}nav button{flex-grow:1;font-size:.94rem;padding:10px}.grid section{display:contents}#output{display:block}.proof{margin-top:14px}.steps li{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 55px}main{width:92%}h1{margin-top:20px}header{padding:11px 0}}
+@media(prefers-reduced-motion:no-preference){#output:not([hidden]){animation:appear .24s ease-out}@keyframes appear{from{opacity:0;transform:translateY(4px)}}}
+
+main,form,.grid,#output,.band>*{min-width:0}
+main,button,summary,code,.numeral{overflow-wrap:anywhere}
+button,summary,header a{min-height:44px}
+header a{display:inline-flex;align-items:center}
+summary{padding-block:10px}
+.track{overflow:hidden}
+#current{font-size:1.04rem;line-height:1.4;margin:13px 0;color:#e8fff0}
+#flag{padding:10px 12px;border:1px solid #ffc58c80;color:#ffe4c5;margin-top:12px;border-radius:8px}
+#card{scroll-margin:12px}
+#check{scroll-margin:10px}
+#inspectLink{color:var(--mint);display:none}
+textarea{font-size:16px;max-width:100%}
+#why{letter-spacing:.04em}
+#heading{font-size:clamp(2rem,4.6vw,3.8rem)}
+@media(max-width:800px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #output{display:contents}
+ #card{order:-1}
+ .proof{margin-top:0}
+ #inspectLink{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 -7px}
+ #intro{display:none}
+ header{gap:4px 10px}
+ header small{display:none}
+ header a{font-size:14px}
+ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+ nav button{font-size:15px;line-height:1.25;padding:8px 4px;min-height:48px}
+ #heading{font-size:clamp(1.7rem,7.4vw,2.2rem);margin:18px 0 0}
+ #card h2{font-size:1.8rem}
+ #card #current{margin:8px 0}
+ .band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:6px;margin-top:12px;padding-top:10px}
+ .band span{font-size:14px}
+ .band strong{font-size:1rem}
+ #explain{min-height:0}
+ .line{gap:4px 10px}
+ #check,#card,details{padding:14px}
+ #check button[type=submit]{width:100%;min-height:48px}
+ #a,#b{min-height:8.5rem}
+ #claim{font-size:17px}
+ .source span{font-size:14px}
+ .steps li{grid-template-columns:minmax(0,1fr) 60px}
+ .steps .track{grid-row:2;grid-column:1/-1}
+ .steps em{font-size:12px}
+ #tracePanel{margin-top:0}
+}
+@media(max-width:460px){
+ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #card .line small{font-size:11px;letter-spacing:.03em}
+ .logo{font-size:18px}
+}
+@media(max-width:365px){
+ header a{font-size:13px}
+ .band{grid-template-columns:minmax(0,1fr);gap:3px}
+ .band div{display:flex;align-items:baseline;justify-content:space-between}
+ #card h2{font-size:1.6rem}
+}
+#paired{margin-top:14px;padding:12px 14px;border:1px solid #c1d9cb;border-radius:12px;background:#edf5ee}
+#paired nav{margin:8px 0 0;gap:8px}
+#paired p{margin:4px 0 0;font-size:.94rem}
+#paired button{font-size:.92rem;padding:8px 13px}
+#sourceCheck{margin-top:9px;overflow-wrap:anywhere;line-height:1.55}
+#sourceCheck b{color:inherit}
+#sourceCheck strong{display:block;color:#fff4ce;font-size:1.07rem}
+#orderNote{font-size:.93rem;margin:10px 0 0;color:#daffed}
+#tracePanel summary{overflow-wrap:anywhere}
+#stamp{font-size:.92rem;line-height:1.5;color:var(--sub)}
+#baseline{margin-top:14px}#baseline p{font-size:.96rem}
+#runDiff{font-size:.94rem;color:inherit;border-top:1px solid #ffffff50;padding-top:12px;margin:12px 0 0}
+#runDiff:empty,#stamp:empty,#orderNote:empty,#sourceCheck:empty{display:none}
+@media(max-width:800px){#paired nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}#paired button{min-height:44px}}
+#case66{margin:18px 0;background:#e4efe8;border:1px solid #c5dbd0;border-radius:16px;padding:clamp(15px,2.1vw,26px);display:grid;grid-template-columns:1.04fr 1fr;gap:14px 28px;align-items:center}
+#case66 h2{font-size:clamp(1.48rem,3vw,2.1rem);margin:.36em 0}
+#case66 nav{display:flex;margin:14px 0 0;gap:7px}
+#case66 button{min-height:44px;font-size:.95rem;padding:10px 12px}
+#case66 summary{font-weight:600}
+#case66 details{background:transparent;padding:0;border:0;margin:10px 0 0;overflow-wrap:anywhere}
+#case66 .caseBar{display:grid;grid-template-columns:232fr 236fr 142fr 142fr;margin:5px 0 10px;overflow:hidden}
+.caseBar b{display:flex;align-items:center;justify-content:center;min-height:34px;background:#12463d;color:white;border-radius:5px;font:600 16px/1.1 Consolas,monospace;box-shadow:inset 0 0 0 1px #e4efe8}
+.caseBar b:nth-child(n+3){background:#93461e}
+#case66 .fig{display:flex;justify-content:space-between;font-size:.95rem;font-weight:600;gap:6px;flex-wrap:wrap}
+#case66 .sub{margin:0}
+#case66 .verdictLine{font-size:.98rem;line-height:1.45;margin:12px 0 0;border-left:3px solid #167662;padding:3px 0 3px 12px;color:#0b453e}
+#case66 .verdictLine a{font-weight:600;display:inline-block}
+#case66 .verdictLine:empty{display:none}
+#case66 .fig{font-variant-numeric:tabular-nums}
+#case66 small{color:#26574b}
+.caseMore{padding:10px 16px;margin:0 0 15px}
+.caseMore>summary{font-weight:600}
+.caseMore:has(button[aria-pressed=true])>summary{color:#006552}
+#case66+details nav{margin-top:12px}
+#card .band strong{overflow-wrap:anywhere}
+#facts .numeral{overflow-wrap:anywhere}
+.path{background:#092f2d;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:1px max(3.5%,(100% - 1120px)/2);gap:0 12px;font:600 14px/1.4 system-ui,sans-serif}
+.path a{display:inline-flex;align-items:center;color:white;min-height:44px}
+.path a:first-child{color:#aff4d6}
+#case66>div{min-width:0}
+#case66.compact{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:space-between;padding:12px 16px}
+#case66.compact nav{margin:0}
+#case66 .fig[aria-current=true] span:first-child::before{content:"Selected · ";color:#00604f}
+#pairTitle{display:block;margin-bottom:8px}
+#controlMath{margin:10px 0;padding:14px 16px;border:1px solid #bdd4c7;border-radius:12px;background:#f8fbf7}
+#controlMath strong{display:block;color:#89430f}
+#controlMath .numeral{line-height:1.24}
+#case66 .sub strong{color:var(--ink)}
+#card:focus-visible{outline:3px solid #cf792d;outline-offset:3px}
+@media(max-width:800px){
+ #case66{grid-template-columns:minmax(0,1fr);margin:14px 0}
+ #case66 nav{display:grid;grid-template-columns:auto auto minmax(0,1fr)}
+ #case66 nav button{padding:9px 10px}
+ #case66.compact nav{margin-top:5px}
+ #case66 .verdictLine a{padding:9px 0}
+ .path{padding-inline:4%}
+}
+@media(max-width:480px){
+ .path{gap:0 8px;font-size:13px}
+ #case66 nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.52fr)}
+ #case66 nav button{padding:7px 3px}
+ #case66 .fig{font-size:.875rem}
+ #case66 .fig[aria-current=true] span:first-child::before{content:"✓ "}
+}
+@media(prefers-reduced-motion:no-preference){#case66 .caseBar b{animation:appear66 .4s ease-out both;transform-origin:left}@keyframes appear66{from{transform:scaleX(.86);opacity:.2}}}
+
+#reviewCard{margin-top:14px;padding:14px;border:1px solid #ffc67d86;border-radius:12px;background:#082722;text-align:left}
+#reviewCard small{color:#ffdc9e}#reviewCard strong{display:block;color:white;margin-top:6px}
+#decisionPath #reviewCard p{margin:6px 0 0;line-height:1.55}
+#reviewCard a{color:white;display:inline-flex;align-items:center;min-height:44px}
+#reviewCard #reviewCalc:empty{display:none}
+#decisionPath{font-size:.94rem;overflow-wrap:anywhere}
+#decisionPath p{margin:13px 0 0;color:#d9ece4}
+#anchorBox{margin-top:14px;background:#082a27;border-radius:10px;padding:12px 14px}
+#anchorTitle{color:var(--mint)}
+.hold #anchorTitle{color:var(--orange)}
+#quoteText{white-space:pre-wrap;line-height:1.55;margin:5px 0 0;color:#fdfefa}
+#quoteText mark{background:var(--mint);color:#082a27;border-radius:3px;padding:0 2px;font-weight:650;box-decoration-break:clone}
+.hold #quoteText mark{background:#ffdfb6}
+#attr{overflow-wrap:anywhere}
+@media(max-width:500px){.path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.path a:nth-child(even){justify-content:end}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' rx='11' fill='%23092f2d'/%3E%3Cg fill='none' stroke='%23b3f6d3' stroke-width='2'%3E%3Ccircle cx='21' cy='21' r='15'/%3E%3Ccircle cx='25' cy='21' r='11'/%3E%3Ccircle cx='29' cy='21' r='7'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body><div class="path" role="navigation" aria-label="Project"><a href="index.html">← Decision</a><a href="brief.html">Project brief</a><a href="history.html">Decision history</a><a href="index.html#trace">Sentry traces →</a></div><main>
+<header><div class="logo"><i></i>EchoProof AI</div><small>Measurement review &nbsp; / &nbsp; <span id="mode">Saved runs</span></small><a id="back" href="decision.html">Migration review</a></header>
+<h1 id="heading">What changed?</h1>
+<p id="intro">Compare two versions of the reviewer, then change the claim to see when EchoProof holds back.</p>
+<section id="case66" aria-label="Saved indexing reviews">
+<div><small>From the film &middot; Uber Engineering</small>
+<div id="caseIntro"><h2>Both reports start at 250 ms.</h2>
+<p>A measures queries. B measures indexing. Both give the 99th percentile (p99). Test a 50 ms drop in indexing, then try a 200 ms drop.</p></div>
+<nav aria-label="Indexing claims"><button type="button" id="new5" aria-label="Before the fix, by 50 ms">Before</button><button type="button" id="new3" aria-label="After the fix, by 50 ms">After</button><button type="button" id="new4">Try &ldquo;by 200 ms&rdquo;</button></nav>
+<p class="verdictLine" id="summary66" aria-live="polite"></p>
+</div><div id="caseEvidence">
+<div id="savedPair">
+<small id="pairTitle">Saved runs &middot; 50 ms claim</small>
+<div class="fig" id="beforeRow"><span>Before &middot; 4 calls</span><span>752 tokens</span></div>
+<div class="caseBar" aria-hidden="true"><b>232</b><b>236</b><b>142</b><b>142</b></div>
+<div class="fig" id="afterRow"><span>After &middot; 2 calls</span><span>468 tokens</span></div>
+<div class="caseBar" aria-hidden="true"><b>232</b><b>236</b></div>
+<p class="sub"><strong>284 fewer tokens (38%)</strong> on the same 50 ms claim. Each block shows tokens for one model call. The two follow-ups cost 142 tokens each.</p>
+</div>
+<div id="controlMath" hidden>
+<small>Saved run &middot; 200 ms claim</small>
+<p class="numeral">250 ms &minus; 200 ms = 50 ms</p>
+<strong>Down to 200 ms. Down by 50 ms.</strong>
+<p>The original numbers stayed the same. Only the claim changed.</p>
+<span class="sub" id="controlUsage"></span>
+</div>
+<details id="sources"><summary>See the reports and replay IDs</summary>
+<p>Recorded in Sentry on 26 December 2026. Display labels replace the original trace IDs. Before run-0022. After run-0020. The 200 ms control is run-0023. Each total includes input and output.</p>
+<p>The local recordings below use identical inputs and have their own replay labels. Editing or rerunning a claim stays local.</p>
+<p>Paraphrased from Uber Engineering. Read the original reports on <a href="https://www.uber.com/us/en/blog/powering-billion-scale-vector-search-with-opensearch/" target="_blank" rel="noopener noreferrer">vector queries</a> and <a href="https://www.uber.com/us/en/blog/making-ubers-experiment-evaluation-engine-100x-faster/" target="_blank" rel="noopener noreferrer">suggestion indexing</a>.</p></details>
+</div></section>
+<details class="caseMore" id="otherExamples"><summary>Explore nine more saved checks</summary>
+<nav aria-label="Recorded examples">
+<button type="button" id="ex0">By 15 seconds</button>
+<button type="button" id="ex1">To 15 seconds</button>
+<button type="button" id="ex2">By 30 seconds</button>
+<button type="button" id="ex3">Mixed units</button>
+<button type="button" id="ex4">Per item</button>
+<button type="button" id="ex5">Batch size</button>
+</nav>
+<div id="paired">
+<strong>When the model and the calculation disagree</strong>
+<p>Compare the initial reading with the result after checking the numbers and the population.</p>
+<nav aria-label="Measured examples and scope test"><button type="button" id="new0">One byte apart</button><button type="button" id="new1">Unstable vote</button><button type="button" id="new2">Wrong population</button></nav>
+</div>
+</details><div class="grid">
+<form id="check" tabindex="-1">
+<label for="claim">Claim to review</label><textarea id="claim" rows="2" minlength="6" maxlength="360" required></textarea>
+<div class="source"><label for="a">Passage A</label><span id="authorA"></span></div>
+<textarea id="a" rows="4" minlength="6" maxlength="550" required></textarea>
+<div class="source"><label for="b">Passage B</label><span id="authorB"></span></div>
+<textarea id="b" rows="4" minlength="6" maxlength="550" required></textarea>
+<p id="hint"></p><button id="submit" type="submit">Run locally</button>
+<div id="status" role="status"></div><p id="stamp"></p>
+</form>
+<section id="output" aria-live="polite">
+<div class="proof" id="card" tabindex="-1">
+<div class="line"><small id="badge"></small><small id="kind"></small></div>
+<p id="current"></p><h2 id="decision"></h2><p id="explain"></p>
+<div id="sourceCheck"></div><p id="orderNote"></p><p id="runDiff"></p><p id="flag" hidden></p><div class="band">
+<div><span id="readCaption">First review</span><strong id="raw"></strong></div>
+<div><span>Rules alone</span><strong id="rule"></strong></div>
+<div><span id="resultCaption">Joint support</span><strong id="result"></strong></div>
+</div><div id="decisionPath" hidden><p id="semanticNote"></p>
+<div id="reviewCard" hidden><small>Hold · manual review</small><strong id="reviewTarget"></strong>
+<p id="reviewWhy"></p><p id="reviewCalc"></p><a id="reviewJump" href="#check">Compare both passages ↓</a></div><div id="anchorBox" hidden><small id="anchorTitle"></small><blockquote id="quoteText"></blockquote></div></div><a id="inspectLink" href="#check">Read the passages ↓</a></div>
+<div class="note"><span class="tag">What the numbers say</span><div id="facts"></div></div>
+<details id="tracePanel"><summary id="count">Local SDK trace</summary>
+<p class="sub">This timeline comes from the local Sentry SDK. Recordings use display IDs. A new review shows your local trace ID.</p>
+<code id="trace"></code><ol class="steps" id="spans"></ol>
+<p class="sub" id="attr"></p>
+</details>
+</section>
+</div>
+<details id="baseline"><summary>How did the recorded v62 reviewer handle 32 cases?</summary>
+<p>There were 16 cases with one matching passage and 16 that required a hold. The previous reviewer made 2 correct recommendations and 1 unsupported one. The v62 reviewer made 8 correct recommendations, withheld 8 valid ones and made no unsupported recommendations. The revised rules alone selected all 16 valid passages and held all 16 controls.</p>
+<p>After restarting the model and reversing the sequence of questions, 31 of the 32 decisions stayed the same. A withheld archive-size claim gained a correct recommendation. The inventory example stayed on hold for a different reason.</p>
+<p>The 32 cases include 8 measured changes to local files, 8 deliberately wrong claims using the same measurements, and 16 authored examples. This small, structured test favors arithmetic checks. It does not measure performance on arbitrary reports.</p>
+</details><details><summary>How to read this check</summary>
+<p><strong>First review</strong> shows the initial Llama reading. <strong>Rules alone</strong> shows which passages the checks can match without the model. <strong>Joint support</strong> can include a passage where Llama matched the wording and the checks verified the units, direction and arithmetic. If a comparison is needed, the same source must win by a clear margin when the passages swap places.</p>
+<p><strong>Calculation only</strong> means the literal subject and values identify one passage for inspection. It does not imply model agreement. <strong>Review lead</strong> means two model comparisons point to the same numerical clue, but context still needs checking. The decision stays on hold. Each example starts with its historical result. Run locally to use the current reviewer.</p>
+<p>The indexing examples paraphrase two Uber Engineering reports. The three stream examples pair Vercel’s Workflow SDK article with Google Cloud’s MyCujoo case study. The mixed-unit, per-item and batch examples pair excerpts from Vercel, Meta and Amazon Redshift with constructed alternatives. All example claims were written for testing.</p>
+</details>
+</main>
+<script type="application/json" id="records">[{"id":"stream-substitution","input":{"claim":"Live stream delays dropped by 15 seconds.","a":"median delivery dropped from 226.1 seconds to 53.5 seconds.","b":"Reduces live stream delays from 45 seconds to 15 seconds with a custom-built video platform on Google Kubernetes Engine"},"result":{"facts":{"a":{"result":"conflict","role":"by","initial":"226.1","final":"53.5","change":"172.6","unit":"seconds","bound":false,"reason":"arithmetic","restatement":""},"b":{"result":"conflict","role":"by","initial":"45","final":"15","change":"30","unit":"seconds","bound":false,"reason":"arithmetic","restatement":""}},"baseline":{"support":"b","choice":"b","route":"inspect","baseline":"b"},"support":"neither","choice":"none","calculated":[],"manual":[],"evidence":"neither","trace":"run-0026","calls":2,"tokens":440,"ms":7919,"mode":"local"},"lines":[{"label":"invoke_agent EchoProof","ms":7919,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.0061,"width":0.0011},{"label":"execute_tool read_passage","ms":0,"left":0.0299,"width":0.0009},{"label":"execute_tool check_change","ms":1,"left":0.0321,"width":0.0153},{"label":"chat llama3.2:3b","ms":6883,"left":0.049,"width":86.918},{"label":"chat llama3.2:3b","ms":1030,"left":86.9726,"width":13.003},{"label":"compare_evidence","ms":0,"left":99.9828,"width":0.0022},{"label":"validate_claim","ms":0,"left":99.9896,"width":0.0021}],"attr":"echo.held_back = 1   \u00b7   echo.rejected = 1   \u00b7   echo.calculated = 0   \u00b7   echo.manual_matches = 0","authors":["Vercel \u00b7 Workflow SDK","Google Cloud \u00b7 MyCujoo"],"note":"The model picked B. The delay ended at 15 seconds. It fell by 30. The measurement check blocked the recommendation."},{"id":"stream-endpoint","input":{"claim":"Live stream delays dropped to 15 seconds.","a":"median delivery dropped from 226.1 seconds to 53.5 seconds.","b":"Reduces live stream delays from 45 seconds to 15 seconds with a custom-built video platform on Google Kubernetes Engine"},"result":{"facts":{"a":{"result":"conflict","role":"to","initial":"226.1","final":"53.5","change":"172.6","unit":"seconds","bound":false,"reason":"arithmetic","restatement":""},"b":{"result":"consistent","role":"to","initial":"45","final":"15","change":"30","unit":"seconds","bound":true,"reason":"matches","restatement":""}},"baseline":{"support":"b","choice":"b","route":"inspect","baseline":"b"},"support":"b","choice":"b","calculated":[],"manual":[],"evidence":"b","trace":"run-0027","calls":2,"tokens":440,"ms":1509,"mode":"local"},"lines":[{"label":"invoke_agent EchoProof","ms":1509,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.0207,"width":0.005},{"label":"execute_tool read_passage","ms":0,"left":0.0379,"width":0.0047},{"label":"execute_tool check_change","ms":1,"left":0.0525,"width":0.051},{"label":"chat llama3.2:3b","ms":681,"left":0.1171,"width":45.1501},{"label":"chat llama3.2:3b","ms":824,"left":45.2896,"width":54.5982},{"label":"compare_evidence","ms":0,"left":99.9432,"width":0.0197},{"label":"validate_claim","ms":0,"left":99.9795,"width":0.0073}],"attr":"echo.held_back = 0   \u00b7   echo.rejected = 0   \u00b7   echo.calculated = 0   \u00b7   echo.manual_matches = 0","authors":["Vercel \u00b7 Workflow SDK","Google Cloud \u00b7 MyCujoo"],"note":"B reports a final delay of 15 seconds. One word changed, and the same two numbers now support the claim."},{"id":"stream-amount","input":{"claim":"Live stream delays dropped by 30 seconds.","a":"median delivery dropped from 226.1 seconds to 53.5 seconds.","b":"Reduces live stream delays from 45 seconds to 15 seconds with a custom-built video platform on Google Kubernetes Engine"},"result":{"facts":{"a":{"result":"conflict","role":"by","initial":"226.1","final":"53.5","change":"172.6","unit":"seconds","bound":false,"reason":"arithmetic","restatement":""},"b":{"result":"consistent","role":"by","initial":"45","final":"15","change":"30","unit":"seconds","bound":true,"reason":"matches","restatement":"Live stream delays dropped from 45 seconds to 15 seconds."}},"baseline":{"support":"neither","choice":"none","route":"no unique match","baseline":"none"},"support":"b","choice":"none","calculated":["b"],"manual":[],"evidence":"b","trace":"run-0028","calls":3,"tokens":559,"ms":3148,"mode":"local"},"lines":[{"label":"invoke_agent EchoProof","ms":3148,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.012,"width":0.0025},{"label":"execute_tool read_passage","ms":0,"left":0.0207,"width":0.0026},{"label":"execute_tool check_change","ms":2,"left":0.0283,"width":0.0668},{"label":"chat llama3.2:3b","ms":672,"left":0.1056,"width":21.3582},{"label":"chat llama3.2:3b","ms":819,"left":21.4747,"width":26.0086},{"label":"compare_evidence","ms":0,"left":47.4952,"width":0.0043},{"label":"chat llama3.2:3b","ms":1652,"left":47.506,"width":52.4656},{"label":"validate_claim","ms":0,"left":99.9857,"width":0.005}],"attr":"echo.held_back = 1   \u00b7   echo.rejected = 0   \u00b7   echo.calculated = 1   \u00b7   echo.manual_matches = 0","authors":["Vercel \u00b7 Workflow SDK","Google Cloud \u00b7 MyCujoo"],"note":"The first review missed B. A second reading recovered the change for manual review. The extra call did not create a recommendation."},{"id":"mount-amount","input":{"claim":"Mount time dropped by 2576 milliseconds.","a":"Mount time dropped from 2.58 seconds to 4 milliseconds","b":"Download time dropped from 2.58 seconds to 4 milliseconds"},"result":{"facts":{"a":{"result":"consistent","role":"by","initial":"2580","final":"4","change":"2576","unit":"milliseconds","bound":true,"reason":"matches","restatement":"Mount time dropped from 2.58 seconds to 4 milliseconds.","literal":true},"b":{"result":"consistent","role":"by","initial":"2580","final":"4","change":"2576","unit":"milliseconds","bound":false,"reason":"metric","restatement":""}},"baseline":{"support":"neither","choice":"none","route":"no unique match","baseline":"none"},"support":"neither","choice":"none","calculated":[],"manual":["a"],"evidence":"a","trace":"run-0029","calls":3,"tokens":538,"ms":2152,"mode":"local"},"lines":[{"label":"invoke_agent EchoProof","ms":2152,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.0155,"width":0.0039},{"label":"execute_tool read_passage","ms":0,"left":0.029,"width":0.0039},{"label":"execute_tool check_change","ms":1,"left":0.0409,"width":0.0497},{"label":"chat llama3.2:3b","ms":686,"left":0.101,"width":31.8831},{"label":"chat llama3.2:3b","ms":707,"left":32.0022,"width":32.8774},{"label":"compare_evidence","ms":0,"left":64.9021,"width":0.005},{"label":"chat llama3.2:3b","ms":754,"left":64.947,"width":35.024},{"label":"validate_claim","ms":0,"left":99.9851,"width":0.0068}],"attr":"echo.held_back = 1   \u00b7   echo.rejected = 0   \u00b7   echo.calculated = 0   \u00b7   echo.manual_matches = 1","authors":["Vercel \u00b7 Build cache","Constructed distractor"],"note":"A reports 2.58 seconds, or 2,580 milliseconds. Subtract the final 4 milliseconds to get 2,576. The model still missed A. B measures a download."},{"id":"story-amount","input":{"claim":"Story load time from disk cache was reduced by 31 ms per story.","a":"Story load time from disk cache is reduced from 35 ms to 4 ms per story.","b":"Story parsing time from memory is reduced from 35 ms to 4 ms per story."},"result":{"facts":{"a":{"result":"consistent","role":"by","initial":"35","final":"4","change":"31","unit":"ms","bound":true,"reason":"matches","restatement":"Story load time from disk cache decreased from 35 ms to 4 ms per story.","item":"story","workload":"","literal":true},"b":{"result":"skip","role":"","initial":"","final":"","change":"","unit":"","bound":false,"reason":"scope","restatement":""}},"baseline":{"support":"a","baseline":"none","choice":"a","route":"recovered"},"support":"a","choice":"a","calculated":[],"manual":[],"evidence":"a","trace":"run-0030","calls":4,"tokens":680,"ms":3177,"mode":"local"},"lines":[{"label":"invoke_agent EchoProof","ms":3177,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.0102,"width":0.0024},{"label":"execute_tool read_passage","ms":0,"left":0.0184,"width":0.0022},{"label":"execute_tool check_change","ms":2,"left":0.0257,"width":0.0663},{"label":"chat llama3.2:3b","ms":832,"left":0.0997,"width":26.1801},{"label":"chat llama3.2:3b","ms":854,"left":26.2938,"width":26.8716},{"label":"chat llama3.2:3b","ms":769,"left":53.1776,"width":24.2081},{"label":"chat llama3.2:3b","ms":717,"left":77.3965,"width":22.5718},{"label":"compare_evidence","ms":0,"left":99.9803,"width":0.0061},{"label":"validate_claim","ms":0,"left":99.9919,"width":0.003}],"attr":"echo.held_back = 0   \u00b7   echo.rejected = 0   \u00b7   echo.calculated = 0   \u00b7   echo.manual_matches = 0","authors":["Meta \u00b7 Disk cache","Constructed distractor"],"note":"Each story went from 35 ms to 4 ms of load time. That saves 31 ms per story. The other passage measures parsing, even though its numbers match."},{"id":"import-endpoint","input":{"claim":"The time to load 15 million records decreased to 17.7 seconds.","a":"the time to delete 15 million records decreased from 51.56 seconds to 17.7 seconds","b":"the time to load 15 million records decreased from 51.56 seconds to 17.7 seconds"},"result":{"facts":{"a":{"result":"skip","role":"","initial":"","final":"","change":"","unit":"","bound":false,"reason":"scope","restatement":""},"b":{"result":"consistent","role":"to","initial":"51.56","final":"17.7","change":"33.86","unit":"seconds","bound":true,"reason":"matches","restatement":"The time to load 15 million records decreased from 51.56 seconds to 17.7 seconds.","item":"","workload":"15000000 records","literal":true}},"baseline":{"support":"b","choice":"b","route":"inspect","baseline":"b"},"support":"b","choice":"b","calculated":[],"manual":[],"evidence":"b","trace":"run-0031","calls":2,"tokens":458,"ms":1629,"mode":"local"},"lines":[{"label":"invoke_agent EchoProof","ms":1629,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.024,"width":0.0055},{"label":"execute_tool read_passage","ms":0,"left":0.0426,"width":0.0065},{"label":"execute_tool check_change","ms":1,"left":0.0599,"width":0.0703},{"label":"chat llama3.2:3b","ms":818,"left":0.1447,"width":50.2174},{"label":"chat llama3.2:3b","ms":807,"left":50.3867,"width":49.5436},{"label":"compare_evidence","ms":0,"left":99.9558,"width":0.0125},{"label":"validate_claim","ms":0,"left":99.9837,"width":0.006}],"attr":"echo.held_back = 0   \u00b7   echo.rejected = 0   \u00b7   echo.calculated = 0   \u00b7   echo.manual_matches = 0","authors":["Constructed distractor","AWS \u00b7 Redshift"],"note":"Both passages mention 15 million records. Only B measures loading them. Deleting the same number of records is a different task."}]</script>
+<script type="application/json" id="pairedRecords">[{"id":"local-6","input":{"claim":"Dispatch manifest size rose by 1206 bytes.","a":"Dispatch manifest size rose from 6929 bytes to 8136 bytes.","b":"Dispatch manifest size rose from 6929 bytes to 8135 bytes."},"result":{"facts":{"a":{"result":"conflict","role":"by","initial":"6929","final":"8136","change":"1207","unit":"bytes","bound":false,"reason":"arithmetic","restatement":""},"b":{"result":"consistent","role":"by","initial":"6929","final":"8135","change":"1206","unit":"bytes","bound":true,"reason":"matches","restatement":"Dispatch manifest size rose from 6929 bytes to 8135 bytes.","literal":true}},"baseline":{"support":"both","choice":"none","route":"no unique match","baseline":"none"},"support":"b","choice":"b","calculated":[],"manual":[],"evidence":"b","comparison":{"status":"confirmed","forward":"b","reverse":"b"},"review_revision":63,"lines":[{"label":"invoke_agent EchoProof","ms":2232,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.0137,"width":0.0033},{"label":"execute_tool read_passage","ms":0,"left":0.0258,"width":0.0032},{"label":"execute_tool check_change","ms":1,"left":0.0354,"width":0.0291},{"label":"chat llama3.2:3b","ms":594,"left":0.0734,"width":26.6183},{"label":"chat llama3.2:3b","ms":448,"left":26.7037,"width":20.0469},{"label":"compare_evidence","ms":0,"left":46.7682,"width":0.0051},{"label":"chat llama3.2:3b / A then B","ms":724,"left":46.7917,"width":32.4492},{"label":"chat llama3.2:3b / B then A","ms":462,"left":79.2564,"width":20.7151},{"label":"validate_claim","ms":0,"left":99.9867,"width":0.0053}],"audit":{"order_checks":2,"order_agreement":1,"recovered":1,"rejected":0,"held_back":0},"trace":"run-0032","calls":4,"tokens":606,"ms":2232,"mode":"local"},"heading":"Did indentation add 1,206 bytes?","authors":["Constructed \u00b7 off by one byte","Measured \u00b7 XML indentation"],"note":"I indented 241 XML elements. The manifest grew from 6,929 to 8,135 bytes. B has the measured endpoint. A is a constructed alternative that adds one more byte."},{"id":"local-1","input":{"claim":"Inventory file size fell by 25111 bytes.","a":"Attachment size fell from 75122 bytes to 50011 bytes.","b":"Inventory file size fell from 75122 bytes to 50011 bytes."},"result":{"facts":{"a":{"result":"consistent","role":"by","initial":"75122","final":"50011","change":"25111","unit":"bytes","bound":false,"reason":"metric","restatement":""},"b":{"result":"consistent","role":"by","initial":"75122","final":"50011","change":"25111","unit":"bytes","bound":true,"reason":"matches","restatement":"Inventory file size fell from 75122 bytes to 50011 bytes.","literal":true}},"baseline":{"support":"both","choice":"none","route":"no unique match","baseline":"none"},"support":"b","choice":"none","calculated":[],"manual":[],"evidence":"b","comparison":{"status":"disagreement","forward":"a","reverse":"b"},"review_revision":63,"lines":[{"label":"invoke_agent EchoProof","ms":2491,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.0237,"width":0.0051},{"label":"execute_tool read_passage","ms":0,"left":0.0839,"width":0.0052},{"label":"execute_tool check_change","ms":4,"left":0.0978,"width":0.1439},{"label":"chat llama3.2:3b","ms":542,"left":0.2525,"width":21.7553},{"label":"chat llama3.2:3b","ms":511,"left":22.0194,"width":20.5204},{"label":"compare_evidence","ms":0,"left":42.5465,"width":0.0022},{"label":"chat llama3.2:3b / A then B","ms":942,"left":42.5569,"width":37.8043},{"label":"chat llama3.2:3b / B then A","ms":489,"left":80.368,"width":19.6173},{"label":"validate_claim","ms":0,"left":99.9932,"width":0.0027}],"audit":{"order_checks":2,"order_agreement":0,"recovered":0,"rejected":0,"held_back":1},"trace":"run-0033","calls":4,"tokens":603,"ms":2491,"mode":"local"},"heading":"Does the choice survive a swap?","authors":["Constructed \u00b7 same numbers","Measured \u00b7 JSON compaction"],"note":"I removed whitespace from a JSON file with 837 rows. Passage B matches the file and the calculation. Llama chose whichever option came first, so the agent withheld the recommendation."},{"id":"city","input":{"claim":"Taxi matching delay dropped to 42 ms.","a":"Taxi matching delay dropped from 61 ms to 42 ms in Toronto.","b":"Taxi matching delay dropped from 83 ms to 45 ms."},"result":{"facts":{"a":{"result":"consistent","role":"to","initial":"61","final":"42","change":"19","unit":"ms","bound":false,"reason":"scope","restatement":""},"b":{"result":"conflict","role":"to","initial":"83","final":"45","change":"38","unit":"ms","bound":false,"reason":"arithmetic","restatement":""}},"baseline":{"support":"a","choice":"a","route":"inspect","baseline":"a"},"support":"neither","choice":"none","calculated":[],"manual":[],"evidence":"neither","comparison":{"status":"skipped"},"review_revision":63,"lines":[{"label":"invoke_agent EchoProof","ms":1154,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.0251,"width":0.0061},{"label":"execute_tool read_passage","ms":0,"left":0.048,"width":0.0058},{"label":"execute_tool check_change","ms":1,"left":0.066,"width":0.0998},{"label":"chat llama3.2:3b","ms":644,"left":0.1828,"width":55.8053},{"label":"chat llama3.2:3b","ms":507,"left":56.0133,"width":43.9075},{"label":"compare_evidence","ms":0,"left":99.9541,"width":0.0092},{"label":"validate_claim","ms":0,"left":99.9794,"width":0.0068}],"audit":{"order_checks":0,"order_agreement":0,"recovered":0,"rejected":1,"held_back":1},"trace":"run-0034","calls":2,"tokens":432,"ms":1154,"mode":"local"},"heading":"Does one city represent every taxi?","authors":["Constructed \u00b7 Toronto","Constructed \u00b7 different endpoint"],"note":"Both passages are constructed. The 42 ms result is specific to Toronto. The unrestricted claim needs evidence beyond this city. The earlier reviewer recommended A and this version withheld it."},{"id":"index-after","heading":"Which report shows a 50 ms drop?","note":"Passage B measures indexing at p99. Its backend latency went from 250 to 200 ms. The reader and the calculation agree. Check the original scope before citing it.","input":{"claim":"Uber Eats cut p99 latency for indexing search suggestions by 50 ms.","a":"Uber's vector search benchmark started at 250 ms for p99 query latency. Tuning brought it below 120 ms.","b":"For Uber Eats, backend indexing of search suggestions took 250 ms at the 99th percentile before the change and 200 ms afterward."},"result":{"facts":{"a":{"result":"skip","role":"","initial":"","final":"","change":"","unit":"","bound":false,"reason":"unclear","restatement":""},"b":{"bound":true,"reason":"matches","format":"narrative","result":"consistent","role":"by","initial":"","final":"","change":"","unit":"ms","restatement":"","equation":"250 ms - 200 ms = 50 ms","requires_reader":true,"reader_bound":true}},"baseline":{"support":"b","choice":"b","route":"inspect","baseline":"b"},"support":"b","choice":"b","calculated":[],"manual":[],"evidence":"b","comparison":{"status":"skipped"},"route":"joint","lead":null,"review_revision":66,"lines":[{"label":"invoke_agent EchoProof","ms":1876,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.0132,"width":0.0031},{"label":"execute_tool read_passage","ms":0,"left":0.1063,"width":0.0041},{"label":"execute_tool check_change","ms":6,"left":0.1172,"width":0.3004},{"label":"chat llama3.2:3b","ms":971,"left":0.4269,"width":51.7396},{"label":"chat llama3.2:3b","ms":896,"left":52.1792,"width":47.7588},{"label":"compare_evidence","ms":0,"left":99.9697,"width":0.0059},{"label":"validate_claim","ms":0,"left":99.9849,"width":0.006}],"audit":{"order_checks":0,"order_agreement":0,"recovered":0,"rejected":0,"held_back":0},"trace":"run-0021","calls":2,"tokens":468,"ms":1876,"mode":"local"},"authors":["Uber Engineering / queries","Uber Engineering / indexing"],"hosted":"run-0020","edition":"66"},{"id":"wrong-role","heading":"Did indexing fall by 200 ms?","note":"200 ms was the final value. The change was 50 ms. The reviewer withheld both passages for this claim.","input":{"claim":"Uber Eats cut p99 latency for indexing search suggestions by 200 ms.","a":"Uber's vector search benchmark started at 250 ms for p99 query latency. Tuning brought it below 120 ms.","b":"For Uber Eats, backend indexing of search suggestions took 250 ms at the 99th percentile before the change and 200 ms afterward."},"result":{"facts":{"a":{"result":"skip","role":"","initial":"","final":"","change":"","unit":"","bound":false,"reason":"unclear","restatement":""},"b":{"result":"skip","role":"","initial":"","final":"","change":"","unit":"","bound":false,"reason":"unclear","restatement":""}},"baseline":{"support":"b","baseline":"none","choice":"none","route":"conflict"},"support":"neither","choice":"none","calculated":[],"manual":[],"evidence":"neither","comparison":{"status":"skipped"},"route":"hold","lead":null,"review_revision":66,"lines":[{"label":"invoke_agent EchoProof","ms":4223,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.0057,"width":0.0014},{"label":"execute_tool read_passage","ms":0,"left":0.0107,"width":0.0014},{"label":"execute_tool check_change","ms":1,"left":0.0147,"width":0.024},{"label":"chat llama3.2:3b","ms":842,"left":0.0424,"width":19.9481},{"label":"chat llama3.2:3b","ms":904,"left":19.9956,"width":21.403},{"label":"chat llama3.2:3b","ms":1572,"left":41.4079,"width":37.2176},{"label":"chat llama3.2:3b","ms":901,"left":78.6308,"width":21.3433},{"label":"compare_evidence","ms":0,"left":99.9861,"width":0.0034},{"label":"validate_claim","ms":0,"left":99.9933,"width":0.0021}],"audit":{"order_checks":0,"order_agreement":0,"recovered":0,"rejected":0,"held_back":1},"trace":"run-0025","calls":4,"tokens":718,"ms":4223,"mode":"local"},"authors":["Uber Engineering / queries","Uber Engineering / indexing"],"hosted":"run-0023","edition":"66"},{"id":"index-before","heading":"Why did the old review stop?","note":"The reader selected B. The old check missed its wording. Each extra call selected the first position, so reversing the order changed the answer. The review ended on hold.","input":{"claim":"Uber Eats cut p99 latency for indexing search suggestions by 50 ms.","a":"Uber's vector search benchmark started at 250 ms for p99 query latency. Tuning brought it below 120 ms.","b":"For Uber Eats, backend indexing of search suggestions took 250 ms at the 99th percentile before the change and 200 ms afterward."},"result":{"facts":{"a":{"result":"skip","role":"","initial":"","final":"","change":"","unit":"","bound":false,"reason":"unclear","restatement":""},"b":{"result":"skip","role":"","initial":"","final":"","change":"","unit":"","bound":false,"reason":"unclear","restatement":""}},"baseline":{"support":"b","choice":"b","route":"inspect","baseline":"b"},"support":"neither","choice":"none","calculated":[],"manual":[],"evidence":"neither","comparison":{"status":"skipped"},"route":"hold","lead":{"side":"none","votes":{"status":"disagreement","forward":"a","reverse":"b"}},"review_revision":65,"lines":[{"label":"invoke_agent EchoProof","ms":11841,"left":0.0,"width":100.0},{"label":"execute_tool read_passage","ms":0,"left":0.0023,"width":0.0005},{"label":"execute_tool read_passage","ms":0,"left":0.0205,"width":0.0007},{"label":"execute_tool check_change","ms":1,"left":0.0224,"width":0.0069},{"label":"chat llama3.2:3b","ms":8240,"left":0.0307,"width":69.5831},{"label":"chat llama3.2:3b","ms":896,"left":69.6167,"width":7.5673},{"label":"compare_evidence","ms":0,"left":77.1863,"width":0.0007},{"label":"execute_tool extract_relation","ms":2,"left":77.188,"width":0.0197},{"label":"chat llama3.2:3b / review lead","ms":1730,"left":77.209,"width":14.6062},{"label":"chat llama3.2:3b / review lead","ms":968,"left":91.8181,"width":8.1747},{"label":"validate_claim","ms":0,"left":99.9951,"width":0.001}],"audit":{"order_checks":0,"order_agreement":0,"recovered":0,"rejected":1,"held_back":1},"trace":"run-0024","calls":4,"tokens":752,"ms":11841,"mode":"local"},"authors":["Uber Engineering / queries","Uber Engineering / indexing"],"hosted":"run-0022","edition":"65"}]</script>
+<script src="history-data.js"></script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const offline=false;
+const live=!offline && location.protocol==='http:' && ['localhost','127.0.0.1'].includes(location.hostname);
+const examples=JSON.parse(byId('records').textContent);
+const fields=['claim','a','b'];
+const recent=JSON.parse(byId('pairedRecords').textContent);
+const buttons=examples.map((_,i)=>byId('ex'+i)).concat(recent.map((_,i)=>byId('new'+i)));
+let pending=false,activeRecording=null;
+const write=(k,v)=>{byId(k).textContent=v};
+const name=k=>({a:'A',b:'B',both:'A + B',neither:'Neither',none:'None'}[k]||'Unknown');
+const el=(tag,c,t)=>{const a=document.createElement(tag);a.className=c;a.textContent=t;return a};
+const reason={review:'Wording needs review.',arithmetic:'The numbers or direction differ.',unclear:'No single measurement verified.',scope:'The claim omits a condition or describes a different population.',metric:'The measured subject differs.',multiple:'More than one measurement needs review.',matches:'Subject and value match.'};
+function fact(k,f){
+ const row=el('div','fact',''), top=el('div','line','');
+ top.append(el('small','','Passage '+k.toUpperCase()),el('span',f.bound?'match':'stamp',reason[f.reason]||'Needs review.'));
+ row.append(top);
+ if(f.equation){
+   row.append(el('div','numeral',f.equation));
+   row.append(el('p','sub',f.reader_bound?'The reader confirmed one candidate. Check the source scope before quoting.':f.bound?'The checked quantities match the claim.':f.format==='aligned'?'The numbers fit. The operation or conditions still need a manual check.':f.format==='stated'?'The stated quantity fits, but the wording still needs review.':'The calculation works. The passage still needs review.'));
+ }else if(f.role==='within'){
+   row.append(el('div','numeral','Within '+f.final+' seconds'));
+   row.append(el('p','sub',f.format==='detection'?'Detection window':'Recovery window'));
+ }else if(f.range){
+   row.append(el('div','numeral',f.range+' '+f.unit+' → '+f.final+' '+f.unit));
+   row.append(el('p','sub','Checking the final value only. The starting range has no single change.'));
+ }else if(f.initial && f.final && f.unit){
+   const basis=f.item?' per '+f.item:'';
+   const pct=f.format==='percent',delta=pct?'percentage points':f.unit;
+   row.append(el('div','numeral',f.initial+(pct?'%':'')+' → '+f.final+(pct?'%':' '+f.unit)+basis));
+   if(f.workload)row.append(el('p','sub','Batch size · '+f.workload));
+   row.append(el('span','sub','Absolute change of '+f.change+' '+delta+basis+' · checking '+(f.role==='by'?'the change':'the final value')));
+ }
+ byId('facts').append(row);
+}
+function trace(o,lines,attr){
+ write('count','Local trace · '+o.calls+' model calls · '+o.tokens+' tokens · '+(o.ms/1000).toFixed(2)+' s');
+ write('trace',o.trace);
+ byId('spans').replaceChildren();
+ for(const s of lines||[]){
+   const li=el('li','',''),bar=el('div','track',''),fill=el('i','','');
+   fill.style.left=s.left+'%';fill.style.width=s.width+'%';bar.append(fill);
+   li.append(el('code','',s.label),bar,el('em','',s.ms+' ms'));
+   byId('spans').append(li);
+ }
+ const audit=o.audit;
+ const detail=audit?['order_checks','order_agreement','recovered','rejected','held_back'].map(k=>'echo.'+k+' = '+audit[k]).concat(o.route?['echo.review_route = '+o.route,'echo.review_leads = '+Number(['a','b'].includes(o.lead?.side))]:[]).join(' · '):'';
+ const d=o.decision;
+ const extra=d?[...(d.gate?['echo.evidence_gate = '+d.gate,'echo.avoided_checks = '+d.avoided_checks]:[]),'echo.alignment = '+(d.alignment||'skipped'),'echo.rank_checks = '+(d.rank_checks||[]).length,'echo.reader_pick = '+d.reader,'echo.semantic_pick = '+d.semantic_pick,'echo.final_pick = '+o.choice,'echo.decision_reason = '+d.reason,'echo.disagreement = '+Number(d.disagreement),'echo.calculation_preserved = '+Number(d.preserved),'echo.quantity_anchors = '+(d.citation?.quantities?.length||0)]:[];
+ write('attr',attr||[detail,...extra].filter(Boolean).join(' · ')||'No detailed spans in this recording.');
+}
+function reviewReason(o){
+ const votes={confirmed:'confirmed twice',disagreement:'inconsistent votes',weak:'narrow margin',unscored:'incomplete vote'};
+ if(o.route==='calculation')return 'calculation only';
+ if(o.lead?.votes?.status)return votes[o.lead.votes.status]||'lead reviewed';
+ if(o.baseline.route==='conflict')return 'conflicting readings';
+ if(o.baseline.route==='incomplete')return 'incomplete second reading';
+ if(o.baseline.route==='recovered')return 'second reading agreed';
+ if(o.route==='joint'&&o.facts[o.choice]?.reader_bound)return 'reader and calculation agree';
+ return votes[o.comparison?.status]||'no order comparison';
+}
+function comparisonNote(o){
+ const sameInput=r=>r&&fields.every(k=>r.input[k]===byId(k).value.trim());
+ const rec=activeRecording?.edition&&sameInput(activeRecording)?activeRecording:recent.find(r=>r.id!=='index-before'&&sameInput(r));
+ if(!rec)return '';
+ const saved=rec.result;
+ const outcome=v=>v.choice==='none'?'hold':'inspect '+name(v.choice);
+ const agree=o.choice===saved.choice;
+ const why=reviewReason(o),before=reviewReason(saved);
+ const msg=agree?'Same decision as the saved run.':'Decision changed. Check both passages before using this result.';
+ const detail=outcome(saved)===outcome(o)&&before===why?'':' Saved run · '+outcome(saved)+' ('+before+'). New run · '+outcome(o)+' ('+why+').';
+ return msg+detail+' Saved trace '+saved.trace.slice(0,8)+'.';
+}
+const verdictReason={
+ verified_only:['Verified calculation','Only one passage independently matches the measurement. Check the source before quoting it.'],
+ reader_link:['Wording confirmed','A reading linked the wording to the measurement. The calculation independently checked the quantity.'],
+ order_match:['Both orders agree','The reviewer selected the same passage in both orders. Its measurement also checks out.'],
+ joint_match:['Reader and checks agree','The text and the verified measurement point to the same passage.'],
+ multiple:['Multiple candidates','More than one passage could fit. Narrow the claim before choosing a source.'],
+ reader_uncertain:['Wording unresolved','The reviewer could not confirm one passage reliably. Check the wording and the measurement together.'],
+ scope_unverified:['Scope unresolved','The arithmetic fits, but the metric or population could differ. Check the conditions before citing the result.'],
+ quantity_mismatch:['Measurement mismatch','Check the units, direction and whether the claim states the final value or the amount of change.'],
+ insufficient:['Insufficient evidence','Neither passage supplied enough verified evidence. Check the original report.']
+};
+function showManualReview(o){
+ const box=byId('reviewCard');box.hidden=true;
+ if(o.choice!=='none'||!o.decision)return;
+ const sides=['a','b'];
+ const candidates=sides.filter(k=>o.facts[k].bound||o.facts[k].requires_reader||o.facts[k].pool);
+ const rule=candidates.length===1?candidates[0]:'';
+ const ai=sides.includes(o.decision.reader)?o.decision.reader:'';
+ const split=candidates.length>1||!!(ai&&rule&&ai!==rule);
+ if(!split&&!rule&&!ai)return;
+ const key=split?'':(rule||ai),fact=key&&o.facts[key];
+ const label=split?'Compare both passages':rule&&ai?'Both checks point to '+name(key):rule?'Quantity lead · '+name(key):'AI lead only · '+name(key);
+ const tip=split?'The checks left competing readings. Verify the subject and measurement in each passage.':
+    ai&&!rule?'The reader pointed here, but the checks could not verify the quantity in context. Recalculate it and check the population.':
+    rule&&!ai?'One passage fits the numbers. Confirm it measures the same operation under the same conditions.':
+    'The initial reading and quantity check agree. A further check was inconclusive. Confirm the metric and conditions against the report.';
+ write('reviewTarget',label);
+ write('reviewWhy',tip+' Keep this claim out of the release note until verified.');
+ write('reviewCalc',fact?.equation||'');
+ box.hidden=false
+}
+function showPath(o,saved){
+ const d=!saved&&o.decision,quoted=byId('quoteText'),box=byId('anchorBox'),yes=k=>k==='a'||k==='b';
+ byId('decisionPath').hidden=!d;box.hidden=true;quoted.replaceChildren();
+ write('readCaption',d?'AI choice':'First review');
+ write('resultCaption',d?'Decision':'Joint support');
+ byId('reviewCard').hidden=true;if(!d)return;
+ showManualReview(o);
+ let [label,explanation]=verdictReason[d.reason]||['Review needed','Check the passages and the supporting measurement.'];
+ const picked=yes(o.choice);
+ const stated=picked&&o.facts[o.choice]?.format==='stated';
+ if(stated&&d.reason==='verified_only'){label='Reported value verified';explanation='Only one passage states the matching value and conditions. Check the original report before quoting.'}
+ if(stated&&d.reason==='reader_link')explanation='The reader matched the wording. The checks confirmed the stated quantity and its role.';
+ write('badge',d.preserved?(stated?'Reported value preserved':'Calculation preserved'):label);
+ write('explain',d.preserved&&!stated?'A verified calculation resolved the initial hold. Check the context before citing this passage.':explanation);
+ write('raw',yes(d.reader)?name(d.reader):'No pick');
+ write('rule',yes(d.verified)?name(d.verified):'No single match');
+ write('result',picked?'Inspect '+name(o.choice):'Hold');
+ if(picked)write('decision','Inspect passage '+name(o.choice));
+ else if(!['weak','disagreement','unscored'].includes(o.comparison?.status))write('decision',d.reason==='multiple'?'No unique match':'On hold');
+ const notes=[];
+ if(d.gate==='joined')notes.push('The reader and the only matching measurement point to the same passage. No extra wording check ran.');
+ else if(d.gate==='exact')notes.push('One passage matches the quantity, units and scope under the calculation rules. This check can resolve a hold without another model vote.');
+ else if(d.gate==='blocked')notes.push('The measurement alone is insufficient. Verify the wording and scope before citing a passage.');
+ else if(d.rank_checks?.length===2){
+   const [ab,ba]=d.rank_checks;
+   const votes=d.rank_checks.map(r=>r.order.toUpperCase()+' → '+(yes(r.side)?name(r.side):'unscored'));
+   const state=d.alignment==='match'?'Both readings favor the checked passage.':d.alignment==='different'?'Both readings favor the other passage.':!yes(ab.side)||!yes(ba.side)?'A reading was incomplete.':ab.side!==ba.side?'The order changed the answer.':'At least one score margin was too small.';
+   notes.push('With measurements hidden, '+votes.join(' · ')+'. '+state);
+ }else if(yes(d.semantic_pick))notes.push('With numbers masked, the wording check selected passage '+name(d.semantic_pick)+'.');
+ else if(d.semantic_pick==='none')notes.push('The wording check found no reliable match with numbers masked.');
+ else if(d.reason==='reader_link')notes.push('The initial reader confirmed the wording without a separate masked check.');
+ if(d.disagreement&&!byId('orderNote').textContent)notes.push('The readings or the final choice differed. Compare the original passages.');
+ const line=byId('semanticNote');line.hidden=!notes.length;line.textContent=notes.join(' ');
+ const ref=d.citation;
+ if(!yes(ref?.side)||ref.side!==(picked?o.choice:d.reader)||!Array.isArray(ref.quantities)||!ref.quantities.length)return;
+ const text=Array.from(byId(ref.side).value.trim()),parts=[];
+ let i=0;
+ for(const q of ref.quantities){
+   if(!q||!Number.isInteger(q.start)||!Number.isInteger(q.end)||q.start<i||q.end<=q.start||q.end>text.length||text.slice(q.start,q.end).join('')!==q.text)return;
+   parts.push(el('span','',text.slice(i,q.start).join('')),el('mark','',q.text));
+   i=q.end;
+ }
+ parts.push(el('span','',text.slice(i).join('')));
+ quoted.append(...parts);
+ write('anchorTitle',(picked?'Evidence':'Reader suggestion held back')+' · Passage '+name(ref.side));
+ box.hidden=false;
+}
+function draw(o,saved){
+ write('runDiff',saved?'':comparisonNote(o));
+ const valid=['a','b'].filter(k=>o.facts[k].bound);
+ const rules=valid.filter(k=>!o.facts[k].reader_bound);
+ const manual=o.manual||[];
+ write('current',byId('claim').value.trim());
+ byId('flag').hidden=!manual.length;
+ write('flag',manual.length?'Rules only · '+manual.map(name).join(' + ')+'. Verify the calculation yourself. The model did not confirm this evidence.':'');
+ const actionable=o.choice!=='none';
+ const order=o.comparison?.status;
+ const picked=valid.length===1?valid[0]:null;
+ const source=byId('sourceCheck');source.replaceChildren();
+ if(picked&&!actionable){
+  const f=o.facts[picked],by=f.role==='by';
+  source.append(el('strong','','Calculation matches '+name(picked)+' · verify manually'));
+  const units=f.unit+(f.item?' per '+f.item:'')+(f.workload?' · '+f.workload:'');
+  const value=f.equation||(f.role==='within'?'Within '+f.final+' seconds':f.format==='percent'&&!by?'Final value of '+f.final+'%':by?'Absolute change of '+f.change+' '+units:'Final value of '+f.final+' '+units);
+  source.append(el('span','',value));
+ }
+ const orderText=order==='confirmed'?'The same source was selected twice.':order==='disagreement'?'The comparison did not consistently support the matching passage.':order==='weak'?'Both votes pointed to the same passage but the score margin was too small.':order==='unscored'?'A vote was incomplete.':'';
+ write('orderNote',orderText?'A then B → '+name(o.comparison.forward)+'  ·  B then A → '+name(o.comparison.reverse)+'. '+orderText:'');
+ byId('card').className=actionable?'proof':'proof hold';
+ write('kind',saved?.edition?'Recorded · v'+saved.edition:saved?'Recorded locally':'New local run');
+ write('raw',name(o.baseline.support));write('rule',rules.length?rules.join(' + ').toUpperCase():'Neither');write('result',name(o.support));
+ write('badge',manual.length?'Rules only':actionable?'Inspect source':o.support==='neither'?'Held back':'Manual review');
+ write('decision',manual.length?'Check the calculation':actionable?'Check passage '+name(o.choice):o.support==='neither'?'No source recommended':'Review the calculation');
+ const why=manual.length?'The measured subject and values match literally. No source was recommended.':actionable?'The reader and measurement check agree. Verify the surrounding context before citing this source.':
+   o.calculated.length?'A second reading supports the calculated change. Check it against the original numbers before citing it.':
+   o.support!=='neither'?'Support alone did not establish a unique recommendation. Review both passages.':
+   valid.length?'The rules found a match the model did not confirm. Inspect the arithmetic manually.':'Neither passage cleared every check. Review the subject, direction and units.';
+ if(order==='confirmed')write('badge','Confirmed in both orders');
+ if(!actionable&&picked&&!manual.length)write('decision','Recommendation withheld');
+ const held=order==='disagreement'?'The model changed its selection or disagreed with the calculation. Check the original passages.':order==='weak'||order==='unscored'?'The model comparison was inconclusive. Use the original measurement to check the claim.':picked&&!actionable&&!manual.length?'One passage matches the numbers. The model did not establish a reliable choice.':null;
+ const explanation=order==='confirmed'?'Only one passage matches the subject, direction and quantity. Llama selected it in both orders. Check the original source before citing it.':held||why;
+ write('explain',saved?saved.note:explanation);
+ if(saved?.id==='index-before')write('orderNote','Follow-up calls picked A then B when the order was reversed.');
+ if(!orderText&&o.baseline.route==='conflict')write('orderNote','The first and second readings disagreed.'+(actionable?'':' The claim stays on hold.'));
+ if(actionable&&o.facts[o.choice]?.reader_bound){
+   write('badge','Reader + calculation');
+   if(saved?.id==='index-after')write('explain','B says “backend indexing”. The rules verified p99 and the drop of 250 ms − 200 ms = 50 ms, but needed Llama to confirm the passage. Check the workload before citing it.');
+   if(!saved)write('explain','The model matched the wording. The checks confirmed the direction, units and amount. Verify that the workload in the report is the one you mean.');
+ }
+ if(!saved&&o.route==='calculation'){
+   write('badge','Calculation only');
+   write('decision','Inspect passage '+name(o.choice));
+   write('explain','One passage matches the stated subject, units and values. The model did not confirm this selection. Read the original before citing it.');
+   write('flag','');byId('flag').hidden=true;
+ }else if(!saved&&!actionable&&!valid.length){
+   const lead=o.lead,hasLead=lead&&['a','b'].includes(lead.side);
+   const clear=['a','b'].every(k=>o.facts[k].reason==='arithmetic');
+   write('badge','On hold');
+   write('decision',clear?'The values differ':'No verified match');
+   write('explain',clear?'Check the amounts, direction and units in each passage.':'The checks could not establish a match. Missing context or unfamiliar wording can leave a claim open.');
+   if(lead?.side==='none'){
+     write('orderNote',lead.votes.status==='disagreement'?'The two reading orders did not agree on the numerical lead. No passage was selected.':'The additional comparison was inconclusive. No passage was selected.');
+   }
+   if(hasLead){
+     source.append(el('strong','','Review lead · passage '+name(lead.side)),el('strong','',lead.check),el('span','',lead.reason));
+     write('orderNote','Llama picked this lead in both orders. The claim is still on hold.');
+   }
+ }
+ showPath(o,saved);
+ byId('facts').replaceChildren();for(const k of ['a','b'])fact(k,o.facts[k]);
+ trace(o,saved?.lines||o.lines,saved?.attr);
+ byId('output').hidden=false;
+}
+const prompts={
+ 'index-before':'On hold. Llama first picked B. Both follow-ups chose the first position, so swapping A and B changed the answer.',
+ 'index-after':'Review passage B. Llama picked B and the p99 check verified the 50 ms drop. No follow-up calls were needed.',
+ 'wrong-role':'On hold. The claim confuses the final value with the change. The two readings disagreed.'
+};
+function showCase(x){
+ const isIndex=Boolean(x&&prompts[x.id]),control=x?.id==='wrong-role';
+ byId('case66').className=isIndex?'':'compact';
+ byId('intro').hidden=!isIndex;
+ byId('caseIntro').hidden=!isIndex;
+ byId('caseEvidence').hidden=!isIndex;
+ byId('savedPair').hidden=!isIndex||control;
+ byId('controlMath').hidden=!control;
+ byId('beforeRow').setAttribute('aria-current',String(x?.id==='index-before'));
+ byId('afterRow').setAttribute('aria-current',String(x?.id==='index-after'));
+ write('controlUsage',control?x.result.calls+' calls · '+x.result.tokens+' tokens in this local replay':'');
+ byId('summary66').replaceChildren();
+ if(isIndex)showSummary(prompts[x.id],'Inspect the saved run');
+}
+function showSummary(text,label){
+ const dest=el('a','',label+' \u2193');dest.href='#card';
+ byId('summary66').replaceChildren(el('span','',text+' '),dest);
+}
+function hint(x){
+ if(!live)return 'Explore twelve saved runs. Run the local server to check your own text.';
+ return x?.id==='index-before'?'This recording uses v65. Run the current reviewer locally to compare its decision with the original.':'Edit the text and run your local Ollama model. Use two different, single-line excerpts.';
+}
+function choose(i){
+ if(pending)return;
+ const x=examples[i]||recent[i-examples.length];
+ activeRecording=x;
+ showCase(x);
+ if(x.edition)byId('otherExamples').open=false;
+ write('hint',hint(x));
+ byId('tracePanel').open=false;
+ write('heading',x.heading|| (i<3?'Did it drop by 15 seconds, or to 15?':i===3?'Do the units agree?':i===4?'What counts as one item?':'Was the same batch measured?'));
+ fields.forEach(k=>{byId(k).value=x.input[k]});
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ write('authorA',x.authors[0]);write('authorB',x.authors[1]);write('status','');
+ write('stamp',x.edition?'Saved locally · v'+x.edition+' · '+x.result.trace.slice(0,8)+' · 26 December 2026':x.heading?'Saved local run · '+x.result.trace.slice(0,8)+' · 25 December 2026':'');
+ draw(x.result,x);
+}
+function clearResult(){
+ byId('decisionPath').hidden=true;byId('quoteText').replaceChildren();
+ byId('summary66').replaceChildren();
+ byId('tracePanel').open=false;
+ write('runDiff','');
+ write('stamp','');
+ byId('output').hidden=true;
+}
+function dirty(){
+ if(pending)return;
+ activeRecording=null;
+ showCase(null);
+ clearResult();
+ write('hint',hint());write('heading','What changed?');
+ buttons.forEach(b=>b.setAttribute('aria-pressed','false'));
+ write('authorA','');write('authorB','');write('status','Text changed. Run again to check this version.');
+}
+byId('back').hidden=offline;
+byId('submit').hidden=!live;
+write('mode',live?'Runs locally':'Saved runs');
+fields.forEach(k=>{byId(k).readOnly=!live;byId(k).oninput=dirty});
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+byId('check').onsubmit=async ev=>{
+ ev.preventDefault();if(!live||pending)return;
+ const body=Object.fromEntries(fields.map(k=>[k,byId(k).value.trim()]));
+ clearResult();pending=true;
+ fields.forEach(k=>byId(k).readOnly=true);
+ [...buttons,byId('submit')].forEach(b=>b.disabled=true);
+ write('status','Checking both passages with Llama 3.2. The first run may take a minute.');
+ try{
+  const res=await fetch('/api/measure',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',redirect:'error',signal:AbortSignal.timeout(255000)});
+  if(!res.ok)throw new Error(String(res.status));
+  const result=await res.json();if(result.mode!=='local'||!/^[a-f0-9]{32}$/.test(result.trace)||!result.audit||!Array.isArray(result.lines)||!result.lines.length||!['a','b','none'].includes(result.choice))throw new Error();
+  draw(result);
+  if(activeRecording?.edition&&fields.every(k=>activeRecording.input[k]===body[k])){
+    const message=result.choice==='none'?'New local review on hold.':'New local review recommends passage '+name(result.choice)+'.';
+    showSummary(message+' '+result.calls+' calls · '+result.tokens+' tokens.','Inspect this local run');
+  }
+  write('status','Local review complete.');write('stamp','New local trace · '+result.trace.slice(0,8)+(result.review_revision===741?' · v74.1':''));
+  if(typeof window!=='undefined'&&window.matchMedia('(max-width:800px)').matches)byId('card').scrollIntoView({block:'start'});
+ }catch(err){
+  byId('output').hidden=true;write('stamp','');
+  write('status',err.message==='422'?'Use two distinct, short single-line excerpts and one claim.':err.message==='409'?'A local review is already running. Try again shortly.':'Local review unavailable. Check that Ollama has llama3.2:3b, or select a recorded example.');
+ }finally{
+  pending=false;fields.forEach(k=>byId(k).readOnly=false);[...buttons,byId('submit')].forEach(b=>b.disabled=false);
+ }
+};
+function openRecording(){
+ if(location.hash.startsWith('#review-')){
+   const id=location.hash.slice(8);
+   const item=[...(window.EP_HISTORY||[]),...(window.EP_TRIAL||[])].find(c=>c.id===id);
+   if(item){
+     fields.forEach(k=>{byId(k).value=item[k]});dirty();
+     write('heading','Check the same evidence');
+     const run=item.runs?.at(-1),choice=item.final??run?.choice;
+     if(run){
+       const outcome=['a','b'].includes(choice)?'Inspect '+choice.toUpperCase():'Hold';
+       write('stamp','Saved '+run.version+' · '+outcome+' · Trace '+run.trace.slice(0,8));
+     }
+     write('status',live?'Passages loaded. Select Run locally for a new trace.':'Passages loaded from decision history. Read-only replay.');
+     write('hint',live?'Only the claim and two passages go to the local reviewer. You can edit any field.':'Use Back to return to the comparison. Open the local app to edit the text and run a new review.');
+     return;
+   }
+   fields.forEach(k=>{byId(k).value=''});dirty();
+   write('heading','Saved claim unavailable');
+   write('hint','Choose a recorded example or open Decision history in the same folder.');
+   write('status','This link does not match an available recording.');
+   return;
+ }
+
+ const target=location.hash==='#control'?'wrong-role':location.hash==='#before'?'index-before':'index-after';
+ choose(examples.length+recent.findIndex(x=>x.id===target));
+}
+openRecording();
+window.addEventListener?.('hashchange',()=>{
+ if((location.hash.startsWith('#review-')||['#before','#latency','#control'].includes(location.hash))&&!pending){
+   openRecording();
+   byId('heading').scrollIntoView({block:'start'});
+ }
+});
+</script>
+</body></html>

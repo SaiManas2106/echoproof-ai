@@ -1,0 +1,39 @@
+{
+  "id": "holdout-b",
+  "title": "Signpost memory at peak",
+  "scope": "exact",
+  "claim": "Signpost 6 used 12% less peak memory than Signpost 5.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "UI Quarterly",
+      "url": "https://ui-quarterly.example/results",
+      "text": "We found the claim of 12% lower peak memory on Signpost 6 compared with Signpost 5 in an unsigned vendor slide. No methods are given.",
+      "links": []
+    },
+    {
+      "id": "p2",
+      "publisher": "Stack Review",
+      "url": "https://stack-review.example/results",
+      "text": "Stack Review sources the 12% figure for lower peak memory in Signpost 6 relative to Signpost 5 from UI Quarterly.",
+      "links": [
+        "p1"
+      ]
+    },
+    {
+      "id": "p3",
+      "publisher": "Sleet Lab",
+      "url": "https://sleet-lab.example/results",
+      "text": "Our team benchmarked Signpost 5 against Signpost 4 on a 16 GB laptop. Peak memory fell by 12% in version 5.",
+      "links": []
+    },
+    {
+      "id": "p4",
+      "publisher": "Juniper Lab",
+      "url": "https://juniper-lab.example/results",
+      "text": "For task J, we sampled steady-state resident memory every second. Mean memory usage in Signpost 6 was 12% below Signpost 5. We did not record peak usage.",
+      "links": []
+    }
+  ]
+}

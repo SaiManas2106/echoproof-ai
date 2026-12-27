@@ -1,0 +1,41 @@
+{
+  "id": "mixed",
+  "title": "One article, two experiments",
+  "scope": "direction",
+  "claim": "Flux 4 processed more images per second than Flux 3.",
+  "kind": "synthetic",
+  "passages": [
+    {
+      "id": "p1",
+      "publisher": "Lab Digest",
+      "url": "https://lab-digest.example/results",
+      "text": "Lab Digest cites Harbor Lab's figures showing that Flux 4 processed more images per second than Flux 3.",
+      "links": [
+        "p3"
+      ]
+    },
+    {
+      "id": "p2",
+      "publisher": "Lab Digest",
+      "url": "https://lab-digest.example/results",
+      "text": "We ran our own photo set D on a separate workstation. Flux 4 processed 88 images per second, up from 80 in Flux 3.",
+      "links": []
+    },
+    {
+      "id": "p3",
+      "publisher": "Harbor Lab",
+      "url": "https://harbor-lab.example/results",
+      "text": "We measured throughput on a server with our microscopy set H. Flux 4 processed 120 images per second versus 100 for Flux 3.",
+      "links": []
+    },
+    {
+      "id": "p4",
+      "publisher": "Photo Bulletin",
+      "url": "https://photo-bulletin.example/results",
+      "text": "Photo Bulletin quotes the 88 versus 80 images per second result for Flux 4 and Flux 3 from Lab Digest's workstation tests.",
+      "links": [
+        "p2"
+      ]
+    }
+  ]
+}
