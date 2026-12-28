@@ -1,12 +1,14 @@
 """ASGI, isolation, arithmetic, abstention and actual Sentry envelope checks."""
 
+import asyncio
+
 import httpx
 import pytest
 from sentry_sdk.transport import HttpTransport
 
 from echoproof import measurement as m
 from echoproof import reader, telemetry
-from echoproof.api import app
+from echoproof.api import app, busy
 
 REPORT = "Page render time fell from 2 seconds to 200 ms."
 FOIL = "Query execution time fell from 2 seconds to 200 ms."
@@ -149,6 +151,55 @@ async def test_api_security_and_recovery(monkeypatch):
         assert reply.status_code == 200
         assert reply.json()["mode"] == "local" and reply.json()["choice"] == "a"
         assert "sdk" not in reply.json()
+
+
+async def test_measure_cancellation_rejects_overlap_then_allows_retry(monkeypatch):
+    started = asyncio.Event()
+    cancelled = asyncio.Event()
+    calls = 0
+
+    async def blocked_read(prompt, text, phase):
+        nonlocal calls
+        calls += 1
+        started.set()
+        try:
+            await asyncio.Event().wait()  # Only cancellation can unblock this read.
+        except asyncio.CancelledError:
+            cancelled.set()
+            raise
+
+    monkeypatch.setattr(reader, "read", blocked_read)
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://testserver"
+    ) as client:
+
+        async def measure():
+            return await client.post("/api/measure", json=PAIR.model_dump())
+
+        active = asyncio.create_task(measure())
+        try:
+            await asyncio.wait_for(started.wait(), timeout=3)
+            assert busy.locked()
+            overlap = await asyncio.wait_for(measure(), timeout=3)
+            assert overlap.status_code == 409
+            assert calls == 1
+            assert not active.done()
+
+            active.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await asyncio.wait_for(active, timeout=3)
+        finally:
+            if not active.done():
+                active.cancel()
+                await asyncio.gather(active, return_exceptions=True)
+
+        assert cancelled.is_set()
+        assert not busy.locked()
+        mock(monkeypatch, [True, False])
+        retry = await asyncio.wait_for(measure(), timeout=3)
+        assert retry.status_code == 200
+        assert retry.json()["mode"] == "local"
+        assert retry.json()["choice"] == "a"
 
 
 async def test_measurement_envelope_never_sends_evidence(monkeypatch):
