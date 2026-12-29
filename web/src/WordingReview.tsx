@@ -143,7 +143,7 @@ function SourceEvidence({ entry }: { entry: Wording["checks"][number] }) {
 }
 
 export function WordingReview({ item, run, review, onReview }: Props) {
-  const { busy, error, trigger, check, cancel } = useLocalCheck(
+  const { busy, waiting, error, trigger, check, cancel } = useLocalCheck(
     item,
     "/api/review",
     matchesPacket,
@@ -183,7 +183,8 @@ export function WordingReview({ item, run, review, onReview }: Props) {
           type="button"
           className="quiet"
           ref={trigger}
-          aria-disabled={busy}
+          disabled={waiting && !review}
+          aria-disabled={busy || (waiting && !review)}
           aria-expanded={review ? open : undefined}
           aria-controls={review ? "wording-results" : undefined}
           onClick={review ? () => setOpen(!open) : check}

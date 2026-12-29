@@ -82,6 +82,14 @@ The proof command runs the original question with the baseline and verifier, the
 
 If live mode is unavailable, check `ollama list` for the exact tag and open [API health](http://127.0.0.1:8037/api/health) while the app is running. The model endpoint is fixed to loopback. Set `ECHOPROOF_PORT` only if you changed Ollama's default port of 11434. Stop the local app with Ctrl+C.
 
+### Busy requests and disconnects
+
+Run the local server with one worker. The five investigation endpoints share one slot per process. While the slot is busy, another valid request gets HTTP 409 with `Retry-After: 2`. Wait at least two seconds before trying again. The current investigation may still be running when the countdown ends. The UI never resubmits your evidence automatically.
+
+When the server detects a disconnect, it cancels the investigation and waits up to five seconds for cleanup. If cleanup stalls, EchoProof asks the task to stop once more and records a warning and a local Sentry SDK span called `cleanup_timeout`. While that task is still running, new investigations get HTTP 503 with `Retry-After: 2`. The slot becomes available automatically when the old task exits. If it never exits, restart the local server. An ordinary model failure returns 503 without the retry hint.
+
+Run `python -m pytest -q tests/test_disconnect.py` to exercise the [socket and recovery tests](tests/test_disconnect.py) with a controlled local model endpoint.
+
 ## How it works
 
 1. [Llama 3.2 3B](echoproof/model.py) proposes the original experiment behind each report. A schema checks the proposed IDs.
@@ -109,6 +117,8 @@ npm ci
 npm test
 npm run build
 ```
+
+To test countdowns and manual retries in the bundled pages, run `npm run test:retry` from `web`. If Playwright's Chromium is missing, install it with `npx playwright install chromium`. These browser tests use simulated API responses and do not call Ollama.
 
 ### Have a benchmark that trips it up?
 

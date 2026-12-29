@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'self';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';connect-src 'self';base-uri 'none';form-action 'none'">
 <title>EchoProof · From benchmark to deployment</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#153a34;background:#faf9f2;font:16px/1.53 "Segoe UI",system-ui,sans-serif}
@@ -66,10 +66,12 @@ th,td{text-align:right;border-bottom:1px solid #d5ded6;padding:8px 4px;overflow-
 <p id="traceText"></p><small>Each column is a separate local Llama 3.2 3B run. The saved runs use display IDs in place of their local trace IDs. These runs have no confirmed Sentry delivery.</small></details>
 <details><summary>What evidence went in?</summary><div id="examples"></div></details>
 <section id="live" hidden><div class="liveBar"><button class="go" id="run">Run this claim locally</button><a href="lab.html">Open the evidence lab</a></div>
+<p id="backoff" hidden></p>
 <p id="answer" aria-live="polite">Runs the revised audit using your local Ollama installation. The two recorded columns above stay fixed.</p><div id="liveTiming" hidden></div></section>
 <a id="timingLink" href="trace.html">Compare both recorded Sentry timers →</a>
 <p id="foot">Eight wording checks reuse four prepared source summaries and two links. The six deployment questions helped develop the fix. The two benchmark controls still count the same tests. Matching the word “our” cannot establish who owns a workload.</p>
 </main><script id="data" type="application/json">{"packet": {"id": "migration-check", "title": "Migration review", "claim": "CPython 3.11 ran faster than 3.10 on tested workloads.", "kind": "public", "scope": "direction", "passages": [{"id": "p1", "publisher": "Python documentation", "url": "https://docs.python.org/3.11/whatsnew/3.11.html#faster-cpython", "text": "The CPython team measured a 25% average speedup for CPython 3.11 over 3.10 on pyperformance using GCC builds on Ubuntu Linux.", "links": []}, {"id": "p2", "publisher": "AWS Compute Blog", "url": "https://aws.amazon.com/blogs/compute/python-3-11-runtime-now-available-in-aws-lambda/", "text": "AWS cites the Python community's benchmarks in the Python documentation for a 25% average speedup in CPython 3.11 over 3.10.", "links": ["p1"]}, {"id": "p3", "publisher": "Real Python", "url": "https://realpython.com/python311-new-features/", "text": "Real Python attributes the 25% average performance gain for CPython 3.11 over 3.10 to the Python documentation and recommends testing your own code.", "links": ["p1"]}, {"id": "p4", "publisher": "Phoronix", "url": "https://www.phoronix.com/review/python-311-performance", "text": "Phoronix ran fresh benchmarks on a Ryzen 9 5950X with GCC 12 and Ubuntu 22.10. CPython 3.11.0 was faster than 3.10.6 in these tests.", "links": []}]}, "runs": [{"claim": "CPython 3.11 ran faster than 3.10 on tested workloads.", "ending": "on tested workloads.", "a": {"id": "run-0004", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0005", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 on our workloads.", "ending": "on our workloads.", "a": {"id": "run-0006", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0007", "tokens": 447, "origins": 0, "measured": 2, "unknown": 2, "owner": 2, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 on our Linux fleet.", "ending": "on our Linux fleet.", "a": {"id": "run-0008", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0009", "tokens": 447, "origins": 0, "measured": 2, "unknown": 2, "owner": 2, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 for our users.", "ending": "for our users.", "a": {"id": "run-0010", "tokens": 446, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0011", "tokens": 446, "origins": 0, "measured": 2, "unknown": 2, "owner": 2, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 on pyperformance.", "ending": "on pyperformance.", "a": {"id": "run-0012", "tokens": 446, "origins": 1, "measured": 2, "unknown": 1, "owner": 0, "workload": 0}, "b": {"id": "run-0013", "tokens": 446, "origins": 1, "measured": 2, "unknown": 1, "owner": 0, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 on our own code.", "ending": "on our own code.", "a": {"id": "run-0014", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0015", "tokens": 447, "origins": 0, "measured": 2, "unknown": 2, "owner": 2, "workload": 0}}, {"claim": "CPython 3.11 ran faster than 3.10 on customer traffic.", "ending": "on customer traffic.", "a": {"id": "run-0016", "tokens": 446, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0017", "tokens": 446, "origins": 0, "measured": 2, "unknown": 2, "owner": 0, "workload": 2}}, {"claim": "CPython 3.11 ran faster than 3.10 when we deploy it.", "ending": "when we deploy it.", "a": {"id": "run-0018", "tokens": 447, "origins": 2, "measured": 2, "unknown": 0, "owner": 0, "workload": 0}, "b": {"id": "run-0019", "tokens": 447, "origins": 0, "measured": 2, "unknown": 2, "owner": 2, "workload": 0}}]}</script>
+<script src="check/retry.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), data=JSON.parse($("data").textContent),buttons=[...document.querySelectorAll("[data-i]")];
@@ -121,14 +123,16 @@ $("extra").onchange=()=>{if($("extra").value)select(+$("extra").value);else sele
 for(const p of data.packet.passages){const el=document.createElement("p");const pub=document.createElement("b");pub.textContent=p.publisher+" · ";el.append(pub,document.createTextNode(p.text));$("examples").append(el)}
 if(location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.hostname)&&window===window.top){
  $("live").hidden=false;
+ EchoRetry.bind($("run"),$("backoff"));
  $("run").onclick=async()=>{
-  if(busy)return;
+  if(busy||EchoRetry.getSnapshot())return;
   busy=true;$("liveTiming").hidden=true;
   const item=data.runs[choice],packet={...data.packet,claim:item.claim};
   $("run").disabled=true;$("extra").disabled=true;for(const btn of buttons)btn.disabled=true;
   $("answer").textContent="Reviewing the four reports locally…";
   try{
    const res=await fetch("/api/investigate",{method:"POST",headers:{"Content-Type":"application/json","x-echoproof-timing":"1"},body:JSON.stringify({policy:"echoproof",packet}),signal:AbortSignal.timeout(105000)});
+   if(EchoRetry.handle(res)){$("answer").textContent="";return}
    if(!res.ok)throw Error("Unavailable");
    const r=await res.json();
    if(r.mode!=="local"||r.policy!=="echoproof"||r.error||r.case_id!==packet.id||!Array.isArray(r.groups))throw Error("Invalid response");
@@ -137,7 +141,7 @@ if(location.protocol==="http:"&&["127.0.0.1","localhost"].includes(location.host
    $("answer").textContent="Fresh local result · "+r.verdict+" · "+n+" qualifying "+(n===1?"test":"tests")+" · "+(r.input_tokens+r.output_tokens)+" tokens · "+(r.latency_ms/1000).toFixed(2)+" s\n"+r.notes.p1+"\nLocal SDK "+r.trace_id;
   }catch{
    $("answer").textContent="No new result. Check that the local API and Ollama with llama3.2:3b are running, then retry. The saved comparison is still available.";
-  }finally{busy=false;$("run").disabled=false;$("extra").disabled=false;for(const btn of buttons)btn.disabled=false}
+  }finally{busy=false;$("run").disabled=!!EchoRetry.getSnapshot();$("extra").disabled=false;for(const btn of buttons)btn.disabled=false}
  };
 }
 select(1);

@@ -26,6 +26,7 @@ import {
   type View,
 } from "./domain";
 import { ImportPacket, type LocalResult } from "./ImportPacket";
+import { RetryNotice, useRetryDelay } from "./RetryNotice";
 import { EvidenceMap, Inspector } from "./Map";
 import { Icon, Mark, type IconName } from "./icons";
 import { Playback, Trace } from "./Trace";
@@ -407,6 +408,7 @@ function App() {
   const live = local?.run ?? liveRun;
   const [enabled, setEnabled] = useState(false);
   const [busy, setBusy] = useState(false);
+  const delay = useRetryDelay();
   const [message, setMessage] = useState("");
   const recordings = names.flatMap((p) =>
     data.runs
@@ -485,6 +487,7 @@ function App() {
     });
   }
   async function investigate() {
+    if (busy || EchoRetry.getSnapshot()) return;
     setMessage("");
     setBusy(true);
     try {
@@ -496,6 +499,7 @@ function App() {
         },
         body: JSON.stringify({ case_id: item.id, policy: run.policy }),
       });
+      if (EchoRetry.handle(res)) return;
       if (!res.ok) throw Error();
       const result: Run = await res.json();
       if (
@@ -729,7 +733,7 @@ function App() {
                         <button
                           className="live-btn"
                           onClick={investigate}
-                          disabled={busy}
+                          disabled={busy || !!delay}
                         >
                           <Icon name="live" size={16} />
                           {busy ? "Running…" : "Run live"}
@@ -784,6 +788,7 @@ function App() {
                 before returning to the archive to change claims or policies.
               </p>
             )}
+            <RetryNotice />
             {message && (
               <div role="alert" className="warning">
                 {message}

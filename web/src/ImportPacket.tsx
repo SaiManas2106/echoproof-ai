@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { plural, type Case, type Run } from "./domain";
 import { Icon } from "./icons";
+import { RetryNotice, useRetryDelay } from "./RetryNotice";
 import "./packet.css";
 
 const fileLimit = 64 * 1024;
@@ -131,6 +132,7 @@ export function ImportPacket({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(false);
+  const delay = useRetryDelay();
   const preview = useMemo(() => {
     if (!text.trim()) return null;
     try {
@@ -189,7 +191,13 @@ export function ImportPacket({
   }
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (pending.current || !preview || !ref.current?.open) return;
+    if (
+      pending.current ||
+      !preview ||
+      !ref.current?.open ||
+      EchoRetry.getSnapshot()
+    )
+      return;
     let packet;
     try {
       if (preview instanceof Error) throw preview;
@@ -227,12 +235,7 @@ export function ImportPacket({
         );
         return;
       }
-      if (response.status === 409) {
-        setError(
-          "The agent is busy. Wait for the current run to finish, then try again.",
-        );
-        return;
-      }
+      if (EchoRetry.handle(response)) return;
       if (!response.ok) throw Error();
       const run: Run = await response.json();
       if (controller.signal.aborted || !ref.current?.open) return;
@@ -375,6 +378,7 @@ export function ImportPacket({
               publisher names and text share a 2,300-byte UTF-8 limit.
             </small>
           </div>
+          <RetryNotice />
           {error && (
             <p role="alert" id="packet-error" className="warning">
               {error}
@@ -394,7 +398,7 @@ export function ImportPacket({
             </button>
             <button
               className="solid"
-              disabled={busy || reading || !preview}
+              disabled={busy || reading || !preview || !!delay}
               type="submit"
             >
               {busy ? "Running…" : "Investigate locally"}

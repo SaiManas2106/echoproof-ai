@@ -9,6 +9,7 @@
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "test": "node --test check-tests/*.test.cjs && vitest run src",
+    "test:retry": "playwright test tests/retry.spec.ts --workers=1",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Case } from "./domain";
+import { useRetryDelay } from "./RetryNotice";
 
 export type Findings = { support: string[]; opposing: string[] };
 export type LocalCheck = {
@@ -88,6 +89,7 @@ export function useLocalCheck<T>(
   const trigger = useRef<HTMLButtonElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const delay = useRetryDelay();
   useEffect(() => () => pending.current?.abort(), [item]);
 
   function cancel() {
@@ -97,7 +99,7 @@ export function useLocalCheck<T>(
     trigger.current?.focus();
   }
   async function check() {
-    if (pending.current) return;
+    if (pending.current || EchoRetry.getSnapshot()) return;
     const controller = new AbortController();
     pending.current = controller;
     setBusy(true);
@@ -113,12 +115,7 @@ export function useLocalCheck<T>(
         signal: controller.signal,
       });
       if (controller.signal.aborted) return;
-      if (response.status === 409) {
-        setError(
-          "The local agent is busy. Wait for the current run to finish, then try again.",
-        );
-        return;
-      }
+      if (EchoRetry.handle(response)) return;
       if (!response.ok) throw Error();
       const result: unknown = await response.json();
       if (controller.signal.aborted) return;
@@ -144,5 +141,5 @@ export function useLocalCheck<T>(
       }
     }
   }
-  return { busy, error, trigger, check, cancel };
+  return { busy, waiting: !!delay, error, trigger, check, cancel };
 }

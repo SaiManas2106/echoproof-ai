@@ -67,6 +67,7 @@
     /^https?:$/.test(location.protocol);
   const id = (i) => "p" + (i + 1);
   const reports = $("reports");
+  EchoRetry.bind($("review"), $("backoff"));
   function redraw(removed = -1) {
     const cards = fields();
     cards.forEach((card, i) => {
@@ -129,7 +130,7 @@
     job = null;
     $("extra").replaceChildren();
     $("stop").hidden = true;
-    $("review").disabled = false;
+    $("review").disabled = !!EchoRetry.getSnapshot();
   }
   function status() {
     for (const key of Object.keys(examples))
@@ -334,6 +335,7 @@
       },
       body: JSON.stringify({ packet, policy: "echoproof" }),
     });
+    if (signal.aborted || EchoRetry.handle(response)) return [];
     if (!response.ok) throw Error();
     const data = await response.json();
     const all = [
@@ -393,7 +395,7 @@
     $("extra").textContent = "Review cancelled.";
   };
   $("review").onclick = async () => {
-    if (!current || job) return;
+    if (!current || job || EchoRetry.getSnapshot()) return;
     const snapshot = current,
       local = live;
     const controller = (job = new AbortController());
@@ -432,7 +434,7 @@
       clearTimeout(timer);
       if (job === controller) {
         job = null;
-        $("review").disabled = false;
+        $("review").disabled = !!EchoRetry.getSnapshot();
         $("stop").hidden = true;
         localOptions();
       }

@@ -1,6 +1,7 @@
 """Loopback-only demo API. Evidence packets never select a remote endpoint or file path."""
 
 import asyncio
+import logging
 from collections.abc import Callable, Coroutine
 from typing import Any, Literal
 
@@ -23,6 +24,10 @@ app = FastAPI(title="EchoProof", docs_url=None, redoc_url=None, openapi_url=None
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 cases = load_cases()
 busy = asyncio.Lock()
+CLEANUP_TIMEOUT_SECONDS = 5.0
+RETRY_AFTER_SECONDS = 2
+_recovering: set[asyncio.Task[Any]] = set()
+_logger = logging.getLogger(__name__)
 
 
 class RequestBody(Record):
@@ -108,8 +113,11 @@ def check_request(request: Request) -> None:
         request.base_url
     ).rstrip("/"):
         raise HTTPException(403, "Use the local application")
+    retry = {"Retry-After": str(RETRY_AFTER_SECONDS)}
+    if any(not task.done() for task in _recovering):
+        raise HTTPException(503, "Previous investigation is still stopping", headers=retry)
     if busy.locked():
-        raise HTTPException(409, "An investigation is in progress")
+        raise HTTPException(409, "An investigation is in progress", headers=retry)
 
 
 async def _wait_for_disconnect(request: Request) -> None:
@@ -119,8 +127,46 @@ async def _wait_for_disconnect(request: Request) -> None:
             return
 
 
+def _reap(task: asyncio.Task[Any]) -> None:
+    _recovering.discard(task)
+    if not task.cancelled():
+        # Retrieve late failures without logging exception text or submitted evidence.
+        task.exception()
+
+
+async def _stop_tasks(*tasks: asyncio.Task[Any]) -> None:
+    for task in tasks:
+        if not task.done():
+            task.cancel()
+    loop = asyncio.get_running_loop()
+    started = loop.time()
+    try:
+        # Unlike wait_for(gather(...)), wait does not wait for cancellation on timeout.
+        _, pending = await asyncio.wait(tasks, timeout=CLEANUP_TIMEOUT_SECONDS)
+    finally:
+        # Also protect the slot if the request handler itself is cancelled again.
+        for task in tasks:
+            if task.done():
+                _reap(task)
+            else:
+                # Give a stalled await one more cancellation. A task may ignore it,
+                # so retain it and block admission until it has actually exited.
+                _recovering.add(task)
+                task.add_done_callback(_reap)
+                task.cancel()
+    if pending:
+        waited_ms = round((loop.time() - started) * 1000)
+        try:
+            trace_id = telemetry.record_cleanup_timeout(waited_ms)
+        except Exception:  # noqa: BLE001 - optional diagnostics must never mask cancellation
+            trace_id = "unavailable"
+        _logger.warning(
+            "Investigation cleanup timed out after %d ms (local trace %s)", waited_ms, trace_id
+        )
+
+
 async def _run_connected[T](request: Request, start: Callable[[], Coroutine[Any, Any, T]]) -> T:
-    """Keep the shared slot until the work and any cancellation cleanup have finished."""
+    """Bound handler cleanup while allowing only one investigation at a time."""
     check_request(request)
     async with busy:
         work = asyncio.create_task(start())
@@ -133,10 +179,7 @@ async def _run_connected[T](request: Request, start: Callable[[], Coroutine[Any,
             # The socket is gone. End the handler without leaking CancelledError to Uvicorn.
             raise HTTPException(499, "Client disconnected")
         finally:
-            for task in (work, disconnected):
-                if not task.done():
-                    task.cancel()
-            await asyncio.gather(work, disconnected, return_exceptions=True)
+            await _stop_tasks(work, disconnected)
 
 
 async def execute(case: Case, policy: Policy, request: Request) -> dict:

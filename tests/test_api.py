@@ -169,6 +169,7 @@ async def test_malformed_local_responses_fail_closed(monkeypatch: pytest.MonkeyP
         assert not (await client.get("/api/health")).json()["live"]
         result = await client.post("/api/run", json=POST)
         assert result.status_code == 503 and result.json()["detail"] == "invalid_plan"
+        assert "Retry-After" not in result.headers
 
 
 async def test_overlapping_run_rejected_then_cancellation_releases_slot(
@@ -200,3 +201,53 @@ async def test_overlapping_run_rejected_then_cancellation_releases_slot(
         assert released.is_set()
         completed = await client.post("/api/run", json=POST)
         assert completed.status_code == 200 and completed.json()["groups"] == [["p1", "p2", "p3"]]
+
+
+async def test_second_handler_cancellation_cannot_admit_another_reader(monkeypatch):
+    started = asyncio.Event()
+    cleaning = asyncio.Event()
+    interrupted = asyncio.Event()
+    release = asyncio.Event()
+    stopped = asyncio.Event()
+    calls = 0
+
+    async def dispatch(self, request):
+        nonlocal calls
+        calls += 1
+        if calls > 1:
+            return response()
+        started.set()
+        try:
+            await asyncio.Event().wait()
+        finally:
+            cleaning.set()
+            try:
+                await release.wait()
+            except asyncio.CancelledError:
+                interrupted.set()
+                await release.wait()
+            finally:
+                stopped.set()
+
+    monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", dispatch)
+    async with local_client() as client:
+        active = asyncio.create_task(client.post("/api/run", json=POST))
+        try:
+            await asyncio.wait_for(started.wait(), timeout=3)
+            active.cancel()
+            await asyncio.wait_for(cleaning.wait(), timeout=3)
+            active.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await asyncio.wait_for(active, timeout=2)
+            await asyncio.wait_for(interrupted.wait(), timeout=2)
+            overlap = await client.post("/api/run", json=POST)
+            assert overlap.status_code == 503 and overlap.headers["Retry-After"] == "2"
+            assert calls == 1
+        finally:
+            release.set()
+            if not active.done():
+                active.cancel()
+            await asyncio.gather(active, return_exceptions=True)
+        await asyncio.wait_for(stopped.wait(), timeout=3)
+        retry = await client.post("/api/run", json=POST)
+        assert retry.status_code == 200 and calls == 2

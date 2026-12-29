@@ -172,7 +172,7 @@ export function MeasurementComparison({
   result?: Measurements;
   onResult: (value: Measurements) => void;
 }) {
-  const { busy, error, trigger, check, cancel } = useLocalCheck(
+  const { busy, waiting, error, trigger, check, cancel } = useLocalCheck(
     item,
     "/api/compare",
     matchesMeasurements,
@@ -219,7 +219,8 @@ export function MeasurementComparison({
           type="button"
           className={result ? "quiet" : "solid"}
           ref={trigger}
-          aria-disabled={busy}
+          disabled={waiting && !result}
+          aria-disabled={busy || (waiting && !result)}
           aria-expanded={result ? open : undefined}
           aria-controls={result ? "measurement-results" : undefined}
           onClick={result ? () => setOpen(!open) : check}

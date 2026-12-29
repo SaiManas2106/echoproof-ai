@@ -43,8 +43,10 @@ _TOOLS = {
     "compare_benchmarks",
 }
 _DECISIONS = {"resolve_origins", "validate_claim", "plan", "compare_evidence"}
-_NAMES = {_ROOT, f"chat {_MODEL}", *{f"execute_tool {t}" for t in _TOOLS}, *_DECISIONS}
+_CLEANUP = "cleanup_timeout"
+_NAMES = {_ROOT, _CLEANUP, f"chat {_MODEL}", *{f"execute_tool {t}" for t in _TOOLS}, *_DECISIONS}
 _COUNTS = {
+    "echo.cleanup_wait_ms",
     "echo.aligned_candidates",
     "echo.rank_checks",
     "echo.avoided_checks",
@@ -170,7 +172,13 @@ _ENUMS = {
     "gen_ai.request.model": {_MODEL},
     "gen_ai.response.model": {_MODEL},
     "gen_ai.tool.name": _TOOLS,
-    "sentry.op": {"gen_ai.invoke_agent", "gen_ai.execute_tool", "gen_ai.chat", "echo.decision"},
+    "sentry.op": {
+        "gen_ai.invoke_agent",
+        "gen_ai.execute_tool",
+        "gen_ai.chat",
+        "echo.decision",
+        "echo.cleanup",
+    },
     "sentry.origin": {"manual"},
     "sentry.trace_lifecycle": {"stream"},
     "sentry.sdk.name": {"sentry.python"},
@@ -202,7 +210,7 @@ _ENUMS = {
         "echoproof@23",
         RELEASE,
     },
-    "sentry.segment.name": {_ROOT},
+    "sentry.segment.name": {_ROOT, _CLEANUP},
     "sentry.segment.name.source": {"custom"},
     "sentry.platform": {"python"},
 }
@@ -481,6 +489,27 @@ def _timed(
         if span.status == "error" and "error.type" not in span.get_attributes():
             span.set_attribute("error.type", "internal")
         span.end(end_timestamp=_now(anchor_ns))
+
+
+def record_cleanup_timeout(waited_ms: int) -> str:
+    """Emit a local diagnostic immediately, even if the investigation never finishes."""
+    with _selected_client(False) as client, sdk.isolation_scope():
+        scope = sdk.get_current_scope()
+        scope.set_client(client)
+        scope.set_new_propagation_context()
+        with _timed(
+            _CLEANUP,
+            {
+                "sentry.op": "echo.cleanup",
+                "echo.mode": "local",
+                "error.type": "timeout",
+            },
+            None,
+            time_ns() - perf_counter_ns(),
+        ) as span:
+            span.set_attribute("echo.cleanup_wait_ms", waited_ms)
+            span.status = "error"
+            return span.trace_id
 
 
 @contextmanager
