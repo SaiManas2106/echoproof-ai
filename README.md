@@ -6,6 +6,12 @@ EchoProof is a local AI agent that checks benchmark claims against the reports y
 
 **[Try the browser checker](https://saimanas2106.github.io/echoproof-trace-demo/check/index.html)** · [Watch 90 seconds](https://saimanas2106.github.io/echoproof-trace-demo/#film) · [Read the investigation on DEV](https://dev.to/sai_manas/how-sentry-caught-my-agent-turning-faster-into-25-faster-4f1f) · [Run locally](#run-locally)
 
+> **Sentry Agent Tracing Challenge · December 2026**
+>
+> **Version for judging.** [Commit `41018b0`](https://github.com/SaiManas2106/echoproof-ai/tree/41018b0b002009a87d075be176c5b5ce8e092a3f) was the last commit before the December 27 deadline at 11:59 p.m. PST. It includes the local agent, Sentry tracing, evidence checks, recorded results, replay tools and browser claim checker.
+>
+> **Maintenance after the deadline.** Feedback in the FastAPI GitHub discussion prompted three follow-ups. On December 28, I added a [cancellation test](https://github.com/SaiManas2106/echoproof-ai/commit/d98378ad6c4996a3e877d8705cf71af6cdaf6dd8) and [fixed how the app handles client disconnects](https://github.com/SaiManas2106/echoproof-ai/commit/4bfa117a229ed01f1d3343d5993408d480da04fc). On December 29, I added [a cleanup timeout, local diagnostics, retry guidance and tests](https://github.com/SaiManas2106/echoproof-ai/commit/2cf5e1602326cf478640d85c6babe7f128c3a836). These changes are outside the contest entry. They left the DEV article, public demo and recorded results unchanged.
+
 [![EchoProof AI. AWS and Real Python cite CPython. Phoronix ran a different benchmark suite.](web/dist/media/cover.png)](https://saimanas2106.github.io/echoproof-trace-demo/#compare)
 
 ## One set of reports, three decisions
